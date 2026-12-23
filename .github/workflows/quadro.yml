@@ -2,7 +2,7 @@ name: Conferir home em quadro
 on:
   push:
     branches: [medicao/home]
-    paths: [relativo.py, quadro.mjs, fundo.mjs, .github/workflows/quadro.yml]
+    paths: [relativo.py, quadro.mjs, fundo.mjs, cena.mjs, .github/workflows/quadro.yml]
 permissions:
   contents: write
 jobs:
@@ -26,7 +26,7 @@ jobs:
           wait $c; wait $n
           (cd ../site; npm run lint; npx next typegen; npx tsc --noEmit; npm test) > "saida/checagens-$MOTOR.txt" 2>&1 || true
           mv ../site/out out; tar -C out -czf "saida/out-$MOTOR.tgz" .; python3 relativo.py out rel
-          node quadro.mjs & node fundo.mjs; wait
+          node quadro.mjs; node cena.mjs
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git clone -q --depth 1 -b medicao/saida "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" g && cd g
