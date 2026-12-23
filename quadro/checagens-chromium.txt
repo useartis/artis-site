@@ -2,23 +2,17 @@
 > artis-site@0.1.0 lint
 > eslint .
 
-
-/home/runner/work/artis-site/artis-site/site/src/components/cenas/Ia.tsx
-  17:16  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-
-✖ 1 problem (0 errors, 1 warning)
-
 Generating route types...
 ✓ Types generated successfully
 
 > artis-site@0.1.0 test
 > node --test tests/*.test.ts
 
-✔ cada opção gera a sua mensagem de WhatsApp (2.414634ms)
-✔ a produção falha enquanto faltar dado do responsável (0.800566ms)
-✔ a carteira mostra 119 clientes, um por lugar (3.577228ms)
-✔ faltam 34 dos 120: 33 sorteados e a padaria (0.211856ms)
-✔ cada versão de fotos usa só o que mostra, e tudo existe (5.950476ms)
+✔ cada opção gera a sua mensagem de WhatsApp (6.182134ms)
+✔ a produção falha enquanto faltar dado do responsável (1.088364ms)
+✔ a carteira mostra 119 clientes, um por lugar (2.519479ms)
+✔ faltam 34 dos 120: 33 sorteados e a padaria (0.244697ms)
+✔ cada versão de fotos usa só o que mostra, e tudo existe (8.125226ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -26,4 +20,4 @@ Generating route types...
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 180.029995
+ℹ duration_ms 188.088726
