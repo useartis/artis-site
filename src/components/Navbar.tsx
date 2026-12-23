@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { cenas, type Tema } from '../lib/cenas.ts';
+import { gsap, menosMovimento, ScrollTrigger } from '../lib/gsap.ts';
 import { Fechar, Lista, Mais, Menos, SetaDireita } from './icones.tsx';
 import { Logo } from './Logo.tsx';
 
@@ -13,8 +14,6 @@ const itens = [
   { rotulo: 'Histórico', alvo: 'historico' },
   { rotulo: 'IA', alvo: 'ia' },
 ] as const;
-
-type Secao = (typeof itens)[number]['rotulo'];
 
 const listas = [
   {
@@ -46,51 +45,77 @@ const listas = [
   },
 ] as const;
 
-type Posicao = { tema: Tema; secao: Secao | null };
+const noClaro = {
+  '--cor': 'var(--preto)',
+  '--borda': 'var(--linha)',
+  '--fraco': 'var(--cinza)',
+  '--botao': 'var(--preto)',
+  '--botao-texto': 'var(--branco)',
+  '--botao-ativo': '#3a3934',
+  '--menu-borda': '#c9c3b2',
+};
 
-const inicio: Posicao = { tema: 'branco', secao: null };
+const noEscuro: typeof noClaro = {
+  '--cor': 'var(--branco)',
+  '--borda': 'var(--linha-escura)',
+  '--fraco': 'var(--cinza-no-escuro)',
+  '--botao': 'var(--branco)',
+  '--botao-texto': 'var(--preto)',
+  '--botao-ativo': 'var(--bege-escuro)',
+  '--menu-borda': '#4a4945',
+};
 
-function medir(altura: number): Posicao {
-  const elementos = cenas.map((cena) => ({ cena, el: document.querySelector(`[data-cena="${cena.id}"]`) }));
-  // cenas se sobrepõem: vale a última que já passou de y
-  const na = (y: number) =>
-    elementos.findLast(({ el }) => el && el.getBoundingClientRect().top < y + 1) ?? elementos[0];
-  return {
-    tema: na(altura / 2)?.cena.tema ?? 'branco',
-    secao: na(window.innerHeight / 2)?.cena.secao ?? null,
-  };
-}
+const cores = {
+  branco: { '--fundo': 'var(--branco)', ...noClaro },
+  bege: { '--fundo': 'var(--bege)', ...noClaro },
+  'bege-escuro': { '--fundo': 'var(--bege-escuro)', ...noClaro },
+  preto: { '--fundo': 'var(--preto)', ...noEscuro },
+} satisfies Record<Tema, Record<`--${string}`, string>>;
 
 export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
-  const [posicao, setPosicao] = useState<Posicao>(inicio);
+  const [noTopo, setNoTopo] = useState(0);
   const [aberto, setAberto] = useState(false);
   const [lista, setLista] = useState<string | null>('escritorio');
   const barra = useRef<HTMLElement>(null);
+  const progresso = useRef<HTMLSpanElement>(null);
+  const rotulo = useRef<HTMLSpanElement>(null);
   const alternar = useRef<HTMLButtonElement>(null);
   const raiz = pagina === 'home' ? '' : '/';
+  const cena = aberto || pagina !== 'home' ? null : cenas[noTopo];
+  const tema = cena?.tema ?? 'branco';
+  const secao = cena?.secao ?? null;
 
   useEffect(() => {
     if (pagina !== 'home') return;
-    const atualizar = () => {
-      const altura = barra.current?.offsetHeight ?? 0;
-      const fim = document.getElementById('conversa')?.offsetTop ?? 0;
-      document.documentElement.style.setProperty('--progresso', String(fim > 0 ? Math.min(1, window.scrollY / fim) : 0));
-      const nova = medir(altura);
-      setPosicao((atual) =>
-        atual.tema === nova.tema &&
-        atual.secao === nova.secao
-          ? atual
-          : nova,
-      );
-    };
-    atualizar();
-    window.addEventListener('scroll', atualizar, { passive: true });
-    window.addEventListener('resize', atualizar);
-    return () => {
-      window.removeEventListener('scroll', atualizar);
-      window.removeEventListener('resize', atualizar);
-    };
+    const contexto = gsap.context(() => {
+      cenas.slice(1).forEach(({ id }, anterior) => {
+        ScrollTrigger.create({
+          trigger: `#${id}`,
+          start: () => `top ${barra.current?.offsetHeight ?? 0}px`,
+          onEnter: () => setNoTopo(anterior + 1),
+          onLeaveBack: () => setNoTopo(anterior),
+        });
+      });
+      gsap.to(progresso.current, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '#conteudo', start: 'top top', endTrigger: '#conversa', end: 'top top', scrub: true },
+      });
+    });
+    return () => contexto.revert();
   }, [pagina]);
+
+  useEffect(() => {
+    gsap.to(barra.current, { ...cores[tema], duration: menosMovimento() ? 0 : 0.3, ease: 'power1.inOut', overwrite: true });
+  }, [tema]);
+
+  useLayoutEffect(() => {
+    if (!secao || menosMovimento()) return;
+    const entrada = gsap.from(rotulo.current, { autoAlpha: 0, x: -8, duration: 0.3 });
+    return () => {
+      entrada.revert();
+    };
+  }, [secao]);
 
   function mudar(abrir: boolean) {
     setAberto(abrir);
@@ -116,16 +141,17 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
     [],
   );
 
-  const secao = aberto ? null : posicao.secao;
-  const tema = aberto ? 'branco' : posicao.tema;
-
   const conteudo = (
     <>
       <div className="navbar-marca">
         <a href={pagina === 'home' ? '#abertura' : '/'} className="navbar-nome">
           <Logo />
         </a>
-        {secao && <span className="navbar-secao">{secao}</span>}
+        {secao && (
+          <span className="navbar-secao" ref={rotulo}>
+            {secao}
+          </span>
+        )}
       </div>
       <nav className="navbar-itens" aria-label="Seções">
         {itens.map((item) => (
@@ -161,9 +187,9 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
 
   return (
     <>
-      <header className="navbar" data-tema={tema} ref={barra}>
+      <header className="navbar" data-tema={tema} style={cores.branco as CSSProperties} ref={barra}>
         {conteudo}
-        {pagina === 'home' && <span className="progresso" aria-hidden="true" />}
+        {pagina === 'home' && <span className="progresso" aria-hidden="true" ref={progresso} />}
       </header>
       <div className="menu" data-aberto={aberto} inert={!aberto}>
         <button type="button" className="menu-fundo" tabIndex={-1} aria-hidden="true" onClick={() => mudar(false)} />
