@@ -3,7 +3,7 @@ import { chromium, webkit } from 'playwright';
 
 const url = 'http://127.0.0.1:4173/';
 const telas = {
-  celular: { viewport: { width: 393, height: 700 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
+  celular: { viewport: { width: 393, height: 700 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   computador: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
 };
 mkdirSync('saida', { recursive: true });
@@ -18,7 +18,7 @@ const estado = () => ({
   presas: [...document.querySelectorAll('.cena')].filter((c) => getComputedStyle(c).position === 'sticky').length,
 });
 
-for (const [nome, motor] of Object.entries({ chromium, webkit })) {
+for (const [nome, motor] of Object.entries({ chromium, webkit }).filter(([n]) => n === process.env.MOTOR)) {
   const nav = await motor.launch();
   for (const [tela, opcoes] of Object.entries(telas)) {
     const p = await (await nav.newContext(opcoes)).newPage();
@@ -37,8 +37,8 @@ for (const [nome, motor] of Object.entries({ chromium, webkit })) {
       antes = await metricas();
     }
     const quadros = await p.evaluate(async () => {
-      const t = []; const fim = document.documentElement.scrollHeight - innerHeight; let ultimo = performance.now();
-      for (let y = 0; y < fim; y += 14) {
+      const t = []; const ini = document.getElementById('historico').getBoundingClientRect().top + scrollY - innerHeight * 0.9; const fim = ini + 2600; scrollTo({ top: ini, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 400)); let ultimo = performance.now();
+      for (let y = ini; y < fim; y += 14) {
         scrollTo({ top: y, behavior: 'instant' });
         await new Promise((r) => requestAnimationFrame(r));
         const agora = performance.now(); t.push(agora - ultimo); ultimo = agora;
@@ -51,15 +51,16 @@ for (const [nome, motor] of Object.entries({ chromium, webkit })) {
       Object.assign(linha, { estiloPorQuadro: dif('RecalcStyleDuration'), layoutPorQuadro: dif('LayoutDuration'), scriptPorQuadro: dif('ScriptDuration'), tarefaPorQuadro: dif('TaskDuration') });
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     }
-    await p.waitForTimeout(600);
+    await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+    await p.waitForTimeout(900);
     linha.fim = await p.evaluate(estado);
-    await p.screenshot({ path: `saida/${nome}-${tela}-fim.png` });
+    await p.screenshot({ path: `saida/${nome}-${tela}-fim.jpg`, type: 'jpeg', quality: 60 });
     // troca de cor do menu, quadro a quadro, ao entrar na cena preta
     const alvo = await p.evaluate(() => { const e = document.getElementById('carteira'); return Math.round(e.getBoundingClientRect().top + scrollY); });
     await p.evaluate((y) => scrollTo({ top: y - 200, behavior: 'instant' }), alvo);
     await p.waitForTimeout(700);
     linha.antesDaTroca = await p.evaluate(estado);
-    await p.screenshot({ path: `saida/${nome}-${tela}-sobe.png` });
+    await p.screenshot({ path: `saida/${nome}-${tela}-sobe.jpg`, type: 'jpeg', quality: 60 });
     linha.troca = await p.evaluate(async (y) => {
       const s = []; const pega = (rot) => { const n = document.querySelector('.navbar'); s.push([rot, getComputedStyle(n).backgroundColor, getComputedStyle(document.querySelector('.navbar-pilula')).backgroundColor, getComputedStyle(n).color]); };
       const ini = performance.now(); scrollTo({ top: y - 20, behavior: 'instant' });
@@ -83,5 +84,5 @@ for (const [nome, motor] of Object.entries({ chromium, webkit })) {
   }
   await nav.close();
 }
-writeFileSync('saida/resultado.json', JSON.stringify(resultado, null, 1));
+writeFileSync(`saida/${process.env.MOTOR}.json`, JSON.stringify(resultado, null, 1));
 console.log('RESULTADO ' + JSON.stringify(resultado));

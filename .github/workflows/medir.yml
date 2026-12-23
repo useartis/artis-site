@@ -3,7 +3,7 @@ on:
   push:
     branches: [medicao/home]
 permissions:
-  contents: read
+  contents: write
 jobs:
   medir:
     runs-on: ubuntu-24.04
@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         ref: [folhas, correcao/movimento-home]
+        motor: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
         with: { path: ferramenta, persist-credentials: false }
@@ -26,16 +27,22 @@ jobs:
         if: ${{ !cancelled() }}
       - run: npm run build:local && npm run test:site
         working-directory: site
-      - run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps chromium webkit >/dev/null
+      - run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps ${{ matrix.motor }} >/dev/null
         working-directory: ferramenta
       - run: |
           (cd ../site && npm run serve &) ; sleep 3
           node medir.mjs
         working-directory: ferramenta
+        env: { MOTOR: '${{ matrix.motor }}' }
       - id: nome
         if: ${{ !cancelled() }}
         env: { REF: '${{ matrix.ref }}' }
         run: echo "nome=$(echo "$REF" | tr / -)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with: { name: 'medidas-${{ steps.nome.outputs.nome }}', path: ferramenta/saida, retention-days: 7 }
+      - if: ${{ !cancelled() }}
+        env: { NOME: '${{ steps.nome.outputs.nome }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git clone -q --depth 1 -b medicao/home "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" saida-git && cd saida-git
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git fetch -q --depth 1 origin medicao/saida && git switch -q medicao/saida || git switch -q --orphan medicao/saida
+          mkdir -p "$NOME" && cp ../ferramenta/saida/* "$NOME/" && git add -A && git commit -qm "Resultado $NOME"
+          for i in 1 2 3 4; do git push -q origin medicao/saida && break; git pull -q --rebase --allow-unrelated-histories origin medicao/saida; done
