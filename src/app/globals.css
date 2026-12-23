@@ -460,23 +460,13 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
 .ia .visor { --branco: #1b1a18; --preto: #f4f2ea; --bege: #2e2d29; --cinza: #a9a69b; --linha: #33322f; color: var(--preto); }
 .ia-topo { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 14px; }
 .ia-topo span { font-size: 17px; font-weight: 600; }
-.ia-ola { position: absolute; inset: 0 24px 92px; display: grid; place-content: center; gap: 10px; text-align: center; visibility: hidden; }
+.ia-ola { position: absolute; inset: 0 24px calc(var(--corte) + 76px); display: grid; place-content: center; text-align: center; visibility: hidden; }
 .ia-ola p { font: 500 31px/1.15 var(--titulo); letter-spacing: -0.02em; }
-.ia-conversa { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; font-size: 15px; }
-.pergunta { align-self: flex-end; background: #45433d; border-radius: 20px 20px 5px; padding: 10px 15px; margin-block: 3px; }
-.ia-total { font: 500 25px/1.2 var(--titulo); letter-spacing: -0.02em; }
-.barra-ia { height: 10px; gap: 3px; }
-.ia-conversa li { display: flex; align-items: center; gap: 10px; height: 48px; border-bottom: 1px solid var(--linha); }
-.ia-conversa li b { flex: 1; font-weight: 600; }
-.ia-conversa li i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bege); font-size: 12px; font-weight: 600; }
-.ia-conversa li .etiqueta { min-height: 26px; padding: 0 10px; font-size: 13px; }
-.ia-conversa li .tom-nao-abriu { border-color: #8a867b; }
-.ia-conversa li .tom-abriu { color: #141413; }
-.rascunho { background: var(--bege); border-radius: 20px 20px 20px 5px; padding: 14px 14px 12px 16px; display: flex; flex-direction: column; gap: 10px; }
-.rascunho span { display: flex; gap: 6px; }
-.rascunho i { display: grid; place-items: center; height: 40px; padding: 0 16px; border-radius: 30px; background: var(--branco); font-size: 14px; font-weight: 500; }
-.rascunho i.abrir { flex: 1; background: var(--preto); color: var(--branco); }
-.ia-perguntar { position: absolute; inset: auto 14px 28px; height: 48px; display: flex; align-items: center; justify-content: space-between; background: var(--bege); border-radius: 30px; padding: 0 5px 0 18px; font-size: 16px; }
+.ia-conversa { display: flex; flex-direction: column; gap: 14px; padding: 10px 20px; font-size: 16px; }
+.pergunta { align-self: flex-end; background: #45433d; border-radius: 20px 20px 5px; padding: 10px 16px; }
+.ia-resposta { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; line-height: 1.45; }
+.ia-acao { display: grid; place-items: center; height: 40px; padding: 0 18px; border-radius: 30px; background: var(--preto); color: var(--branco); font-size: 15px; font-weight: 500; }
+.ia-perguntar { position: absolute; inset: auto 14px calc(var(--corte) + 14px); height: 48px; display: flex; align-items: center; justify-content: space-between; background: var(--bege); border-radius: 30px; padding: 0 5px 0 18px; font-size: 16px; }
 .ia-dica { color: var(--cinza); }
 .ia-digitado { position: absolute; left: 18px; white-space: pre; visibility: hidden; }
 .ia-digitado::after { content: ''; display: inline-block; width: 2px; height: 19px; margin-left: 2px; vertical-align: -3px; background: var(--preto); }
@@ -490,8 +480,7 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
 .confirmada dt { padding-right: 20px; color: var(--cinza); }
 .confirmada dd { font-weight: 600; text-align: right; }
 .toque { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: rgb(20 20 19 / 0.28); border: 2px solid rgb(255 255 255 / 0.85); box-shadow: 0 4px 14px rgb(20 20 19 / 0.3); visibility: hidden; }
-.ia-espera { position: relative; height: 0; margin-bottom: -8px; }
-.ia-pensando { position: absolute; left: 0; top: 0; height: 36px; padding: 0 14px; background: var(--bege); visibility: hidden; }
+.ia-pensando { position: absolute; left: 0; top: 0; height: 24px; padding: 0; background: none; visibility: hidden; }
 .ia-pensando i { background: var(--preto); }
 .ia-nota { margin-top: 16px; color: var(--cinza); font-size: 16px; }
 @media (min-width: 1280px) { :is(.resposta, .ia) > [data-roteiro] { flex: none; } .ia-nota { margin-top: 26px; font-size: 18px; } }
@@ -552,18 +541,20 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
   .comprovante { margin: 0 0 32px; }
 }
 
-/* 8 IA */
-.ia { --topo: 90px; --tamanho: min(34px, 8.72vw); }
-.ia .celular { margin-top: 24px; }
+/* 8 IA: o cartão corta o celular embaixo */
+.ia { --topo: 90px; --tamanho: min(34px, 8.72vw); --corte: 84px; }
+.ia-cartao { height: 548px; margin-top: 22px; padding: 24px 16px 0; border-radius: 28px; background: var(--bege); overflow: hidden; }
+.ia .celular { width: min(326px, 100%); height: calc(100% + var(--corte)); }
 @media (min-width: 768px) {
   .ia { --topo: 100px; --tamanho: 52px; }
   .ia h2 { max-width: 688px; }
-  .ia .celular { width: 368px; height: 744px; }
+  .ia-cartao { height: 640px; padding-top: 44px; }
+  .ia .celular { width: 368px; }
 }
 @media (min-width: 1280px) {
-  .ia { --topo: 106px; --tamanho: min(64px, 4.44vw); --base: 26px; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; gap: 190px; }
-  .ia-texto { padding-top: 206px; max-width: 620px; }
-  .ia .celular { width: 380px; height: 768px; flex: none; margin: 0 0 0 78px; }
+  .ia { --topo: 106px; --tamanho: min(64px, 4.44vw); --base: 40px; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: min(96px, 6.6vw); }
+  .ia-texto { max-width: 620px; }
+  .ia-cartao { width: min(580px, 41vw); margin: 0; }
 }
 
 /* 9 conversa */
@@ -623,7 +614,6 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
   *, *::before, *::after { transition: none !important; animation: none !important; }
   :is(a, button).botao:hover :is(.botao-pilula, .botao-trilho) { transform: none !important; }
 }
-@media (max-width: 767px) { .ia-conversa li:nth-child(3) { display: none; } }
 @media (max-width: 767px) {
   .tabela-linha { min-height: 68px; }
   .tabela-linha b { font-size: 16px; }

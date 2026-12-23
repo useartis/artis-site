@@ -130,20 +130,17 @@ function vantagens(q: gsap.utils.SelectorFunc) {
   aoEntrar('resposta', roteiro);
 }
 
-// Abre na saudação. Cada pergunta é digitada no campo e sobe dele para a conversa.
+// Abre na saudação. Cada pergunta é digitada no campo, sobe dele para a conversa e a resposta chega palavra por palavra.
 function ia(q: gsap.utils.SelectorFunc) {
-  const [primeira, segunda] = q('.pergunta');
   const [campo] = q('.ia-perguntar');
   const [digitado] = q('.ia-digitado');
   const [cena] = gsap.utils.toArray<HTMLElement>('[data-cena="ia"]');
-  if (!primeira || !segunda || !campo || !digitado || !cena) return;
-  const pensa = q('.ia-pensando');
+  if (!campo || !digitado || !cena) return;
   const enviar = q('.ia-perguntar > i');
-  const chegar = { autoAlpha: 0, y: 14, duration: 0.4, ease: 'power3.out' };
   const altura = (el: Element) => el.getBoundingClientRect().top;
   const limpar = () => void (digitado.textContent = '');
+  const roteiro = gsap.timeline().call(limpar, [], 0).to({}, { duration: 0.9 });
 
-  const roteiro = gsap.timeline().call(limpar, [], 0);
   const perguntar = (pergunta: Element) => {
     const texto = pergunta.textContent ?? '';
     const letras = { n: 0 };
@@ -156,24 +153,26 @@ function ia(q: gsap.utils.SelectorFunc) {
       .set(digitado, { autoAlpha: 0 })
       .call(limpar)
       .set(q('.ia-dica'), { autoAlpha: 1 })
+      .addLabel('enviou')
       .to(enviar, { scale: 1, opacity: 0.35, duration: 0.25 })
       .from(pergunta, { y: altura(campo) - altura(pergunta), duration: 0.6, ease: 'power3.out' }, '<')
       .from(pergunta, { autoAlpha: 0, duration: 0.2 }, '<');
   };
+  const responder = (resposta: Element) => {
+    const r = gsap.utils.selector(resposta);
+    pontinhos(roteiro, r('.ia-pensando'), r('.ia-pensando i'), 1.2);
+    roteiro.from(r('img, p > span'), { opacity: 0, duration: 0.25, stagger: 0.055 });
+    if (r('.ia-acao').length) roteiro.from(r('.ia-acao'), { autoAlpha: 0, y: 10, duration: 0.4, ease: 'power3.out' });
+  };
 
-  roteiro.to({}, { duration: 0.9 });
-  perguntar(primeira);
-  roteiro.fromTo(q('.ia-ola'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -24, duration: 0.3, ease: 'power2.in' }, '<-0.1');
-  pontinhos(roteiro, pensa[0]!, q('.ia-pensando:not(.segunda) i'), 1.2);
-  roteiro
-    .from(q('.ia-total'), chegar)
-    .from(q('.barra-ia > span'), { scaleX: 0, transformOrigin: '0% 50%', duration: 0.5, ease: 'power2.inOut', stagger: 0.12 }, '<0.1')
-    .from(q('.ia-conversa li, .ia-conversa .apagado').filter(visivel), { ...chegar, stagger: 0.12 }, '<0.3')
-    .to({}, { duration: 0.6 });
-  perguntar(segunda);
-  pontinhos(roteiro, pensa[1]!, q('.ia-pensando.segunda i'), 1.2);
-  roteiro.from(q('.rascunho'), { ...chegar, scale: 0.96 });
-  // o celular é mais alto que a tela pequena: espera o campo aparecer
+  const perguntas = q('.pergunta');
+  q('.ia-resposta').forEach((resposta, i) => {
+    if (i > 0) roteiro.to({}, { duration: 0.7 });
+    perguntar(perguntas[i]!);
+    if (i === 0) roteiro.fromTo(q('.ia-ola'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -24, duration: 0.3, ease: 'power2.in' }, 'enviou-=0.1');
+    responder(resposta);
+  });
+  // na tela pequena o celular começa abaixo da dobra: espera o campo aparecer
   aoEntrar('ia', roteiro, () => `top+=${campo.getBoundingClientRect().bottom - cena.getBoundingClientRect().top + 12} bottom`);
 }
 
