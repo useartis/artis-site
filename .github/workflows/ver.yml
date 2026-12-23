@@ -44,6 +44,6 @@ jobs:
         run: |
           git clone -q --depth 1 -b medicao/home "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" saida-git && cd saida-git
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git fetch -q --depth 1 origin medicao/saida && git switch -q medicao/saida || git switch -q --orphan medicao/saida
+          git fetch -q --depth 1 origin medicao/saida:refs/remotes/origin/medicao/saida && git switch -q -c medicao/saida origin/medicao/saida
           mkdir -p "$NOME" && cp ../ferramenta/saida/* "$NOME/" && git add -A && git commit -qm "Resultado $NOME"
-          for i in 1 2 3 4; do git push -q origin medicao/saida && break; git pull -q --rebase --allow-unrelated-histories origin medicao/saida; done
+          for i in 1 2 3 4; do git push -q origin medicao/saida && break; git pull -q --rebase origin medicao/saida; done
