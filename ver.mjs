@@ -28,7 +28,7 @@ async function visita(nome, opcoes) {
   p.on('pageerror', (e) => erros.push(`${nome}: ${e.message}`));
   p.on('console', (m) => m.type() === 'error' && erros.push(`${nome}: ${m.text()}`));
   await p.goto(url);
-  for (const [i, ms] of [[1, 900], [2, 1500], [3, 1500], [4, 1800]]) { await p.waitForTimeout(ms); await foto(p, `${nome}-0-abertura-${i}`); }
+  for (const [i, ms] of [[1, 900], [2, 900], [3, 3000], [4, 3000]]) { if (i === 3 && opcoes.isMobile) await rolar(p, 400, 900); await p.waitForTimeout(ms); await foto(p, `${nome}-0-abertura-${i}`); }
   for (const [n, id] of cenas.entries()) {
     if (!n) continue;
     const y = await topo(p, id);

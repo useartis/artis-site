@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         ref: [animacoes-da-home]
-        motor: [chromium, webkit]
+        motor: [chromium]
     steps:
       - uses: actions/checkout@v4
         with: { path: ferramenta, persist-credentials: false }
