@@ -25,11 +25,11 @@ test('cada opção gera a sua mensagem de WhatsApp', () => {
 });
 
 test('a produção falha enquanto faltar dado do responsável', () => {
-  assert.throws(() => exigirDados(site, false), /falta responsável, cidade\/UF, e-mail/);
-  assert.doesNotThrow(() => exigirDados(site, true));
-  const preenchido = (valor: string) => ({ estado: 'preenchido', valor }) as const;
-  const completo: Site = { ...site, responsavel: preenchido('x'), cidade: preenchido('x'), email: preenchido('x') };
-  assert.doesNotThrow(() => exigirDados(completo, false));
+  const pendente = (rotulo: string) => ({ estado: 'pendente', rotulo }) as const;
+  const incompleto: Site = { ...site, responsavel: pendente('responsável'), email: pendente('e-mail') };
+  assert.throws(() => exigirDados(incompleto, false), /falta responsável, e-mail/);
+  assert.doesNotThrow(() => exigirDados(incompleto, true));
+  assert.doesNotThrow(() => exigirDados(site, false));
 });
 
 test('a carteira mostra 119 clientes, um por lugar', () => {

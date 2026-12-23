@@ -5,7 +5,7 @@ export function texto(dado: Dado): string {
 }
 
 export function pendencias(site: Site): string[] {
-  return [site.responsavel, site.cidade, site.email]
+  return [site.responsavel, site.email, site.publicadoEm]
     .filter((dado) => dado.estado === 'pendente')
     .map((dado) => dado.rotulo);
 }

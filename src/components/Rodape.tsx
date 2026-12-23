@@ -16,6 +16,8 @@ export function Rodape() {
         <p className="rodape-links">
           <Link href="/privacidade">Privacidade</Link>
           <span aria-hidden="true"> · </span>
+          <Link href="/termos">Termos</Link>
+          <span aria-hidden="true"> · </span>
           <Link href="/fontes">Dados e fontes</Link>
         </p>
       </div>

@@ -18,8 +18,9 @@ export type Site = {
   telefone: string;
   responsavel: Dado;
   documento: string | null;
-  cidade: Dado;
+  cidade: string | null;
   email: Dado;
+  publicadoEm: Dado;
   fotos: Fotos;
 };
 
@@ -27,9 +28,10 @@ export const site: Site = {
   nome: 'Artis',
   iconeDaAba: '/icone-aba.svg',
   telefone: '5511939433170',
-  responsavel: { estado: 'pendente', rotulo: 'responsável' },
+  responsavel: { estado: 'preenchido', valor: 'Arthur Lucas' },
   documento: null,
-  cidade: { estado: 'pendente', rotulo: 'cidade/UF' },
-  email: { estado: 'pendente', rotulo: 'e-mail' },
-  fotos: lerFotos(process.env.SITE_FOTOS, 'todas'),
+  cidade: null,
+  email: { estado: 'preenchido', valor: 'novelolab.contato@gmail.com' },
+  publicadoEm: { estado: 'preenchido', valor: '23/12/2026' },
+  fotos: lerFotos(process.env.SITE_FOTOS, 'nenhuma'),
 };
