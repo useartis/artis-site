@@ -6,8 +6,14 @@ import { gsap, menosMovimento, ScrollTrigger } from '../lib/gsap.ts';
 
 // O Safari pinta a faixa atrás da barra de endereço e a sobra da rolagem com a cor do body.
 function pintarFundo() {
+  const raiz = getComputedStyle(document.documentElement);
+  // cor pronta: com var() o GSAP parte do transparente na troca seguinte, e a faixa pisca em branco
   const pintar = (tema: Tema) =>
-    gsap.to(document.body, { backgroundColor: `var(--${tema})`, duration: menosMovimento() ? 0 : 0.3, overwrite: true });
+    gsap.to(document.body, {
+      backgroundColor: raiz.getPropertyValue(`--${tema}`).trim(),
+      duration: menosMovimento() ? 0 : 0.3,
+      overwrite: true,
+    });
   cenas.forEach(({ id, pe }, i) => {
     ScrollTrigger.create({
       trigger: `#${id}`,
