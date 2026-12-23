@@ -1,0 +1,96 @@
+{
+ "erros": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "falhas": [
+  "404 http://localhost:4300/a/b/privacidade.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf",
+  "404 http://localhost:4300/a/b/termos.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf",
+  "404 http://localhost:4300/a/b/fontes.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf"
+ ],
+ "cores": [
+  [
+   0,
+   "rgb(255, 255, 255)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   695,
+   "rgb(20, 20, 19)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   1390,
+   "rgb(240, 238, 230)",
+   "rgb(26, 26, 25)",
+   0
+  ],
+  [
+   2085,
+   "rgb(240, 238, 230)",
+   "rgb(171, 171, 170)",
+   0
+  ],
+  [
+   2780,
+   "rgba(53, 53, 53, 0.208)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   3475,
+   "rgb(240, 238, 230)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   4171,
+   "rgba(50, 49, 48, 0.208)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   4866,
+   "rgba(132, 131, 127, 0.553)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   4866,
+   "rgba(132, 131, 127, 0.553)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   6256,
+   "rgba(177, 174, 166, 0.753)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   6951,
+   "rgba(196, 191, 179, 0.86)",
+   "rgb(26, 26, 25)",
+   0
+  ],
+  [
+   7646,
+   "rgb(20, 20, 19)",
+   "rgb(20, 20, 19)",
+   0
+  ],
+  [
+   8341,
+   "rgb(20, 20, 19)",
+   "rgb(26, 26, 25)",
+   0
+  ]
+ ],
+ "alturas": [
+  664,
+  9005
+ ]
+}
