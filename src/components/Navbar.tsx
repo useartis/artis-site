@@ -32,7 +32,7 @@ const listas = [
     links: [
       { rotulo: 'Painel de respostas', alvo: 'painel' },
       { rotulo: 'Cobrança pelo WhatsApp', alvo: 'cobranca' },
-      { rotulo: 'IA pelo celular', alvo: 'ia', nota: 'em estudo' },
+      { rotulo: 'IA pelo celular', alvo: 'ia' },
     ],
   },
   {
@@ -46,23 +46,17 @@ const listas = [
   },
 ] as const;
 
-type Posicao = { acima: Tema; abaixo: Tema; corte: number; secao: Secao | null };
+type Posicao = { tema: Tema; secao: Secao | null };
 
-const inicio: Posicao = { acima: 'branco', abaixo: 'branco', corte: 0, secao: null };
+const inicio: Posicao = { tema: 'branco', secao: null };
 
 function medir(altura: number): Posicao {
   const elementos = cenas.map((cena) => ({ cena, el: document.querySelector(`[data-cena="${cena.id}"]`) }));
   // cenas se sobrepõem: vale a última que já passou de y
   const na = (y: number) =>
     elementos.findLast(({ el }) => el && el.getBoundingClientRect().top < y + 1) ?? elementos[0];
-  const acima = na(0);
-  const abaixo = na(altura);
-  const seguinte = acima && elementos[elementos.indexOf(acima) + 1];
-  const limite = seguinte?.el?.getBoundingClientRect().top ?? altura;
   return {
-    acima: acima?.cena.tema ?? 'branco',
-    abaixo: abaixo?.cena.tema ?? 'branco',
-    corte: Math.max(0, Math.min(altura, limite)),
+    tema: na(altura / 2)?.cena.tema ?? 'branco',
     secao: na(window.innerHeight / 2)?.cena.secao ?? null,
   };
 }
@@ -79,13 +73,11 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
     if (pagina !== 'home') return;
     const atualizar = () => {
       const altura = barra.current?.offsetHeight ?? 0;
-      const fim = document.documentElement.scrollHeight - window.innerHeight;
-      document.documentElement.style.setProperty('--progresso', String(fim > 0 ? window.scrollY / fim : 0));
+      const fim = document.getElementById('conversa')?.offsetTop ?? 0;
+      document.documentElement.style.setProperty('--progresso', String(fim > 0 ? Math.min(1, window.scrollY / fim) : 0));
       const nova = medir(altura);
       setPosicao((atual) =>
-        atual.acima === nova.acima &&
-        atual.abaixo === nova.abaixo &&
-        atual.corte === nova.corte &&
+        atual.tema === nova.tema &&
         atual.secao === nova.secao
           ? atual
           : nova,
@@ -125,10 +117,9 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
   );
 
   const secao = aberto ? null : posicao.secao;
-  const temaDeCima = aberto ? 'branco' : posicao.acima;
-  const dividida = !aberto && posicao.acima !== posicao.abaixo;
+  const tema = aberto ? 'branco' : posicao.tema;
 
-  const conteudo = (interativa: boolean) => (
+  const conteudo = (
     <>
       <div className="navbar-marca">
         <a href={pagina === 'home' ? '#abertura' : '/'} className="navbar-nome">
@@ -156,7 +147,7 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
         <button
           type="button"
           className="navbar-menu"
-          ref={interativa ? alternar : undefined}
+          ref={alternar}
           aria-expanded={aberto}
           aria-controls="menu"
           aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
@@ -170,23 +161,11 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
 
   return (
     <>
-      <header className="navbar" data-tema={temaDeCima} ref={barra}>
-        {conteudo(true)}
+      <header className="navbar" data-tema={tema} ref={barra}>
+        {conteudo}
         {pagina === 'home' && <span className="progresso" aria-hidden="true" />}
       </header>
-      {dividida && (
-        <div
-          className="navbar navbar-copia"
-          data-tema={posicao.abaixo}
-          style={{ clipPath: `inset(${posicao.corte}px 0 0 0)` }}
-          aria-hidden="true"
-          inert
-        >
-          {conteudo(false)}
-          <span className="progresso" />
-        </div>
-      )}
-      <div className="menu" data-aberto={aberto}>
+      <div className="menu" data-aberto={aberto} inert={!aberto}>
         <button type="button" className="menu-fundo" tabIndex={-1} aria-hidden="true" onClick={() => mudar(false)} />
         <nav className="menu-painel" id="menu" aria-label="Menu">
           {listas.map((grupo) => (
@@ -206,7 +185,6 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
                   <li key={link.rotulo}>
                     <a href={`${raiz}#${link.alvo}`} onClick={() => mudar(false)}>
                       {link.rotulo}
-                      {'nota' in link && <span className="menu-nota">{link.nota}</span>}
                       <SetaDireita tamanho={18} />
                     </a>
                   </li>

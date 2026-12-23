@@ -51,9 +51,10 @@ test('cada versão de fotos usa só o que mostra, e tudo existe', () => {
   const nenhuma = arquivosDeFoto('nenhuma');
   assert.ok(todas.includes('pessoas/marcos.webp'));
   assert.ok(!semPadeiro.some((a) => a.includes('marcos') || a.startsWith('padeiro')));
-  assert.equal(semPadeiro.filter((a) => a.startsWith('pessoas/')).length, 119);
+  assert.equal(semPadeiro.filter((a) => a.startsWith('pessoas/')).length, 120);
   assert.ok(nenhuma.every((a) => a.startsWith('padaria-maos-')));
-  assert.equal(fotoDaPadaria('sem-padeiro'), null);
+  assert.equal(fotoDaPadaria('sem-padeiro'), '/fotos/pessoas/padaria.webp');
+  assert.equal(fotoDaPadaria('nenhuma'), null);
   for (const arquivo of [...todas, ...semPadeiro, ...nenhuma]) {
     assert.ok(existsSync(new URL(`../imagens/${arquivo}`, import.meta.url)), arquivo);
   }

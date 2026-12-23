@@ -7,9 +7,14 @@ export function Resposta() {
       <div className="resposta-texto">
         <h2 className="titulo">Seu cliente só abre e responde.</h2>
         <ul>
-          <li>Sem senha</li>
-          <li>Sem aplicativo</li>
-          <li>Com o nome do seu escritório</li>
+          {['Sem senha', 'Sem aplicativo', 'Com o nome do seu escritório'].map((vantagem) => (
+            <li key={vantagem}>
+              <i>
+                <Check tamanho={22} />
+              </i>
+              {vantagem}
+            </li>
+          ))}
         </ul>
       </div>
       <Celular descricao="Exemplo da página do cliente, com três opções de resposta.">

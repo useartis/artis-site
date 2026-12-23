@@ -11,10 +11,9 @@ export function Ia() {
   return (
     <section className="cena ia" data-cena="ia" data-tema="bege-escuro">
       <div className="ia-texto">
-        <p className="em-estudo">Em estudo, ainda não funciona</p>
         <h2 className="titulo">A ideia: perguntar quem falta, pelo celular.</h2>
       </div>
-      <Celular descricao="Exemplo de conversa com uma IA sobre quem falta responder. Em estudo.">
+      <Celular descricao="Exemplo de conversa com uma IA sobre quem falta responder.">
         <div className="pagina-ia">
           <div className="ia-topo">
             <span>

@@ -33,5 +33,5 @@ export const site: Site = {
   cidade: null,
   email: { estado: 'preenchido', valor: 'novelolab.contato@gmail.com' },
   publicadoEm: { estado: 'preenchido', valor: '23/12/2026' },
-  fotos: lerFotos(process.env.SITE_FOTOS, 'nenhuma'),
+  fotos: lerFotos(process.env.SITE_FOTOS, 'sem-padeiro'),
 };

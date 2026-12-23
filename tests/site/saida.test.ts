@@ -36,3 +36,7 @@ test('o nome antigo não aparece no que é publicado', () => {
     assert.doesNotMatch(ler(arquivo), /artha/i, arquivo);
   }
 });
+
+test('o menu fechado sai do teclado', () => {
+  assert.match(ler('index.html'), /<div class="menu" data-aberto="false" inert="">/);
+});
