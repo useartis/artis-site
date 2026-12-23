@@ -14,6 +14,7 @@ function Resposta({ texto, children }: { texto: string; children?: ReactNode }) 
         <i />
         <i />
       </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       {logo && <img src={logo} alt="" width={20} height={20} />}
       <p>
         {texto.split(' ').map((palavra, i) => (
