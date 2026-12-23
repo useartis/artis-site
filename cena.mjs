@@ -18,11 +18,11 @@ async function medir() {
   const [c, p] = await abrir({ viewport: { width: 393, height: 760 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await chegar(p);
-  log.quadros = await p.evaluate(async () => { const d = []; let a = performance.now(); const f = a + 9500; while (a < f) { const t = await new Promise(requestAnimationFrame); d.push(t - a); a = t; } d.shift(); d.sort((x, y) => x - y); return { n: d.length, media: d.reduce((x, y) => x + y) / d.length, p95: d[Math.floor(d.length * .95)], pior: d.at(-1), acima20: d.filter(x => x > 20).length }; });
+  log.quadros = await p.evaluate(async () => { const d = [], onde = []; const ini = performance.now(); let a = ini; const f = a + 11500; while (a < f) { const t = await new Promise(requestAnimationFrame); d.push(t - a); if (t - a > 20) onde.push([Math.round(a - ini), Math.round(t - a)]); a = t; } d.shift(); d.sort((x, y) => x - y); return { onde, n: d.length, media: d.reduce((x, y) => x + y) / d.length, p95: d[Math.floor(d.length * .95)], pior: d.at(-1), acima20: d.filter(x => x > 20).length }; });
   await c.close();
 }
 const cel = { viewport: { width: 393, height: 760 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-if (nome === 'chromium') await medir();
+if (nome === 'chromium') { await medir(); log.primeira = log.quadros; await medir(); }
 await filmar('celular', cel, true);
 if (nome === 'chromium') { await filmar('filme', { viewport: { width: 786, height: 1520 }, gravar: { width: 786, height: 1520 } }, false).catch(e => log.erros.push(String(e))); await filmar('computador', { viewport: { width: 1440, height: 900 } }, true); }
 const [c, p] = await abrir({ viewport: { width: 393, height: 760 }, reducedMotion: 'reduce' }); await chegar(p); await p.waitForTimeout(400); await p.screenshot({ path: `saida/cena-${nome}-parado.jpg`, type: 'jpeg', quality: 60 });
