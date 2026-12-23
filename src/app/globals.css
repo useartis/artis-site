@@ -461,7 +461,7 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
 .ia-topo { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 14px; }
 .ia-topo span { font-size: 17px; font-weight: 600; }
 .ia-ola { position: absolute; inset: 0 24px calc(var(--corte) + 76px); display: grid; place-content: center; text-align: center; visibility: hidden; }
-.ia-ola p { font: 500 31px/1.15 var(--titulo); letter-spacing: -0.02em; }
+.ia-ola p { font: 500 30px/1.15 var(--titulo); letter-spacing: -0.02em; white-space: nowrap; }
 .ia-conversa { display: flex; flex-direction: column; gap: 14px; padding: 10px 20px; font-size: 16px; }
 .pergunta { align-self: flex-end; background: #45433d; border-radius: 20px 20px 5px; padding: 10px 16px; }
 .ia-resposta { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; line-height: 1.45; }
