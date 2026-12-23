@@ -27,3 +27,4 @@ await filmar('celular', cel, true);
 if (nome === 'chromium') { await filmar('filme', { viewport: { width: 786, height: 1520 }, gravar: { width: 786, height: 1520 } }, false).catch(e => log.erros.push(String(e))); await filmar('computador', { viewport: { width: 1440, height: 900 } }, true); }
 const [c, p] = await abrir({ viewport: { width: 393, height: 760 }, reducedMotion: 'reduce' }); await chegar(p); await p.waitForTimeout(400); await p.screenshot({ path: `saida/cena-${nome}-parado.jpg`, type: 'jpeg', quality: 60 });
 await writeFile(`saida/cena-${nome}.json`, JSON.stringify(log)); await b.close(); process.exit(0);
+
