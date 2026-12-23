@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { cenas, type Tema } from '../lib/cenas.ts';
 import { Fechar, Lista, Mais, Menos, SetaDireita } from './icones.tsx';
@@ -203,11 +202,11 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
               <ul>
                 {grupo.links.map((link) => (
                   <li key={link.rotulo}>
-                    <Link href={`/#${link.alvo}`} onClick={() => mudar(false)}>
+                    <a href={`${raiz}#${link.alvo}`} onClick={() => mudar(false)}>
                       {link.rotulo}
                       {'nota' in link && <span className="menu-nota">{link.nota}</span>}
                       <SetaDireita tamanho={18} />
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

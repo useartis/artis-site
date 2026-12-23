@@ -16,7 +16,7 @@ const recortes = [
 ] as const;
 
 const alternativo = {
-  padeiro: 'Homem de avental e boné trabalhando em uma padaria.',
+  padeiro: 'Homem de boné, óculos e avental em uma padaria.',
   'padaria-maos': 'Mãos trabalhando a massa em uma padaria.',
 };
 
