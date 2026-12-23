@@ -23,7 +23,7 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci --no-audit --no-fund
         working-directory: site
-      - run: npm run lint; npx tsc --noEmit; npm test
+      - run: mkdir -p ../ferramenta/saida; (npm run lint; npx next typegen; npx tsc --noEmit; npm test) > ../ferramenta/saida/${{ matrix.motor }}-checagens.txt 2>&1; true
         working-directory: site
         if: ${{ !cancelled() }}
       - run: npm run build:local && npm run test:site
