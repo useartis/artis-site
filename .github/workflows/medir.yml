@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [folhas, correcao/movimento-home]
-        motor: [chromium, webkit]
+        ref: [correcao/movimento-home]
+        motor: [chromium]
     steps:
       - uses: actions/checkout@v4
         with: { path: ferramenta, persist-credentials: false }
