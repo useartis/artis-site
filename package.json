@@ -1,0 +1,29 @@
+{
+  "name": "artis-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "dev": "node scripts/preparar.ts && next dev",
+    "build": "node scripts/preparar.ts && next build",
+    "build:local": "node scripts/preparar.ts && SITE_LOCAL=1 next build",
+    "serve": "node scripts/servir.ts",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.ts",
+    "test:site": "node --test tests/site/*.test.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "typescript": "6.0.3"
+  }
+}
