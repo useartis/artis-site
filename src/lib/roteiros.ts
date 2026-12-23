@@ -36,18 +36,16 @@ function escrever(roteiro: gsap.core.Timeline, alvo: Element, segundos: number) 
     .to(letras, { n: texto.length, duration: segundos, ease: 'none', onUpdate: () => void (alvo.textContent = texto.slice(0, Math.round(letras.n))) });
 }
 
-function conversa(q: gsap.utils.SelectorFunc) {
-  const roteiro = gsap.timeline({ delay: 0.5 });
-  const entrar = (alvo: Element | undefined, lado: string) => {
-    if (!alvo) return;
+// A primeira mensagem entra ao abrir a página; o resto espera a conversa aparecer na tela.
+function conversa(q: gsap.utils.SelectorFunc, raiz: HTMLElement) {
+  const [primeira, ...seguintes] = q('.balao-enviado').filter(visivel);
+  const enviar = (roteiro: gsap.core.Timeline, balao: Element) =>
     roteiro
-      .from(alvo.previousElementSibling, { opacity: 0, duration: 0.25 })
-      .from(alvo, { autoAlpha: 0, y: 18, scale: 0.92, transformOrigin: lado, duration: 0.45, ease: 'back.out(1.5)' }, '<0.1');
-  };
-  for (const balao of q('.balao-enviado').filter(visivel)) {
-    entrar(balao, '100% 100%');
-    roteiro.to({}, { duration: 0.45 });
-  }
+      .from(balao.previousElementSibling, { opacity: 0, duration: 0.25 })
+      .from(balao, { autoAlpha: 0, y: 18, scale: 0.92, transformOrigin: '100% 100%', duration: 0.45, ease: 'back.out(1.5)' }, '<0.1');
+  enviar(gsap.timeline({ delay: 0.4 }), primeira!);
+  const roteiro = gsap.timeline({ scrollTrigger: { trigger: raiz, start: 'center 85%', once: true } }).to({}, { duration: 1.4 });
+  for (const balao of seguintes) enviar(roteiro, balao).to({}, { duration: 0.45 });
   const [recebida] = q('.recebida');
   roteiro
     .from(recebida!.previousElementSibling, { opacity: 0, duration: 0.25 })
@@ -105,6 +103,8 @@ function resposta(q: gsap.utils.SelectorFunc) {
   };
   const roteiro = gsap.timeline().call(marcar(false), [], 0).set(q('.confirmada'), { autoAlpha: 0, yPercent: 12 }, 0);
   escrever(roteiro, nome, 1);
+  marcar(false)();
+  nome.textContent = '';
   roteiro
     .fromTo(toque, { x: () => noBotao().x + 60, y: () => noBotao().y + 190, autoAlpha: 0 }, { x: () => noBotao().x, y: () => noBotao().y, autoAlpha: 1, duration: 0.8, ease: 'power2.inOut' }, '+=0.2')
     .to(toque, { scale: 0.7, duration: 0.14 })

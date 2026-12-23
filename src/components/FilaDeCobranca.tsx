@@ -37,7 +37,7 @@ export function FilaDeCobranca() {
         setEtapa(ultimo ? 'fim' : 'escolher');
         if (!ultimo) setIndice(indice + 1);
       })
-      .fromTo(conteudo, { x: 36 }, { x: 0, opacity: 1, duration: duracao, ease: 'power2.out', stagger: duracao / 6 });
+      .fromTo(conteudo, { x: 36 }, { x: 0, opacity: 1, duration: duracao, ease: 'power2.out', stagger: duracao / 6, immediateRender: false });
   }
 
   function abrir() {

@@ -15,7 +15,7 @@ export function Roteiro({ nome, className, children }: Props) {
     if (!alvo) return;
     alvo.dataset.pronto = '';
     if (menosMovimento()) return;
-    const contexto = gsap.context(() => roteiros[nome](gsap.utils.selector(alvo), alvo), alvo);
+    const contexto = gsap.context(() => roteiros[nome](gsap.utils.selector(alvo), alvo));
     return () => contexto.revert();
   }, [nome]);
 

@@ -378,7 +378,7 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
 .pular { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: none; cursor: pointer; min-height: 44px; padding: 0 28px; border: 1px solid #c9c5b8; border-radius: 28px; font-size: 17px; font-weight: 500; }
 .cartao { position: relative; }
 .cartao[data-etapa='fim'] > :not(.cartao-fim) { visibility: hidden; }
-.cartao-fim { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
+.cartao-fim { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; text-wrap: balance; }
 @media (hover: hover) { .pular:enabled:hover { background: var(--bege); } }
 .fila { display: none; }
 .depois { display: flex; justify-content: space-between; gap: 12px; padding: 14px 8px 0; font-size: 16px; }
@@ -575,8 +575,8 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
 .rodape-topo { display: flex; flex-direction: column; gap: 16px; font-size: 16px; }
 .rodape a { display: inline-flex; align-items: center; min-height: 44px; color: var(--branco); text-decoration: none; }
 .rodape-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.rodape-logo { display: flex; justify-content: space-between; color: var(--branco); font-size: min(38vw, 560px); line-height: 0.86; letter-spacing: 0; }
-.rodape-letra { overflow: hidden; }
+.rodape-logo { display: flex; justify-content: space-between; color: var(--branco); font-size: min((100vw - 2 * var(--m)) / 2.55, 508px); line-height: 0.86; letter-spacing: 0; }
+.rodape-letra { flex: none; overflow: hidden; }
 .rodape-letra > span { display: block; padding-top: 0.04em; }
 .rodape-aviso { max-width: 660px; font-size: 14px; }
 @media (min-width: 768px) { .rodape-topo { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
