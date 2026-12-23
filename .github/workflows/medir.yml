@@ -1,0 +1,41 @@
+name: Medir home
+on:
+  push:
+    branches: [medicao/home]
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [folhas, correcao/movimento-home]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ferramenta, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: site, ref: '${{ matrix.ref }}', persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - run: npm run lint && npx tsc --noEmit && npm test
+        working-directory: site
+        if: ${{ !cancelled() }}
+      - run: npm run build:local && npm run test:site
+        working-directory: site
+      - run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps chromium webkit >/dev/null
+        working-directory: ferramenta
+      - run: |
+          (cd ../site && npm run serve &) ; sleep 3
+          node medir.mjs
+        working-directory: ferramenta
+      - id: nome
+        if: ${{ !cancelled() }}
+        env: { REF: '${{ matrix.ref }}' }
+        run: echo "nome=$(echo "$REF" | tr / -)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'medidas-${{ steps.nome.outputs.nome }}', path: ferramenta/saida, retention-days: 7 }
