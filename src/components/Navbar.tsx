@@ -72,6 +72,14 @@ const cores = {
   preto: { '--fundo': 'var(--preto)', ...noEscuro },
 } satisfies Record<Tema, Record<`--${string}`, string>>;
 
+// O GSAP não interpola var() dentro de outra variável: precisa da cor pronta.
+function coresProntas(tema: Tema): Record<string, string> {
+  const raiz = getComputedStyle(document.documentElement);
+  return Object.fromEntries(
+    Object.entries(cores[tema]).map(([nome, cor]) => [nome, cor.replace(/^var\((.+)\)$/, (_, v) => raiz.getPropertyValue(v))]),
+  );
+}
+
 export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
   const [noTopo, setNoTopo] = useState(0);
   const [aberto, setAberto] = useState(false);
@@ -106,7 +114,7 @@ export function Navbar({ pagina }: { pagina: 'home' | 'texto' }) {
   }, [pagina]);
 
   useEffect(() => {
-    gsap.to(barra.current, { ...cores[tema], duration: menosMovimento() ? 0 : 0.3, ease: 'power1.inOut', overwrite: true });
+    gsap.to(barra.current, { ...coresProntas(tema), duration: menosMovimento() ? 0 : 0.3, ease: 'power1.inOut', overwrite: true });
   }, [tema]);
 
   useLayoutEffect(() => {
