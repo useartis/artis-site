@@ -2,6 +2,7 @@ name: Medir home
 on:
   push:
     branches: [medicao/home]
+    paths: [medir.mjs, .github/workflows/medir.yml]
 permissions:
   contents: write
 jobs:
