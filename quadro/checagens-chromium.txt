@@ -8,11 +8,11 @@ Generating route types...
 > artis-site@0.1.0 test
 > node --test tests/*.test.ts
 
-✔ cada opção gera a sua mensagem de WhatsApp (1.577859ms)
-✔ a produção falha enquanto faltar dado do responsável (0.532248ms)
-✔ a carteira mostra 119 clientes, um por lugar (4.272369ms)
-✔ faltam 34 dos 120: 33 sorteados e a padaria (0.150195ms)
-✔ cada versão de fotos usa só o que mostra, e tudo existe (2.041342ms)
+✔ cada opção gera a sua mensagem de WhatsApp (1.478858ms)
+✔ a produção falha enquanto faltar dado do responsável (0.542438ms)
+✔ a carteira mostra 119 clientes, um por lugar (1.88861ms)
+✔ faltam 34 dos 120: 33 sorteados e a padaria (0.154543ms)
+✔ cada versão de fotos usa só o que mostra, e tudo existe (2.343928ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -20,4 +20,4 @@ Generating route types...
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 112.327452
+ℹ duration_ms 122.080926
