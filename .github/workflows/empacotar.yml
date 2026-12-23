@@ -1,0 +1,25 @@
+name: Empacotar home de teste
+on:
+  push:
+    branches: [medicao/home]
+    paths: [.github/workflows/empacotar.yml]
+permissions:
+  contents: write
+jobs:
+  empacotar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site, ref: animacoes-da-home, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund && npm run build
+        working-directory: site
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git -C site rev-parse HEAD > commit.txt
+          tar -C site/out -czf out.tgz .
+          git clone -q --depth 1 -b medicao/saida "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" saida-git && cd saida-git
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          mkdir -p pacote && cp ../out.tgz ../commit.txt pacote/ && git add -A && git commit -qm "Pacote da home de teste" && git push -q origin medicao/saida
