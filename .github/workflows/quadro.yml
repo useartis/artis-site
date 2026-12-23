@@ -1,0 +1,31 @@
+name: Conferir home em quadro
+on:
+  push:
+    branches: [medicao/home]
+    paths: [relativo.py, quadro.mjs, .github/workflows/quadro.yml]
+permissions:
+  contents: write
+jobs:
+  quadro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { motor: [chromium, webkit] } }
+    env: { MOTOR: '${{ matrix.motor }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: f, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: s, ref: medicao/saida, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - working-directory: f
+        run: |
+          mkdir out && tar -C out -xzf ../s/pacote/out.tgz && python3 relativo.py out rel
+          npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps "$MOTOR" >/dev/null
+          node quadro.mjs
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git clone -q --depth 1 -b medicao/saida "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" g && cd g
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          mkdir -p quadro && cp ../f/saida/* quadro/ && echo "$GITHUB_SHA" > "quadro/$MOTOR.sha" && git add -A && git commit -qm "Quadro $MOTOR"
+          for i in 1 2 3 4; do git push -q origin medicao/saida && break; git pull -q --rebase origin medicao/saida; done
