@@ -1,5 +1,5 @@
 import { Celular } from '../Celular.tsx';
-import { SetaCima, Voltar } from '../icones.tsx';
+import { SetaCima } from '../icones.tsx';
 import { Roteiro } from '../Roteiro.tsx';
 
 const faltando = [
@@ -31,11 +31,12 @@ export function Ia() {
         <Celular descricao="Exemplo de conversa com o Claude sobre quem falta responder. Em estudo.">
           <div className="pagina-ia">
             <div className="ia-topo">
-              <span>
-                <Voltar />
-                Claude
-              </span>
+              <span>Claude</span>
               <small>exemplo</small>
+            </div>
+            <div className="ia-ola">
+              <p>Bom dia, Marina</p>
+              <small>120 clientes na carteira</small>
             </div>
             <div className="ia-conversa">
               <p className="pergunta">Quem falta no Simples?</p>
@@ -68,7 +69,8 @@ export function Ia() {
               </div>
             </div>
             <div className="ia-perguntar">
-              Pergunte da sua carteira
+              <span className="ia-dica">Pergunte ao Claude</span>
+              <span className="ia-digitado" />
               <i>
                 <SetaCima tamanho={18} />
               </i>
