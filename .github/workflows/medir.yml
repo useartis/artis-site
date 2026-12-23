@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [correcao/movimento-home]
+        ref: [animacoes-da-home]
         motor: [chromium]
     steps:
       - uses: actions/checkout@v4
