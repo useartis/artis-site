@@ -3,7 +3,7 @@ import { Check, SetaDireita } from '../icones.tsx';
 
 export function Resposta() {
   return (
-    <section className="cena resposta" id="resposta" data-tema="bege">
+    <section className="cena resposta" data-cena="resposta" data-tema="bege">
       <div className="resposta-texto">
         <h2 className="titulo">Seu cliente só abre e responde.</h2>
         <ul>

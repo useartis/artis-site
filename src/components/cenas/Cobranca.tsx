@@ -30,7 +30,7 @@ const fila = [
 export function Cobranca() {
   const semRostos = site.fotos === 'nenhuma';
   return (
-    <section className="cena cobranca" id="cobranca" data-tema="branco">
+    <section className="cena cobranca" data-cena="cobranca" data-tema="branco">
       <div className="cobranca-carteira">
         <h2 className="titulo">Cobre 34 clientes, não 120.</h2>
         <div role="img" aria-label="Exemplo da fila de cobrança: 34 clientes faltam e 86 responderam.">

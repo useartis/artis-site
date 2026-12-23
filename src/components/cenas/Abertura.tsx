@@ -13,7 +13,7 @@ const descricao = (vezes: string) =>
 
 export function Abertura() {
   return (
-    <section className="cena abertura" id="abertura" data-tema="branco">
+    <section className="cena abertura" data-cena="abertura" data-tema="branco">
       <div className="abertura-texto">
         <h1 className="titulo">O cliente diz que nunca viu o aviso.</h1>
         <p className="linha-fina">Sistema de avisos para escritório de contabilidade.</p>

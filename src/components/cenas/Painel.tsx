@@ -27,7 +27,7 @@ const linhas = [
 
 export function Painel() {
   return (
-    <section className="cena painel" id="painel" data-tema="branco">
+    <section className="cena painel" data-cena="painel" data-tema="branco">
       <h2 className="titulo">Um aviso. A carteira inteira na mesma tela.</h2>
       <div
         className="quadro"

@@ -51,12 +51,14 @@ type Posicao = { acima: Tema; abaixo: Tema; corte: number; secao: Secao | null }
 const inicio: Posicao = { acima: 'branco', abaixo: 'branco', corte: 0, secao: null };
 
 function medir(altura: number): Posicao {
-  const elementos = cenas.map((cena) => ({ cena, el: document.getElementById(cena.id) }));
+  const elementos = cenas.map((cena) => ({ cena, el: document.querySelector(`[data-cena="${cena.id}"]`) }));
+  // cenas se sobrepõem: vale a última que já passou de y
   const na = (y: number) =>
-    elementos.find(({ el }) => el && el.getBoundingClientRect().bottom > y) ?? elementos.at(-1);
+    elementos.findLast(({ el }) => el && el.getBoundingClientRect().top < y + 1) ?? elementos[0];
   const acima = na(0);
   const abaixo = na(altura);
-  const limite = acima?.el?.getBoundingClientRect().bottom ?? altura;
+  const seguinte = acima && elementos[elementos.indexOf(acima) + 1];
+  const limite = seguinte?.el?.getBoundingClientRect().top ?? altura;
   return {
     acima: acima?.cena.tema ?? 'branco',
     abaixo: abaixo?.cena.tema ?? 'branco',

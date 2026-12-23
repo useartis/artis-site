@@ -39,7 +39,7 @@ function variaveis(indice: number): CSSProperties {
 
 export function Carteira() {
   return (
-    <section className="cena carteira" id="carteira" data-tema="preto">
+    <section className="cena carteira" data-cena="carteira" data-tema="preto">
       <h2 className="titulo">Agora multiplique pela carteira.</h2>
       <RevelarCarteira>
         <div

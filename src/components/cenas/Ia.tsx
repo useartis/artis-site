@@ -9,7 +9,7 @@ const faltando = [
 
 export function Ia() {
   return (
-    <section className="cena ia" id="ia" data-tema="bege-escuro">
+    <section className="cena ia" data-cena="ia" data-tema="bege-escuro">
       <div className="ia-texto">
         <p className="em-estudo">Em estudo, ainda não funciona</p>
         <h2 className="titulo">A ideia: perguntar quem falta, pelo celular.</h2>
