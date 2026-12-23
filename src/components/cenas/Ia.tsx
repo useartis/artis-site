@@ -32,7 +32,7 @@ export function Ia() {
           <div className="pagina-ia">
             <div className="ia-topo">
               <span>Claude</span>
-              <small>exemplo</small>
+              <small>exemplo, em estudo</small>
             </div>
             <div className="ia-ola">
               <p>Bom dia, Marina</p>
