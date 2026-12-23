@@ -4,3 +4,8 @@ out/
 next-env.d.ts
 public/fotos/
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
