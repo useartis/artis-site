@@ -11,7 +11,7 @@ async function abrir(o) { const c = await b.newContext(o); const p = await c.new
 async function filmar(n, o, fotos) {
   const [c, p] = await abrir({ ...o, recordVideo: { dir: 'video', size: o.gravar ?? o.viewport } });
   const t0 = Date.now(); log[n + 'Inicio'] = t0; await chegar(p);
-  for (let i = 0; i < 14; i++) { await p.waitForTimeout(650); if (fotos) await p.screenshot({ path: `saida/cena-${nome}-${n}-${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 60 }); }
+  for (let i = 0; i < (fotos ? 14 : 21); i++) { await p.waitForTimeout(650); if (fotos) await p.screenshot({ path: `saida/cena-${nome}-${n}-${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 60 }); }
   await c.close(); await rename(await p.video().path(), `saida/cena-${nome}-${n}.webm`);
 }
 async function medir() {
