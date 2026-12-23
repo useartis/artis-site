@@ -6,8 +6,8 @@
  ],
  "falhas": [
   "404 http://localhost:4300/a/b/fontes.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf",
-  "404 http://localhost:4300/a/b/privacidade.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf",
-  "404 http://localhost:4300/a/b/termos.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf"
+  "404 http://localhost:4300/a/b/termos.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf",
+  "404 http://localhost:4300/a/b/privacidade.html/__next._tree.txt?_rsc=5CB68i4pnAekjehf"
  ],
  "cores": [
   [
