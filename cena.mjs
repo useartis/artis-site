@@ -29,3 +29,4 @@ const [c, p] = await abrir({ viewport: { width: 393, height: 760 }, reducedMotio
 await writeFile(`saida/cena-${nome}.json`, JSON.stringify(log)); await b.close(); process.exit(0);
 
 
+
