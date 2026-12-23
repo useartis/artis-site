@@ -609,3 +609,4 @@ a.botao-claro:active :is(.botao-pilula, .botao-bola) { background: var(--bege-es
 @media (min-width: 768px) and (max-width: 1279px) { .navbar-marca { gap: 8px; } .navbar-secao { padding-left: 12px; } }
 /* abaixo de 360 px o nome da seção não cabe ao lado dos botões */
 @media (max-width: 359px) { .navbar-secao { display: none; } .resposta .celular { height: 760px; } .ilha { left: calc(50% - 38px); width: 76px; } .sinais { right: 14px; } .hora { left: 14px; } }
+@media (min-width: 1280px) { .resposta-padaria { font-size: min(23px, 1.655vw); } }
