@@ -30,6 +30,25 @@ function soltarCobertas(folhas: HTMLElement[]) {
   });
 }
 
+// A cena que fica recua um pouco e o título da que chega sobe junto com ela.
+function passar(folhas: HTMLElement[]) {
+  folhas.slice(1).forEach((chega, i) => {
+    const trigger = `#${chega.dataset.cena}`;
+    gsap.to(folhas[i]!, {
+      y: () => window.innerHeight * -0.14,
+      ease: 'none',
+      scrollTrigger: { trigger, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true },
+    });
+    gsap.from(chega.querySelector('.titulo'), {
+      y: 48,
+      opacity: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: { trigger, start: 'top 70%', once: true },
+    });
+  });
+}
+
 // o Tab não rola até um item coberto pela cena seguinte
 function revelar({ target }: FocusEvent) {
   if (!(target instanceof HTMLElement)) return;
@@ -66,7 +85,10 @@ export function Folhas() {
     });
     document.documentElement.classList.add('folhas');
     document.addEventListener('focusin', revelar);
-    const contexto = gsap.context(() => soltarCobertas(folhas));
+    const contexto = gsap.context(() => {
+      soltarCobertas(folhas);
+      passar(folhas);
+    });
     return () => {
       contexto.revert();
       observador.disconnect();

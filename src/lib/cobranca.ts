@@ -15,3 +15,19 @@ export function lugar(indice: number, total: number) {
 export function indiceDaPadaria(total: number): number {
   return 2 * total - 1;
 }
+
+export type NaFila = {
+  sigla: string;
+  cliente: string;
+  contato: string | null;
+  detalhe: string;
+  situacao: string;
+  tom: 'abriu' | 'nao-abriu';
+};
+
+export const fila: NaFila[] = [
+  { sigla: 'PE', cliente: 'Padaria Estrela', contato: 'Marcos', detalhe: 'Marcos Lima, não abriu', situacao: 'Não abriu', tom: 'nao-abriu' },
+  { sigla: 'OD', cliente: 'Oficina Dois Irmãos', contato: null, detalhe: 'Abriu, não respondeu', situacao: 'Abriu, não respondeu', tom: 'abriu' },
+  { sigla: 'BT', cliente: 'Bar do Tito', contato: null, detalhe: 'Não abriu', situacao: 'Não abriu', tom: 'nao-abriu' },
+  { sigla: 'CS', cliente: 'Clínica Sorriso', contato: null, detalhe: 'Não abriu', situacao: 'Não abriu', tom: 'nao-abriu' },
+];
