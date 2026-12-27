@@ -8,9 +8,11 @@ export const metadata: Metadata = { title: `Privacidade | ${site.nome}` };
 export default function Privacidade() {
   return (
     <PaginaDeTexto titulo="Privacidade">
+      <p>Última atualização: {texto(site.publicadoEm)}.</p>
       <p>
         Responsável: {texto(site.responsavel)}
-        {site.documento && `, ${site.documento}`}, {texto(site.cidade)}. Contato: {texto(site.email)}.
+        {site.documento && `, ${site.documento}`}
+        {site.cidade && `, ${site.cidade}`}. Contato: {texto(site.email)}.
       </p>
       <p>
         <strong>O botão:</strong> ele abre uma conversa no WhatsApp com uma mensagem pronta, que inclui a opção que

@@ -2,7 +2,7 @@ import { numeros } from '../../lib/numeros.ts';
 
 export function Numeros() {
   return (
-    <section className="cena numeros" id="numeros" data-tema="bege">
+    <section className="cena numeros" data-cena="numeros" data-tema="bege">
       <h2 className="titulo">Não é só no seu escritório.</h2>
       <ul>
         {numeros.map((n) => (

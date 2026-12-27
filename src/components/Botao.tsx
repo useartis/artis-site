@@ -9,6 +9,7 @@ type Props = {
 } & (
   | { tipo: 'link'; href: string; externo?: boolean }
   | { tipo: 'desenho' }
+  | { tipo: 'acao'; aoTocar: () => void; parado: boolean }
 );
 
 export function Botao(props: Props) {
@@ -23,6 +24,13 @@ export function Botao(props: Props) {
     </>
   );
   if (props.tipo === 'desenho') return <span className={`${classes} botao-desenho`}>{miolo}</span>;
+  if (props.tipo === 'acao') {
+    return (
+      <button type="button" className={classes} onClick={props.aoTocar} disabled={props.parado}>
+        {miolo}
+      </button>
+    );
+  }
   return (
     <a className={classes} href={props.href} {...(props.externo ? { target: '_blank', rel: 'noopener' } : {})}>
       {miolo}

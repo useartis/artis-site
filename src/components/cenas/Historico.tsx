@@ -57,7 +57,7 @@ function Foto() {
 
 export function Historico() {
   return (
-    <section className="cena historico" id="historico" data-tema="preto">
+    <section className="cena historico" data-cena="historico" data-tema="preto">
       <div className="historico-foto">
         <Foto />
         <p className="balao-foto">

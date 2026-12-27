@@ -20,6 +20,11 @@ test('o HTML já traz o link da primeira mensagem, sem JavaScript', () => {
   assert.ok(ler('index.html').includes(`href="${link}"`));
 });
 
+test('/termos existe, o rodapé leva até ela e o aviso das fotos segue a versão', () => {
+  assert.ok(ler('index.html').includes('href="/termos"'));
+  assert.equal(ler('termos.html').includes('As pessoas nas fotos são ilustração'), site.fotos !== 'nenhuma');
+});
+
 test('nenhuma página carrega recurso de outro site', () => {
   for (const pagina of arquivos.filter((a) => /\.(html|css)$/.test(a))) {
     assert.doesNotMatch(ler(pagina), /(src|srcset)="(https?:)?\/\/|url\(\s*["']?(https?:)?\/\/|<link[^>]+href="(https?:)?\/\//i, pagina);
@@ -30,4 +35,8 @@ test('o nome antigo não aparece no que é publicado', () => {
   for (const arquivo of arquivos.filter((a) => /\.(html|js|css|svg|txt)$/.test(a))) {
     assert.doesNotMatch(ler(arquivo), /artha/i, arquivo);
   }
+});
+
+test('o menu fechado sai do teclado', () => {
+  assert.match(ler('index.html'), /<div class="menu" data-aberto="false" inert="">/);
 });
