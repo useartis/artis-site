@@ -2,18 +2,16 @@
 
 import { useState } from 'react';
 import { avisosDeHoje, linkWhatsApp, mensagem, type Aviso } from '../lib/whatsapp.ts';
-import { Botao } from './Botao.tsx';
-import { Check } from './icones.tsx';
 
 export function Formulario({ nome, telefone }: { nome: string; telefone: string }) {
   const [aviso, setAviso] = useState<Aviso>(avisosDeHoje[0]);
   const textoDaMensagem = mensagem(aviso, nome);
 
   return (
-    <div className="conversa-grade">
-      <fieldset className="opcoes">
+    <>
+      <fieldset>
         <legend>
-          <h2 className="titulo">Como o seu escritório avisa os clientes hoje?</h2>
+          <h1 className="t">Como o seu escritório avisa os clientes hoje?</h1>
         </legend>
         {avisosDeHoje.map((opcao) => (
           <label className="opcao" key={opcao.id}>
@@ -26,20 +24,15 @@ export function Formulario({ nome, telefone }: { nome: string; telefone: string 
               onChange={() => setAviso(opcao)}
             />
             <span>{opcao.rotulo}</span>
-            <span className="opcao-marca" aria-hidden="true">
-              <Check />
-            </span>
           </label>
         ))}
       </fieldset>
-      <div className="envio">
-        <p className="mensagem-pronta" aria-live="polite">
-          {textoDaMensagem}
-        </p>
-        <Botao tipo="link" tom="claro" externo href={linkWhatsApp(telefone, textoDaMensagem)}>
-          Enviar no WhatsApp
-        </Botao>
-      </div>
-    </div>
+      <p className="mensagem-pronta" aria-live="polite">
+        {textoDaMensagem}
+      </p>
+      <a className="bt" href={linkWhatsApp(telefone, textoDaMensagem)} target="_blank" rel="noopener">
+        Enviar no WhatsApp
+      </a>
+    </>
   );
 }
