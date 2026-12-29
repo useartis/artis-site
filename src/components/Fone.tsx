@@ -35,6 +35,8 @@ export type Cliente = {
   quemRecomenda: string;
   titulo: ReactNode;
   recomendado: ReactNode;
+  // ex.: "a partir de julho"
+  aPartir?: string;
 };
 
 function Cabeca({ empresa }: { empresa: string }) {
@@ -112,7 +114,7 @@ export function TelaDoCliente({ cliente, resposta, moldura, aoResponder }: Props
         <>
           <p className="t tela-titulo">{cliente.titulo}</p>
           <div className="recomendado">
-            <p>Recomendado</p>
+            <p>{cliente.aPartir ? `Recomendado, ${cliente.aPartir}` : 'Recomendado'}</p>
             <p className="t">{cliente.recomendado}</p>
           </div>
           <div className="responder">

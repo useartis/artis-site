@@ -32,6 +32,7 @@ export function cabe(texto: string, largura: number): number {
 }
 
 export const fontesProntas = () => {
-  const titulo = familiaDoTitulo();
-  return Promise.all(['500', '600'].map((peso) => document.fonts.load(`${peso} 100px ${titulo}`)));
+  // só a primeira família: a reserva do next/font é uma fonte do sistema, que pode não existir e derruba o load
+  const titulo = familiaDoTitulo().split(',')[0];
+  return Promise.allSettled(['500', '600'].map((peso) => document.fonts.load(`${peso} 100px ${titulo}`)));
 };
