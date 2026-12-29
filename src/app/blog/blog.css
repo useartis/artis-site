@@ -1,0 +1,29 @@
+.blog :is(.blog-palavra, .blog-titulo, .blog-janela, .blog-folha, .blog-chamada, .blog-nota) { position: absolute; left: 0; top: 0; }
+.blog-palavra { z-index: 1; top: 12px !important; }
+.blog-titulo { z-index: 2; left: 32px !important; top: calc(150px + var(--n) * 214px) !important; width: 800px; font-size: 74px; line-height: 1.02; letter-spacing: -0.045em; white-space: normal; text-wrap: balance; }
+.blog-janela { z-index: 2; width: 516px; height: 640px; overflow: hidden; border-radius: 14px; background: var(--c1); }
+.blog-folha { width: 516px; height: 640px; padding: 40px; }
+.blog-assunto { font-weight: 600; font-size: 18px; }
+.blog-destaque { margin: 110px 0 64px; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+.blog-resumo { padding-top: 22px; border-top: 2px solid var(--preto); font-size: 21px; line-height: 1.45; }
+.blog-chamada { z-index: 20; left: 32px !important; top: auto !important; bottom: 32px; font: 500 30px/1.12 var(--serif); letter-spacing: -0.025em; }
+.blog-nota { z-index: 20; left: auto !important; top: auto !important; right: 32px; bottom: 36px; font-size: 15px; color: var(--c4); }
+
+.blog .estreito .blog-palavra { top: 70px !important; }
+.blog .estreito .blog-titulo { left: 24px !important; top: calc(92px + var(--n) * 92px) !important; width: 342px; font-size: 33px; }
+.blog .estreito .blog-janela { width: 342px; height: 396px; }
+.blog .estreito .blog-folha { width: 342px; height: 396px; padding: 24px; }
+.blog .estreito .blog-assunto { font-size: 15px; }
+.blog .estreito .blog-destaque { margin: 44px 0 32px; }
+.blog .estreito .blog-resumo { padding-top: 14px; font-size: 17px; }
+.blog .estreito .blog-chamada { left: 24px !important; top: 250px !important; bottom: auto; font-size: 24px; }
+.blog .estreito .blog-nota { right: 24px; bottom: 6px; }
+
+@media (scripting: none) {
+  .blog .palco { align-items: flex-start; }
+  .blog .palco :is(.blog-palavra, .blog-titulo, .blog-janela, .blog-folha, .blog-chamada, .blog-nota) { position: static; width: auto; height: auto; max-width: 100%; }
+  .blog .grao { display: none; }
+  .blog .blog-palavra { font-size: 72px; }
+  .blog .palco .blog-titulo { font-size: 33px; }
+  .blog-destaque { margin: 16px 0; font-size: 40px; }
+}
