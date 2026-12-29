@@ -83,10 +83,10 @@ b { font-weight: 600; }
 
 /* palco: cenas presas, desenhadas em 1440x900 ou 390x844 e escaladas */
 .palco-secao { position: relative; height: calc(var(--telas) * 100vh); height: calc(var(--telas) * 100svh); }
-.palco-preso { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.palco-preso { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
 .palco { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; isolation: isolate; }
 .palco.estreito { width: 390px; height: 844px; }
-.sangria { position: absolute; inset: 0 -100vw; }
+.sangria { position: absolute; inset: -100vh -100vw; }
 .grao { background: url('/grao.webp') 0 0 / 512px; mix-blend-mode: multiply; pointer-events: none; }
 @media (scripting: enabled) {
   .palco:not([data-pronto]) { visibility: hidden; }

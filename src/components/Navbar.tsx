@@ -28,10 +28,13 @@ export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
     pedir();
     window.addEventListener('scroll', pedir, { passive: true });
     window.addEventListener('resize', pedir);
+    // um palco avisa quando muda de cor sem a página rolar
+    window.addEventListener('navbar:olhar', pedir);
     return () => {
       cancelAnimationFrame(quadro);
       window.removeEventListener('scroll', pedir);
       window.removeEventListener('resize', pedir);
+      window.removeEventListener('navbar:olhar', pedir);
     };
   }, []);
 
@@ -76,10 +79,7 @@ export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
             {p.rotulo}
           </Link>
         ))}
-        <Link
-          href={contato.href}
-          className="navbar-contato"
-        >
+        <Link href={contato.href} className="navbar-contato">
           {contato.rotulo}
         </Link>
       </nav>

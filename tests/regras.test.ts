@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { planoPara, precos } from '../src/config/planos.ts';
 import { site, type Site } from '../src/config/site.ts';
 import { exigirDados } from '../src/lib/pendencias.ts';
 import { curva, roteiro } from '../src/lib/rolagem.ts';
@@ -23,9 +24,22 @@ test('cada opção gera a sua mensagem de WhatsApp', () => {
 test('a produção falha enquanto faltar dado do responsável', () => {
   const pendente = (rotulo: string) => ({ estado: 'pendente', rotulo }) as const;
   const incompleto: Site = { ...site, responsavel: pendente('responsável'), email: pendente('e-mail') };
-  assert.throws(() => exigirDados(incompleto, false), /falta responsável, e-mail/);
-  assert.doesNotThrow(() => exigirDados(incompleto, true));
-  assert.doesNotThrow(() => exigirDados(site, false));
+  assert.throws(() => exigirDados(incompleto, true, false), /falta responsável, e-mail/);
+  assert.doesNotThrow(() => exigirDados(incompleto, true, true));
+  assert.doesNotThrow(() => exigirDados(site, true, false));
+});
+
+test('a produção falha enquanto os preços não forem confirmados', () => {
+  assert.throws(() => exigirDados(site, false, false), /confirmação dos preços/);
+  assert.doesNotThrow(() => exigirDados(site, false, true));
+  if (!precos.confirmados) assert.throws(() => exigirDados(site, precos.confirmados, false));
+});
+
+test('cada tamanho de carteira cai no plano certo', () => {
+  const [menor, maior] = precos.planos;
+  assert.equal(planoPara(menor.ate), menor);
+  assert.equal(planoPara(menor.ate + 1), maior);
+  assert.equal(planoPara(maior.ate + 1), undefined);
 });
 
 test('a curva vai de 0 a 1, sem voltar', () => {
