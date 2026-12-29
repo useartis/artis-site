@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { contato } from '../config/links.ts';
-import { precos } from '../config/planos.ts';
+import { precos, semValor } from '../config/planos.ts';
 
 const inclui = [
   ['Carteira de clientes', 'Os dados de cada empresa em um lugar.'],
@@ -26,10 +26,14 @@ export function Planos({ titulo }: { titulo: [string, string] }) {
               {p.nome}
               <span>por mês, por escritório</span>
             </h3>
-            <p className="pl-valor">
-              <small>R$</small>
-              {p.valor}
-            </p>
+            {precos.confirmados ? (
+              <p className="pl-valor">
+                <small>R$</small>
+                {p.valor}
+              </p>
+            ) : (
+              <p className="pl-estudo">{semValor}</p>
+            )}
             <div className="pl-pe">
               <p>
                 <b>Até {p.ate} empresas</b>
@@ -59,7 +63,6 @@ export function Planos({ titulo }: { titulo: [string, string] }) {
           <br />
           {precos.semFidelidade}
         </p>
-        {!precos.confirmados && <p className="sem-nota">Valores em estudo</p>}
       </div>
     </section>
   );

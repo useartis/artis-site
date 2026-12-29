@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { precos } from '../../src/config/planos.ts';
 import { site } from '../../src/config/site.ts';
 import { avisosDeHoje, linkWhatsApp, mensagem } from '../../src/lib/whatsapp.ts';
 
@@ -48,4 +49,13 @@ test('o nome antigo não aparece no que é publicado', () => {
 
 test('o menu fechado sai do teclado', () => {
   assert.match(ler('index.html'), /<nav class="cortina" id="cortina" aria-label="Menu" inert="">/);
+});
+
+test('sem preço confirmado, nenhum valor em reais vai para a tela', { skip: precos.confirmados }, () => {
+  for (const arquivo of arquivos.filter((a) => a.endsWith('.html'))) {
+    const texto = ler(arquivo).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(texto, /R\$/, arquivo);
+  }
+  for (const arquivo of arquivos.filter((a) => /\.(html|js|txt)$/.test(a))) assert.doesNotMatch(ler(arquivo), /R\$\s*\d/, arquivo);
+  for (const pagina of ['index.html', 'planos.html']) assert.ok(ler(pagina).includes('Valores em estudo'), pagina);
 });

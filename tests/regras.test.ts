@@ -24,15 +24,9 @@ test('cada opção gera a sua mensagem de WhatsApp', () => {
 test('a produção falha enquanto faltar dado do responsável', () => {
   const pendente = (rotulo: string) => ({ estado: 'pendente', rotulo }) as const;
   const incompleto: Site = { ...site, responsavel: pendente('responsável'), email: pendente('e-mail') };
-  assert.throws(() => exigirDados(incompleto, true, false), /falta responsável, e-mail/);
-  assert.doesNotThrow(() => exigirDados(incompleto, true, true));
-  assert.doesNotThrow(() => exigirDados(site, true, false));
-});
-
-test('a produção falha enquanto os preços não forem confirmados', () => {
-  assert.throws(() => exigirDados(site, false, false), /confirmação dos preços/);
-  assert.doesNotThrow(() => exigirDados(site, false, true));
-  if (!precos.confirmados) assert.throws(() => exigirDados(site, precos.confirmados, false));
+  assert.throws(() => exigirDados(incompleto, false), /falta responsável, e-mail/);
+  assert.doesNotThrow(() => exigirDados(incompleto, true));
+  assert.doesNotThrow(() => exigirDados(site, false));
 });
 
 test('cada tamanho de carteira cai no plano certo', () => {

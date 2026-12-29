@@ -16,7 +16,7 @@ npm run build:local && npm run serve   # http://127.0.0.1:4173
 
 - Testes: `npm test` e, depois do build, `npm run test:site`. Lint: `npm run lint`.
 - Responsável, e-mail, telefone, cidade, data da publicação e ícone: `src/config/site.ts`.
-- Preços, limites e nomes dos planos: `src/config/planos.ts`. Enquanto `confirmados` for `false`, a tela mostra "Valores em estudo".
-- `npm run build` (produção) falha de propósito se faltar responsável, e-mail, data da publicação ou a confirmação dos preços.
+- Preços, limites e nomes dos planos: `src/config/planos.ts`. Enquanto `confirmados` for `false`, nenhum valor aparece: a tela mostra "Valores em estudo" (o `npm run test:site` confere). Para publicar os preços, ajuste os valores e mude para `true`.
+- `npm run build` (produção) falha de propósito se faltar responsável, e-mail ou data da publicação.
 
-Antes de publicar: confirmar os preços; confirmar "Uma rotina comum" (é suposição) e "Salvar em PDF" (ainda não existe); revisar os termos com o Jurídico; pôr a data da publicação.
+Pendências: confirmar os preços; confirmar "Uma rotina comum" (é suposição) e "Salvar em PDF" (ainda não existe); revisar os termos com o Jurídico; pôr a data da publicação.

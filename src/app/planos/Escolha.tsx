@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { contato } from '../../config/links.ts';
-import { planoPara, precos } from '../../config/planos.ts';
+import { planoPara, precos, semValor } from '../../config/planos.ts';
 import { cabe, fontesProntas, tinta } from '../../lib/medida.ts';
 
 const MINIMO = 10;
@@ -11,7 +11,7 @@ const MAXIMO = 400;
 const naBarra = (n: number) => ((n - MINIMO) / (MAXIMO - MINIMO)) * 100;
 const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-const valores = [...precos.planos.map((p) => `R$ ${p.valor}`), 'Conversa'];
+const valores = [...precos.planos.map((p) => (precos.confirmados ? `R$ ${p.valor}` : semValor)), 'Conversa'];
 
 export function Escolha() {
   const [empresas, setEmpresas] = useState(80);
@@ -58,9 +58,9 @@ export function Escolha() {
           escritório atende?
         </label>
       </h1>
-      <div ref={caixa} className={anima ? 'num anima' : 'num'} aria-live="polite">
+      <div ref={caixa} className={['num', anima && 'anima', !precos.confirmados && 'estudo'].filter(Boolean).join(' ')} aria-live="polite">
         {valores.map((valor, i) => (
-          <p key={valor} aria-hidden={i !== escolhido} style={{ transform: `translateY(${(i - escolhido) * 110}%)` }}>
+          <p key={precos.planos[i]?.nome ?? valor} aria-hidden={i !== escolhido} style={{ transform: `translateY(${(i - escolhido) * 110}%)` }}>
             {valor}
           </p>
         ))}
@@ -89,8 +89,12 @@ export function Escolha() {
           {plano ? (
             <>
               <span>Plano {plano.nome}.</span>
-              <br />
-              {reais(plano.valor / empresas)} por empresa no mês.
+              {precos.confirmados && (
+                <>
+                  <br />
+                  {reais(plano.valor / empresas)} por empresa no mês.
+                </>
+              )}
             </>
           ) : (
             <>
@@ -98,7 +102,6 @@ export function Escolha() {
               Acima de {precos.planos[1].ate}, a gente conversa.
             </>
           )}
-          {!precos.confirmados && <small>Valores em estudo</small>}
         </p>
         <Link href={contato.href} className="bt">
           {contato.rotulo}
