@@ -1,0 +1,27 @@
+---
+import { site } from '../../../src/config/site.ts';
+import type { Pagina } from '../../../src/config/links.ts';
+import Fecho from '../components/Fecho.astro';
+import Navbar from '../components/Navbar.astro';
+import '../../../src/app/globals.css';
+import '../styles/conteudo.css';
+
+const { atual, titulo } = Astro.props as { atual: Pagina; titulo: string };
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${titulo} | ${site.nome}`}</title>
+    <link rel="icon" href={site.iconeDaAba} />
+  </head>
+  <body>
+    <noscript><style is:inline>.navbar-menu,.cortina{display:none}</style></noscript>
+    <a class="bt pular" href="#conteudo" data-atras-do-menu>Pular para o conteúdo</a>
+    <Navbar atual={atual} />
+    <main id="conteudo" data-atras-do-menu><slot /></main>
+    <Fecho />
+  </body>
+</html>

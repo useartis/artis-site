@@ -1,6 +1,12 @@
 # Artis, site
 
-Site estático em Next.js: home, `/planos`, `/contato`, `/privacidade`, `/termos` e `/fontes`. O painel não começou.
+Site estático em duas partes, publicadas juntas na pasta `out/`:
+
+- Next.js (`src/`): home, `/como-funciona`, `/planos`, `/contato`, `/privacidade`, `/termos` e `/fontes`.
+- Astro (`conteudo/`): `/blog` e `/documentacao`. Os textos são arquivos `.md` em `conteudo/src/content/`.
+
+O `build` gera o Next, depois o Astro, e `scripts/juntar.ts` copia o segundo para `out/`. O painel não começou.
+`npm run dev` sobe só o Next; blog e documentação rodam com `npm run dev:conteudo`.
 
 ```sh
 nvm use          # ou: fnm use (Node 24)

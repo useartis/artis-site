@@ -14,11 +14,14 @@ export function Fecho() {
         {contato.rotulo}
       </Link>
       <nav className="fecho-pe" aria-label="Rodapé">
-        {paginas.map((p) => (
-          <Link key={p.id} href={p.href}>
-            {p.rotulo}
-          </Link>
-        ))}
+        {paginas.map((p) => {
+          const Ir = 'astro' in p ? 'a' : Link;
+          return (
+            <Ir key={p.id} href={p.href}>
+              {p.rotulo}
+            </Ir>
+          );
+        })}
         <a href={instagram} rel="noopener">
           Instagram
         </a>

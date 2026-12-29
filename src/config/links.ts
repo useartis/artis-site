@@ -1,8 +1,9 @@
+// astro: a página é gerada em conteudo/, então o link recarrega em vez de navegar pelo Next
 export const paginas = [
   { id: 'como', rotulo: 'Como funciona', href: '/como-funciona' },
   { id: 'planos', rotulo: 'Planos', href: '/planos' },
-  { id: 'docs', rotulo: 'Documentação', href: '/documentacao' },
-  { id: 'blog', rotulo: 'Blog', href: '/blog' },
+  { id: 'docs', rotulo: 'Documentação', href: '/documentacao', astro: true },
+  { id: 'blog', rotulo: 'Blog', href: '/blog', astro: true },
 ] as const;
 
 export type Pagina = (typeof paginas)[number]['id'];

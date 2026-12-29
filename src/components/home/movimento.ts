@@ -27,10 +27,11 @@ const geometriaLarga: Partial<Record<Objeto, PorCena<Estado>>> = {
   ini: { 1: { x: 300, y: 668, r: -6, o: 1, z: 6 }, 2: { x: -240, y: 680, r: -14, o: 1, z: 6 } },
   rec: { 1: { x: 1216, y: 688, r: 6, o: 1, z: 7 }, 2: { x: 1680, y: 710, r: 14, o: 1, z: 7 } },
   jan: { 2: { x: 720, y: 484, s: 1376 / 1240, o: 1, z: 6 }, 3: { x: 720, y: 652, o: 1, z: 6 }, 4: { x: 720, y: 1360, o: 1, z: 4 } },
-  sai: { 5: { x: 720, y: 560, s: 0.6, r: 0, o: 0, z: 7 }, 6: { x: 1352, y: 640, r: 8, o: 1, z: 7 }, 7: { x: 1700, y: 620, r: 14, o: 1, z: 7 } },
+  // no computador é a linha de quem respondeu: entra com a lista e sai pela direita
+  sai: { 5: { x: 720, y: 405, o: 1, z: 10 }, 6: { x: 2200, y: 405, o: 1, z: 10 } },
   fone: { 3: { x: 0, y: 1400, o: 1, z: 8 }, 4: { x: 0, y: 484, o: 1, z: 8 }, 5: { x: 0, y: 484, o: 1, z: 8 }, 6: { x: 0, y: -460, o: 1, z: 8 } },
   cur: { 3: { x: 980, y: 960, o: 0, z: 20 }, 4: { x: 0, y: 640, o: 1, z: 20 }, 5: { x: 0, y: 640, o: 0, z: 20 } },
-  monte: { 5: { x: 720, y: 1240, r: 6, o: 1, z: 9 }, 6: { x: 720, y: 510, r: -1.5, o: 1, z: 9 }, 7: { x: -420, y: 520, r: -10, o: 1, z: 9 } },
+  monte: { 5: { x: 720, y: 1240, o: 1, z: 9 }, 6: { x: 720, y: 560, o: 1, z: 9 }, 7: { x: -760, y: 560, o: 1, z: 9 } },
   reg: { 6: { x: 720, y: 1500, o: 1, z: 12 }, 7: { x: 720, y: 410, o: 1, z: 12 }, 8: { x: 720, y: 410, o: 1, z: 12 } },
 };
 
@@ -154,7 +155,7 @@ function um<T extends Element = HTMLElement>(raiz: Element, seletor: string): T 
   return el;
 }
 
-export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boolean): (t: number) => void {
+export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boolean, midia: 'img' | 'video'): (t: number) => void {
   const { largo, W, H, calmo } = quadro;
   const geometria = largo ? geometriaLarga : geometriaEstreita;
   const { p, meio } = palavras(quadro);
@@ -189,7 +190,8 @@ export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boole
     }
     const C = E?.[b] ?? A;
     const atraso = nome === 'fone' || nome === 'monte' || nome === 'reg' ? 0.12 : 0;
-    const t = curva(atraso && a !== 4 ? (u - atraso) / (1 - atraso) : u);
+    const linha = largo && nome === 'sai';
+    const t = curva(linha ? (u - 0.6) / 0.4 : atraso && a !== 4 ? (u - atraso) / (1 - atraso) : u);
     el.style.display = 'block';
     const g = (n: 'x' | 'y' | 'o' | 'w' | 'h' | 's' | 'r') => {
       const padrao = n === 's' ? 1 : 0;
@@ -200,7 +202,7 @@ export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boole
       // a tela da Mesa: começa inclinada e endireita
       el.style.width = `${g('w')}px`;
       el.style.height = `${g('h')}px`;
-      const img = um<HTMLImageElement>(el, 'img');
+      const img = um(el, midia);
       const canto = (E: Estado): Cantos => {
         if (E.q) return E.q;
         const escala = (E.w ?? 0) / IW;
@@ -234,6 +236,7 @@ export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boole
     let o = g('o');
     if (nome === 'video' && s > 2) o = 0;
     if (nome === 'jan' && s === 2) o = 0;
+    if (linha) o = a === 5 ? lim((u - 0.3) * 4) * (1 - lim((u - 0.85) * 7)) : 0;
     if (nome === 'cur') o = a === 4 ? 1 - lim(u * 4) : a === 3 ? lim((u - 0.8) * 5) : 0;
     el.style.zIndex = `${A.z}`;
     el.style.opacity = `${o}`;

@@ -1,0 +1,58 @@
+---
+// Mesma marcação e classes de src/components/Navbar.tsx: mudou lá, muda aqui.
+import { contato, instagram, paginas, type Pagina } from '../../../src/config/links.ts';
+import { site } from '../../../src/config/site.ts';
+
+const { atual } = Astro.props as { atual: Pagina };
+---
+
+<header class="navbar">
+  <a href="/" class="navbar-marca">{site.nome}</a>
+  <nav class="navbar-caixa" aria-label="Principal">
+    {paginas.map((p) => (
+      <a href={p.href} class="navbar-item" aria-current={atual === p.id ? 'page' : undefined}>{p.rotulo}</a>
+    ))}
+    <a href={contato.href} class="navbar-contato">{contato.rotulo}</a>
+  </nav>
+  <button type="button" class="navbar-menu" aria-expanded="false" aria-controls="cortina">Menu</button>
+  <nav class="cortina" id="cortina" aria-label="Menu" inert>
+    {paginas.map((p) => (
+      <a href={p.href} class="cortina-item" aria-current={atual === p.id ? 'page' : undefined}>{p.rotulo}</a>
+    ))}
+    <a href={contato.href} class="bt invertido">{contato.rotulo}</a>
+    <div class="cortina-pe">
+      <a href={instagram} rel="noopener">Instagram</a>
+      <a href="/privacidade">Privacidade</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const barra = document.querySelector<HTMLElement>('.navbar')!;
+  const alternar = barra.querySelector<HTMLButtonElement>('.navbar-menu')!;
+  const cortina = barra.querySelector<HTMLElement>('.cortina')!;
+
+  function mudar(abrir: boolean) {
+    barra.classList.toggle('aberta', abrir);
+    alternar.setAttribute('aria-expanded', String(abrir));
+    alternar.textContent = abrir ? 'Fechar' : 'Menu';
+    cortina.inert = !abrir;
+    document.documentElement.classList.toggle('menu-aberto', abrir);
+    document.querySelectorAll('[data-atras-do-menu]').forEach((el) => el.toggleAttribute('inert', abrir));
+    if (!abrir) alternar.focus({ preventScroll: true });
+  }
+
+  const aberta = () => barra.classList.contains('aberta');
+  alternar.addEventListener('click', () => mudar(!aberta()));
+  window.addEventListener('keydown', (e) => e.key === 'Escape' && aberta() && mudar(false));
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', (m) => m.matches && aberta() && mudar(false));
+
+  // a navbar fica branca quando o que está atrás dela é preto
+  const olhar = () => {
+    const atras = document.elementsFromPoint(window.innerWidth / 2, 44).find((el) => !barra.contains(el));
+    barra.classList.toggle('escura', atras?.closest('[data-tema]')?.getAttribute('data-tema') === 'preto');
+  };
+  olhar();
+  window.addEventListener('scroll', olhar, { passive: true });
+  window.addEventListener('resize', olhar);
+</script>

@@ -1,0 +1,15 @@
+.passos .g, .passos .legenda, .passos .canto { position: absolute; }
+.passos .legenda { left: 32px; bottom: 32px; z-index: 2; font-size: 30px; }
+.passos .canto { right: 32px; bottom: 32px; z-index: 2; }
+.estreito .legenda { left: 24px; right: 24px; bottom: 16px; font-size: 18px; }
+.estreito .canto { right: 24px; bottom: 16px; }
+
+@media (scripting: enabled) {
+  .passos .camada-passo { transition: opacity 0.4s var(--curva), transform 0.6s var(--curva), visibility 0s; }
+  .passos .camada-passo:not([data-ativo]) { opacity: 0; visibility: hidden; transform: translateY(40px); transition: opacity 0.4s var(--curva), transform 0.6s var(--curva), visibility 0s 0.4s; }
+}
+@media (scripting: none) {
+  .palco.passos, .passos .palco { position: static; }
+  .passos .g, .passos .legenda, .passos .canto, .passos .palco > * { position: static; }
+  .passos .grao { display: none; }
+}

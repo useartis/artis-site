@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const textos = await Promise.all(
+  (await getCollection('blog'))
+    .sort((a, b) => a.data.ordem - b.data.ordem)
+    .map(async (texto) => ({ ...texto.data, Corpo: (await render(texto)).Content })),
+);
+---
+
+<Base atual="blog" titulo="Blog">
+  <header class="blog-abertura">
+    <h1 class="g blog-titulo">Blog.</h1>
+    <p class="t blog-chamada">Textos curtos para<br />o seu escritório.</p>
+  </header>
+  <section class="leitura" style={`--telas: ${textos.length}`}>
+    <div class="leitura-presa">
+      {textos.map((texto) => (
+        <article>
+          <h2 class="g">{texto.titulo}</h2>
+          <div class="leitura-cartao">
+            <b>{texto.assunto}</b>
+            <p class="t leitura-destaque">{texto.destaque}</p>
+            <texto.Corpo />
+          </div>
+        </article>
+      ))}
+      <p class="nota leitura-nota">Textos de exemplo</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // o título ocupa a largura da tela, com a fonte já carregada
+  const titulo = document.querySelector<HTMLElement>('.blog-titulo')!;
+  const medir = () => {
+    const sobra = 2 * parseFloat(getComputedStyle(titulo.parentElement!).paddingLeft);
+    const corpo = parseFloat(getComputedStyle(titulo).fontSize);
+    titulo.style.fontSize = `${(corpo * (titulo.parentElement!.clientWidth - sobra)) / titulo.getBoundingClientRect().width}px`;
+  };
+  document.fonts.ready.then(() => {
+    medir();
+    window.addEventListener('resize', medir);
+  });
+
+  // Sem este script os três textos aparecem um embaixo do outro. Com ele, a rolagem escolhe um por tela.
+  const secao = document.querySelector<HTMLElement>('.leitura')!;
+  const textos = [...secao.querySelectorAll('article')];
+  secao.classList.add('presa');
+  const rolou = () => {
+    const passo = Math.floor(-secao.getBoundingClientRect().top / (window.innerHeight * 0.8) + 0.5);
+    const lendo = Math.max(0, Math.min(textos.length - 1, passo));
+    textos.forEach((texto, i) => texto.toggleAttribute('data-ativo', i === lendo));
+  };
+  rolou();
+  window.addEventListener('scroll', rolou, { passive: true });
+  window.addEventListener('resize', rolou);
+</script>

@@ -74,11 +74,14 @@ export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
         {site.nome}
       </Link>
       <nav className="navbar-caixa" aria-label="Principal">
-        {paginas.map((p) => (
-          <Link key={p.id} href={p.href} className="navbar-item" aria-current={atual === p.id ? 'page' : undefined}>
-            {p.rotulo}
-          </Link>
-        ))}
+        {paginas.map((p) => {
+          const Ir = 'astro' in p ? 'a' : Link;
+          return (
+            <Ir key={p.id} href={p.href} className="navbar-item" aria-current={atual === p.id ? 'page' : undefined}>
+              {p.rotulo}
+            </Ir>
+          );
+        })}
         <Link href={contato.href} className="navbar-contato">
           {contato.rotulo}
         </Link>
@@ -94,17 +97,20 @@ export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
         {aberto ? 'Fechar' : 'Menu'}
       </button>
       <nav className="cortina" id="cortina" aria-label="Menu" inert={!aberto}>
-        {paginas.map((p) => (
-          <Link
-            key={p.id}
-            href={p.href}
-            className="cortina-item"
-            aria-current={atual === p.id ? 'page' : undefined}
-            onClick={() => mudar(false)}
-          >
-            {p.rotulo}
-          </Link>
-        ))}
+        {paginas.map((p) => {
+          const Ir = 'astro' in p ? 'a' : Link;
+          return (
+            <Ir
+              key={p.id}
+              href={p.href}
+              className="cortina-item"
+              aria-current={atual === p.id ? 'page' : undefined}
+              onClick={() => mudar(false)}
+            >
+              {p.rotulo}
+            </Ir>
+          );
+        })}
         <Link href={contato.href} className="bt invertido" onClick={() => mudar(false)}>
           {contato.rotulo}
         </Link>

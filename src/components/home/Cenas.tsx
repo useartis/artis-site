@@ -1,12 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { respostas, TelaDoCliente, type Cliente, type Resposta } from '../Fone.tsx';
 import { Palco, useLargo, type Quadro } from '../Palco.tsx';
 import { cenas, prepararHome, telaDaResposta, type NomeDaPalavra, type Objeto } from './movimento.ts';
 import './cenas.css';
 
 const proxima: Record<Resposta, Resposta> = { c: 'l', l: 'n', n: 'c' };
+
+const faltando = [
+  ['Oficina do Beto', 'Beto Assis', 'Mudar para o regular'],
+  ['Mercado Silva', 'Rosa Silva', 'Mudar para o regular'],
+  ['Casa das Tintas', 'Alan Costa', 'Mudar para o regular'],
+  ['Papelaria Sol', 'Ana Reis', 'Continuar no DAS'],
+] as const;
+
+const CALMO = '(prefers-reduced-motion: reduce)';
+
+function assinarCalmo(avisar: () => void) {
+  const m = window.matchMedia(CALMO);
+  m.addEventListener('change', avisar);
+  return () => m.removeEventListener('change', avisar);
+}
 
 function Palavra({ nome, children, como: Tag = 'p' }: { nome: NomeDaPalavra; children: string; como?: 'h1' | 'p' }) {
   return (
@@ -27,10 +42,17 @@ function Peca({ nome, children }: { nome: Objeto; children: React.ReactNode }) {
 export function Cenas() {
   const largo = useLargo();
   const [resposta, setResposta] = useState<Resposta>('c');
+  const calmo = useSyncExternalStore(
+    assinarCalmo,
+    () => window.matchMedia(CALMO).matches,
+    () => true,
+  );
+  // o vídeo só é pedido em tela larga e com movimento; fora disso fica a imagem parada
+  const comVideo = largo && !calmo;
 
   const preparar = useCallback(
-    (palco: HTMLElement, quadro: Quadro) => prepararHome(palco, quadro, resposta === 'c'),
-    [resposta],
+    (palco: HTMLElement, quadro: Quadro) => prepararHome(palco, quadro, resposta === 'c', comVideo ? 'video' : 'img'),
+    [resposta, comVideo],
   );
 
   useEffect(
@@ -101,10 +123,14 @@ export function Cenas() {
 
       <Peca nome="video">
         <div className="gz" />
-        <picture>
-          <source media="(min-width: 1100px)" srcSet="/mesa/computador.webp" />
-          <img src="/mesa/celular.webp" alt="Mesa da Artis com dados de exemplo: faltam 34 clientes." />
-        </picture>
+        {comVideo ? (
+          <video src="/mesa/previa.mp4" poster="/mesa/previa.webp" autoPlay muted loop playsInline aria-label="Mesa da Artis em uso, com dados de exemplo." />
+        ) : (
+          <picture>
+            <source media="(min-width: 1100px)" srcSet="/mesa/computador.webp" />
+            <img src="/mesa/celular.webp" alt="Mesa da Artis com dados de exemplo: faltam 34 clientes." />
+          </picture>
+        )}
       </Peca>
 
       <Peca nome="ini">
@@ -169,28 +195,54 @@ export function Cenas() {
       </Peca>
 
       <Peca nome="monte">
-        <div className="monte">
-          <div className="obj" />
-          <div className="obj" />
-          <div className="obj" />
-          <div className="obj frente">
-            <span className="etiqueta">Não abriu</span>
-            <p className="t">Oficina do Beto</p>
-            <p className="monte-quando">Aviso criado há 7 dias</p>
-            <div className="monte-pe">
-              <span className="bt">Abrir conversa</span>
-              {largo && <span>1 de 33</span>}
+        {largo ? (
+          <ul className="monte lista">
+            {faltando.map(([empresa, pessoa, recomendacao], i) => (
+              <li key={empresa}>
+                <p className="t">{empresa}</p>
+                <span>{pessoa}</span>
+                <span className="etiqueta">Não abriu</span>
+                <span>{recomendacao}</span>
+                <span className="lista-quando">Aviso criado há 7 dias</span>
+                <span className={i ? 'bt claro' : 'bt'}>Abrir conversa</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="monte">
+            <div className="obj" />
+            <div className="obj" />
+            <div className="obj" />
+            <div className="obj frente">
+              <span className="etiqueta">Não abriu</span>
+              <p className="t">Oficina do Beto</p>
+              <p className="monte-quando">Aviso criado há 7 dias</p>
+              <div className="monte-pe">
+                <span className="bt">Abrir conversa</span>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </Peca>
 
       <Peca nome="sai">
-        <div className="obj sai">
-          <span className="etiqueta cheia">{respostas[resposta]}</span>
-          <p className="t">Floricultura Nina</p>
-          <p>hoje, 10:32</p>
-        </div>
+        {largo ? (
+          <div className="lista">
+            <div className="li">
+              <p className="t">Floricultura Nina</p>
+              <span>Nina Prado</span>
+              <span className="etiqueta cheia">{respostas[resposta]}</span>
+              <span>Continuar no DAS</span>
+              <span className="lista-quando">Respondeu agora</span>
+            </div>
+          </div>
+        ) : (
+          <div className="obj sai">
+            <span className="etiqueta cheia">{respostas[resposta]}</span>
+            <p className="t">Floricultura Nina</p>
+            <p>hoje, 10:32</p>
+          </div>
+        )}
       </Peca>
 
       <Peca nome="reg">

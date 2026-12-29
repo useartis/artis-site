@@ -18,6 +18,22 @@ test('a home leva ao contato, à privacidade e aos termos', () => {
   for (const href of ['/contato', '/privacidade', '/termos']) assert.ok(ler('index.html').includes(`href="${href}"`), href);
 });
 
+test('todo link interno leva a uma página ou arquivo que existe', () => {
+  for (const arquivo of arquivos.filter((a) => a.endsWith('.html'))) {
+    for (const [, href] of ler(arquivo).matchAll(/href="(\/[^"#?]*)/g)) {
+      const alvo = href === '/' ? 'index.html' : (href ?? '').slice(1);
+      assert.ok(arquivos.includes(alvo) || arquivos.includes(`${alvo}.html`), `${arquivo}: ${href}`);
+    }
+  }
+});
+
+test('o blog e a documentação saem do Astro com o menu e o rodapé', () => {
+  for (const [arquivo, titulo] of [['blog.html', 'Blog.'], ['documentacao.html', 'Documentação.']] as const) {
+    const html = ler(arquivo);
+    for (const trecho of [titulo, 'class="navbar"', 'class="fecho"']) assert.ok(html.includes(trecho), `${arquivo}: ${trecho}`);
+  }
+});
+
 test('nenhuma página carrega recurso de outro site', () => {
   for (const pagina of arquivos.filter((a) => /\.(html|css)$/.test(a))) {
     assert.doesNotMatch(ler(pagina), /(src|srcset)="(https?:)?\/\/|url\(\s*["']?(https?:)?\/\/|<link[^>]+href="(https?:)?\/\//i, pagina);

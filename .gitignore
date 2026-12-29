@@ -1,5 +1,7 @@
 node_modules/
 .next/
+conteudo/dist/
+conteudo/.astro/
 out/
 next-env.d.ts
 *.tsbuildinfo

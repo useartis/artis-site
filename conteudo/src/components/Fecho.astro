@@ -1,0 +1,22 @@
+---
+// Mesmo final "A." e rodapé de src/components/Fecho.tsx: mudou lá, muda aqui.
+import { contato, instagram, paginas } from '../../../src/config/links.ts';
+import { site } from '../../../src/config/site.ts';
+import { texto } from '../../../src/lib/pendencias.ts';
+---
+
+<footer class="fecho" data-tema="preto" data-atras-do-menu>
+  <p class="fecho-a" aria-hidden="true">A.</p>
+  <a href={contato.href} class="bt invertido fecho-contato">{contato.rotulo}</a>
+  <nav class="fecho-pe" aria-label="Rodapé">
+    {paginas.map((p) => <a href={p.href}>{p.rotulo}</a>)}
+    <a href={instagram} rel="noopener">Instagram</a>
+    <a href="/privacidade">Privacidade</a>
+    <a href="/termos">Termos</a>
+    <span>{site.nome}, 2027</span>
+  </nav>
+  <p class="fecho-aviso">
+    {site.nome} é um projeto em validação de {texto(site.responsavel)}. Telas, nomes e conversas são exemplos. WhatsApp é
+    marca da Meta; a {site.nome} não tem vínculo com ela.
+  </p>
+</footer>
