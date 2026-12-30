@@ -3,6 +3,7 @@ import { precos } from '../config/planos.ts';
 import { contato, instagram, paginas, type Pagina } from '../config/links.ts';
 import { liberado } from '../config/publicacao.ts';
 import { site } from '../config/site.ts';
+import { Tela } from './Tela.tsx';
 
 function Legenda({ secao, titulo }: { secao: string; titulo: string }) {
   return (
@@ -70,21 +71,21 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
             <a className="com" href="/como-funciona" style={{ ['--i' as string]: 0 }}>
               <Legenda secao="Como funciona" titulo="O cliente responde no celular" />
               <span className="im">
-                <img src="/telas/nina.webp" alt="" loading="lazy" />
+                <Tela nome="nina" depois />
               </span>
             </a>
             {liberado.blog && (
               <a className="blg" href={destaqueDoMenu.href} style={{ ['--i' as string]: 1 }}>
                 <Legenda secao="Blog" titulo={destaqueDoMenu.titulo} />
                 <span className="im">
-                  <img src={destaqueDoMenu.capa} alt="" loading="lazy" />
+                  <img data-src={destaqueDoMenu.capa} alt="" />
                 </span>
               </a>
             )}
             <a className="doc" href="/documentacao" style={{ ['--i' as string]: 2 }}>
               <Legenda secao="Documentação" titulo="Do primeiro aviso ao registro" />
               <span className="im">
-                <img src="/telas/mesa.webp" alt="" loading="lazy" />
+                <Tela nome="mesa" depois />
               </span>
             </a>
             <a className="cla" href="/planos" style={{ ['--i' as string]: 3 }}>

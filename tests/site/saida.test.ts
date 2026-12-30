@@ -44,6 +44,16 @@ test('todo link interno leva a uma página ou arquivo que existe', () => {
   }
 });
 
+test('toda foto e toda letra que a página pede existe, e a letra do topo é a mesma do CSS', () => {
+  const css = arquivos.filter((a) => a.endsWith('.css')).map(ler).join('');
+  for (const [, letra] of css.matchAll(/url\(["']?(\/letras\/[^"')]+)/g)) assert.ok(arquivos.includes((letra ?? '').slice(1)), letra);
+  for (const arquivo of arquivos.filter((a) => a.endsWith('.html'))) {
+    const html = ler(arquivo);
+    for (const [, foto] of html.matchAll(/\s(?:data-)?src(?:set)?="(\/(?:telas|capas)\/[^" ]+)/gi)) assert.ok(arquivos.includes((foto ?? '').slice(1)), `${arquivo}: ${foto}`);
+    for (const [link] of html.matchAll(/<link[^>]+as="font"[^>]*>/g)) assert.ok(css.includes(/href="([^"]+)"/.exec(link)?.[1] ?? '?'), `${arquivo}: ${link}`);
+  }
+});
+
 test('blog, documentação, privacidade e termos saem do Astro com o menu e o rodapé', () => {
   for (const [arquivo, titulo] of [['blog.html', 'Blog'], ['documentacao.html', 'Documentação'], ['privacidade.html', 'Privacidade'], ['termos.html', 'Termos de uso']] as const) {
     const html = ler(arquivo);

@@ -19,8 +19,10 @@ export function Abertura() {
             const { computador, celular } = filme.quadro(capitulo);
             return (
               <picture className={i ? 'q' : 'q on'} key={capitulo}>
-                <source media={`(max-width:${filme.celularAte}px)`} srcSet={celular} />
-                <img src={computador} alt="" loading={i ? 'lazy' : undefined} />
+                <source type="image/avif" media={`(max-width:${filme.celularAte}px)`} srcSet={`${celular}.avif`} />
+                <source type="image/avif" srcSet={`${computador}.avif`} />
+                <source media={`(max-width:${filme.celularAte}px)`} srcSet={`${celular}.webp`} />
+                <img src={`${computador}.webp`} alt="" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : undefined} />
               </picture>
             );
           })}

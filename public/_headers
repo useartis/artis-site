@@ -1,0 +1,19 @@
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/letras/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/telas/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/capas/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400

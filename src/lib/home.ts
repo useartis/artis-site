@@ -217,10 +217,7 @@ function faltam(signal: AbortSignal): Cena {
   const secao = um('#faltam');
   const palco = um('.palco', secao);
   const cel = um('.cel');
-  const tela = um('.cel .tl');
   const antes = um('.i1');
-  const hora = um('.cel .hr');
-  const bateria = um('i', hora);
   const dedo = um('.dedo');
   const aperto = um('.aper');
   const preto = um('.brk');
@@ -249,18 +246,15 @@ function faltam(signal: AbortSignal): Cena {
       const c = celular();
       const topo = c ? n + Math.min(W * 0.24, 150) : n + 14;
       const sobra = H - topo - (c ? 16 : 30);
-      const chMax = Math.min(sobra, 820);
-      const cw = Math.min(chMax / 2.04, c ? W - 2 * p - 30 : 400);
-      const ch = c ? chMax : Math.min(chMax, cw * 2.04);
+      // u é 1 mm do aparelho; o resto do desenho sai daí (home.css)
+      const u = Math.min(sobra / 163.4, 820 / 163.4, (c ? W - 2 * p - 30 : 400) / 78);
+      const cw = u * 78;
+      const ch = u * 163.4;
       const top = topo + (sobra - ch) / 2;
-      const bd = Math.max(7, cw * 0.027);
-      const k = (cw - 2 * bd) / 390;
-      Object.assign(cel.style, { width: `${cw}px`, height: `${ch}px`, marginLeft: `${-cw / 2}px`, borderRadius: `${cw * 0.135}px` });
-      Object.assign(tela.style, { inset: `${bd}px`, borderRadius: `${cw * 0.135 - bd}px` });
-      const hh = 44 * k;
-      Object.assign(hora.style, { height: `${hh}px`, padding: `0 ${26 * k}px`, fontSize: `${15 * k}px` });
-      Object.assign(bateria.style, { width: `${24 * k}px`, height: `${12 * k}px` });
-      tela.style.setProperty('--hora', `${hh}px`);
+      const bd = u * 2.55;
+      const k = (u * 72.9) / 390;
+      cel.style.setProperty('--u', `${u}px`);
+      const hh = 55 * k;
       const vis = ch - 2 * bd - hh;
       dedo.style.width = dedo.style.height = `${46 * k}px`;
       Object.assign(aperto.style, { left: `${16 * k}px`, width: `${358 * k}px`, height: `${52 * k}px`, borderRadius: `${8 * k}px` });

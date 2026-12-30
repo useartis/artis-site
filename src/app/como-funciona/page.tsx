@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Tela } from '../../components/Tela.tsx';
 import { Fim } from '../../components/Fim.tsx';
 import { NaoAbriu } from '../../components/icones.tsx';
 import { NaoFaz } from '../../components/NaoFaz.tsx';
@@ -30,7 +31,7 @@ const passos = [
     texto: 'O cliente abre a página no celular, sem senha e sem aplicativo, informa o nome e toca em uma resposta.',
     peca: (
       <div className="cel2">
-        <img src="/telas/nina.webp" alt="Página da Floricultura Nina com as três respostas: Concordo, Quero conversar e Não se aplica" loading="lazy" />
+        <Tela nome="nina" alt="Página da Floricultura Nina com as três respostas: Concordo, Quero conversar e Não se aplica" loading="lazy" />
       </div>
     ),
   },
