@@ -11,6 +11,6 @@ export function mensagem(aviso: Aviso, nome: string): string {
   return `Oi, Arthur! No meu escritório a gente avisa os clientes ${aviso.como}. Quero ver a ${nome}.`;
 }
 
-export function linkWhatsApp(telefone: string, textoDaMensagem: string): string {
-  return `https://wa.me/${telefone}?text=${encodeURIComponent(textoDaMensagem)}`;
+export function linkEmail(email: string, nome: string, textoDaMensagem: string): string {
+  return `mailto:${email}?subject=${encodeURIComponent(`Quero ver a ${nome}`)}&body=${encodeURIComponent(textoDaMensagem)}`;
 }

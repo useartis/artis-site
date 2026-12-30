@@ -15,9 +15,9 @@ export default function Privacidade() {
         {site.cidade && `, ${site.cidade}`}. Contato: {texto(site.email)}.
       </p>
       <p>
-        <strong>O botão:</strong> ele abre uma conversa no WhatsApp com uma mensagem pronta, que inclui a opção que
-        você marcou. Nada chega a nós antes de você tocar em enviar. Se enviar, recebemos seu número, seu nome de
-        perfil, a mensagem e o que mais você escrever.
+        <strong>O botão:</strong> ele abre o seu aplicativo de e-mail com uma mensagem pronta, que inclui a opção que
+        você marcou. Nada chega a nós antes de você tocar em enviar. Se enviar, recebemos seu endereço de e-mail, seu
+        nome, a mensagem e o que mais você escrever.
       </p>
       <p>
         <strong>Para quê:</strong> responder, entender como o seu escritório avisa os clientes e conversar sobre a{' '}
@@ -25,7 +25,7 @@ export default function Privacidade() {
         e IX).
       </p>
       <p>
-        <strong>Quem mais trata:</strong> o WhatsApp (Meta), pela política dele, e a Cloudflare, que hospeda a página e
+        <strong>Quem mais trata:</strong> o Google, que fornece o nosso e-mail, pela política dele, e a Cloudflare, que hospeda a página e
         registra dados de acesso (endereço IP, data e navegador) para entregar e proteger o site. Essas empresas podem
         tratar dados fora do Brasil.
       </p>
@@ -33,7 +33,7 @@ export default function Privacidade() {
         <strong>Esta página não usa cookies de publicidade nem de medição.</strong>
       </p>
       <p>
-        <strong>Guarda:</strong> a conversa fica por até 12 meses se não virar contrato, ou até você pedir para apagar.
+        <strong>Guarda:</strong> o e-mail fica por até 12 meses se não virar contrato, ou até você pedir para apagar.
       </p>
       <p>
         <strong>Seus direitos:</strong> pedir acesso, correção, exclusão ou oposição pelo e-mail acima (LGPD, art. 18).

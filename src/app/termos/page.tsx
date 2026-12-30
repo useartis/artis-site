@@ -35,11 +35,10 @@ export default function Termos() {
         a ser lançado. Se um dia houver um serviço, as condições e o preço serão apresentados antes, para você decidir.
       </p>
 
-      <h2>Botão do WhatsApp</h2>
+      <h2>Botão de e-mail</h2>
       <p>
-        O botão abre uma conversa no WhatsApp com uma mensagem pronta. Nada é enviado antes de você tocar em enviar.
-        Enviar a mensagem não cria contrato nem cobrança. O uso do WhatsApp segue as regras do próprio WhatsApp. Não
-        mande senhas, documentos nem dados dos seus clientes.
+        O botão abre o seu aplicativo de e-mail com uma mensagem pronta. Nada é enviado antes de você tocar em enviar.
+        Enviar a mensagem não cria contrato nem cobrança. Não mande senhas, documentos nem dados dos seus clientes.
       </p>
 
       <h2>Marcas e conteúdo</h2>

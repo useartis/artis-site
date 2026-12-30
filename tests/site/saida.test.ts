@@ -4,15 +4,22 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { precos } from '../../src/config/planos.ts';
 import { site } from '../../src/config/site.ts';
-import { avisosDeHoje, linkWhatsApp, mensagem } from '../../src/lib/whatsapp.ts';
+import { avisosDeHoje, linkEmail, mensagem } from '../../src/lib/contato.ts';
+import { texto } from '../../src/lib/pendencias.ts';
 
 const out = fileURLToPath(new URL('../../out/', import.meta.url));
 const arquivos = readdirSync(out, { recursive: true, encoding: 'utf8' });
 const ler = (arquivo: string) => readFileSync(out + arquivo, 'utf8');
 
 test('o contato traz o link da primeira mensagem, sem JavaScript', () => {
-  const link = linkWhatsApp(site.telefone, mensagem(avisosDeHoje[0], site.nome));
-  assert.ok(ler('contato.html').includes(`href="${link}"`));
+  const link = linkEmail(texto(site.email), site.nome, mensagem(avisosDeHoje[0], site.nome));
+  assert.ok(ler('contato.html').includes(`href="${link.replaceAll('&', '&amp;')}"`));
+});
+
+test('nenhum telefone nem link de conversa é publicado', () => {
+  for (const arquivo of arquivos.filter((a) => /\.(html|js|css|svg|txt)$/.test(a))) {
+    assert.doesNotMatch(ler(arquivo), /wa\.me|api\.whatsapp\.com|tel:\+?\d|\b55\d{2}9\d{8}\b/i, arquivo);
+  }
 });
 
 test('a home leva ao contato, à privacidade e aos termos', () => {

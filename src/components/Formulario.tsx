@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { avisosDeHoje, linkWhatsApp, mensagem, type Aviso } from '../lib/whatsapp.ts';
+import { avisosDeHoje, linkEmail, mensagem, type Aviso } from '../lib/contato.ts';
 
-export function Formulario({ nome, telefone }: { nome: string; telefone: string }) {
+export function Formulario({ nome, email }: { nome: string; email: string }) {
   const [aviso, setAviso] = useState<Aviso>(avisosDeHoje[0]);
   const textoDaMensagem = mensagem(aviso, nome);
 
@@ -30,9 +30,10 @@ export function Formulario({ nome, telefone }: { nome: string; telefone: string 
       <p className="mensagem-pronta" aria-live="polite">
         {textoDaMensagem}
       </p>
-      <a className="bt" href={linkWhatsApp(telefone, textoDaMensagem)} target="_blank" rel="noopener">
-        Enviar no WhatsApp
+      <a className="bt" href={linkEmail(email, nome, textoDaMensagem)}>
+        Enviar por e-mail
       </a>
+      <p className="endereco">Ou escreva para {email}</p>
     </>
   );
 }

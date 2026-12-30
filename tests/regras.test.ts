@@ -4,9 +4,9 @@ import { planoPara, precos } from '../src/config/planos.ts';
 import { site, type Site } from '../src/config/site.ts';
 import { exigirDados } from '../src/lib/pendencias.ts';
 import { curva, roteiro } from '../src/lib/rolagem.ts';
-import { avisosDeHoje, linkWhatsApp, mensagem } from '../src/lib/whatsapp.ts';
+import { avisosDeHoje, linkEmail, mensagem } from '../src/lib/contato.ts';
 
-test('cada opção gera a sua mensagem de WhatsApp', () => {
+test('cada opção gera o seu e-mail pronto', () => {
   const textos = avisosDeHoje.map((aviso) => mensagem(aviso, 'Artis'));
   assert.deepEqual(textos, [
     'Oi, Arthur! No meu escritório a gente avisa os clientes pelo WhatsApp, um por um. Quero ver a Artis.',
@@ -15,9 +15,10 @@ test('cada opção gera a sua mensagem de WhatsApp', () => {
     'Oi, Arthur! No meu escritório a gente avisa os clientes por telefone. Quero ver a Artis.',
   ]);
   for (const texto of textos) {
-    const link = new URL(linkWhatsApp(site.telefone, texto));
-    assert.equal(link.origin + link.pathname, `https://wa.me/${site.telefone}`);
-    assert.equal(link.searchParams.get('text'), texto);
+    const link = new URL(linkEmail('contato@exemplo.com', 'Artis', texto));
+    assert.equal(link.protocol + link.pathname, 'mailto:contato@exemplo.com');
+    assert.equal(link.searchParams.get('subject'), 'Quero ver a Artis');
+    assert.equal(link.searchParams.get('body'), texto);
   }
 });
 
