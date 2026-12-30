@@ -19,5 +19,5 @@ export const site: Site = {
   documento: null,
   cidade: null,
   email: { estado: 'preenchido', valor: 'novelolab.contato@gmail.com' },
-  publicadoEm: { estado: 'preenchido', valor: '29/12/2026' },
+  publicadoEm: { estado: 'preenchido', valor: '30/12/2026' },
 };

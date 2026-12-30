@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { planoPara, precos } from '../src/config/planos.ts';
 import { site, type Site } from '../src/config/site.ts';
-import { exigirDados } from '../src/lib/pendencias.ts';
-import { curva, roteiro } from '../src/lib/rolagem.ts';
+import { exigirDados, exigirSemPreco, exigirTextos } from '../src/lib/pendencias.ts';
 import { avisosDeHoje, linkEmail, mensagem } from '../src/lib/contato.ts';
 
 test('cada opção gera o seu e-mail pronto, só com o que a pessoa preencheu', () => {
@@ -32,23 +31,17 @@ test('cada tamanho de carteira cai no plano certo', () => {
   assert.equal(planoPara(maior.ate + 1), undefined);
 });
 
-test('a curva vai de 0 a 1, sem voltar', () => {
-  assert.equal(curva(-1), 0);
-  assert.equal(curva(2), 1);
-  let antes = 0;
-  for (let x = 0; x <= 1; x += 0.05) {
-    assert.ok(curva(x) >= antes);
-    antes = curva(x);
-  }
+test('a produção falha com [CONFIRMAR] em texto legal, e a prévia continua saindo', () => {
+  const textos = { 'termos.md': 'Prazo de 12 meses [CONFIRMAR: prazo].', 'privacidade.md': 'Sem pendência.' };
+  assert.throws(() => exigirTextos(textos, false), /\[CONFIRMAR\] em termos\.md\./);
+  assert.doesNotThrow(() => exigirTextos(textos, true));
+  assert.doesNotThrow(() => exigirTextos({ 'privacidade.md': 'Sem pendência.' }, false));
 });
 
-test('o roteiro segura cada cena e depois passa para a próxima', () => {
-  const r = roteiro([0.2, 0.4, 0], [1, 2]);
-  assert.equal(r.total.toFixed(2), '3.60');
-  assert.equal(r.cena(0), 1);
-  assert.equal(r.cena(0.2), 1);
-  assert.equal(r.cena(0.7), 1.5);
-  assert.equal(r.cena(1.5), 2);
-  assert.equal(r.cena(2.6), 2.5);
-  assert.equal(r.cena(99), 3);
+test('preço em reais só sai depois de confirmado', () => {
+  for (const preco of ['R$ 97', 'R$97', 'R$&nbsp;197']) {
+    assert.throws(() => exigirSemPreco('planos.html', preco, false), /planos\.html tem preço/);
+    assert.doesNotThrow(() => exigirSemPreco('planos.html', preco, true));
+  }
+  assert.doesNotThrow(() => exigirSemPreco('planos.html', 'Valores em estudo', false));
 });

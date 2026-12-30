@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import { capas } from '../../../../src/config/midia.ts';
+import Cartao from '../../components/Cartao.astro';
+import Leitura from '../../components/Leitura.astro';
+import { dia } from '../../dia.ts';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const textos = (await getCollection('blog')).sort((a, b) => a.data.ordem - b.data.ordem);
+  return textos.map((texto, i) => ({
+    params: { slug: texto.id },
+    // os três seguintes, voltando ao começo depois do último
+    props: { texto, seguintes: [...textos.slice(i + 1), ...textos.slice(0, i)].slice(0, 3) },
+  }));
+}
+
+const { texto, seguintes } = Astro.props;
+const { Content, headings } = await render(texto);
+const partes = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, titulo: h.text }));
+---
+
+<Base atual="blog" titulo={texto.data.titulo}>
+  <div class="capa"><img src={capas[texto.data.capa]} alt="" /></div>
+  <section class="atl w"><h1 class="h1">{texto.data.titulo}</h1></section>
+  <Leitura partes={partes}>
+    <Content />
+    <Fragment slot="dados">
+      <div><dt>Publicado</dt><dd class="tn">{dia(texto.data.data)}</dd></div>
+      <div><dt>Assunto</dt><dd>{texto.data.assunto}</dd></div>
+    </Fragment>
+  </Leitura>
+  <section class="ler w">
+    <h2 class="h3">Continue lendo</h2>
+    <div>{seguintes.map((t) => <Cartao texto={t} />)}</div>
+  </section>
+</Base>
