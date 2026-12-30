@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { contato } from '../config/links.ts';
 import { precos, semValor } from '../config/planos.ts';
 
@@ -39,9 +38,9 @@ export function Planos({ titulo }: { titulo: [string, string] }) {
                 <b>Até {p.ate} empresas</b>
                 <span>{p.para}</span>
               </p>
-              <Link href={contato.href} className={i ? 'bt' : 'bt claro'}>
+              <a href={contato.href} className={i ? 'bt' : 'bt claro'}>
                 Quero o {p.nome}
-              </Link>
+              </a>
             </div>
           </div>
         ))}

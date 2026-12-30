@@ -12,7 +12,7 @@ export default function Contato() {
   return (
     <>
       <Navbar />
-      <main id="conteudo" className="contato" data-atras-do-menu>
+      <main id="conteudo" className="contato">
         <Formulario nome={site.nome} email={texto(site.email)} />
       </main>
       <Fecho />

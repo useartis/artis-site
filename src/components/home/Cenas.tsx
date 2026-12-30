@@ -55,14 +55,6 @@ export function Cenas() {
     [resposta, comVideo],
   );
 
-  useEffect(
-    () => () => {
-      document.documentElement.style.removeProperty('--marca');
-      document.documentElement.style.removeProperty('--nav');
-    },
-    [],
-  );
-
   const cliente: Cliente = {
     empresa: 'Floricultura Nina',
     pessoa: 'Nina Prado',

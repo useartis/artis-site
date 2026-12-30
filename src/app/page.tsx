@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <Navbar atual="home" />
-      <main id="conteudo" data-atras-do-menu>
+      <main id="conteudo">
         <Cenas />
         <div className="secoes">
           <Muda />

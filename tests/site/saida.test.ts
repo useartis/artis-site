@@ -38,7 +38,7 @@ test('todo link interno leva a uma página ou arquivo que existe', () => {
 test('o blog e a documentação saem do Astro com o menu e o rodapé', () => {
   for (const [arquivo, titulo] of [['blog.html', 'Blog.'], ['documentacao.html', 'Documentação.']] as const) {
     const html = ler(arquivo);
-    for (const trecho of [titulo, 'class="navbar"', 'class="fecho"']) assert.ok(html.includes(trecho), `${arquivo}: ${trecho}`);
+    for (const trecho of [titulo, 'class="nav"', 'class="menu"', 'class="rod esc"']) assert.ok(html.includes(trecho), `${arquivo}: ${trecho}`);
   }
 });
 
@@ -55,7 +55,7 @@ test('o nome antigo não aparece no que é publicado', () => {
 });
 
 test('o menu fechado sai do teclado', () => {
-  assert.match(ler('index.html'), /<nav class="cortina" id="cortina" aria-label="Menu" inert="">/);
+  assert.match(ler('index.html'), /<div class="menu" id="menu" inert="">/);
 });
 
 test('sem preço confirmado, nenhum valor em reais vai para a tela', { skip: precos.confirmados }, () => {

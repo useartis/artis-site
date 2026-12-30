@@ -6,7 +6,7 @@ export function PaginaDeTexto({ titulo, children }: { titulo: string; children: 
   return (
     <>
       <Navbar />
-      <main id="conteudo" className="texto" data-atras-do-menu>
+      <main id="conteudo" className="texto">
         <h1 className="t">{titulo}</h1>
         {children}
       </main>

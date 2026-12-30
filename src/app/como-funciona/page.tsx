@@ -14,7 +14,7 @@ export default function ComoFunciona() {
   return (
     <>
       <Navbar atual="como" />
-      <main id="conteudo" data-atras-do-menu>
+      <main id="conteudo">
         <h1 className="so-leitor">Como funciona</h1>
         <Etapas />
         <Toque />

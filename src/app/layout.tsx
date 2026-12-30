@@ -1,16 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
+import { Movimento } from '../components/Movimento.tsx';
 import { site } from '../config/site.ts';
+import { inicio } from '../lib/inicio.ts';
 import './globals.css';
-
-const besley = localFont({ src: '../fonts/besley-latin.woff2', weight: '400 600', variable: '--besley', display: 'swap' });
-const interTight = localFont({
-  src: '../fonts/inter-tight-latin.woff2',
-  weight: '400 600',
-  variable: '--inter',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: `${site.nome}, avisos para escritório de contabilidade`,
@@ -22,15 +15,16 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${besley.variable} ${interTight.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: inicio }} />
+      </head>
       <body>
-        <noscript>
-          <style>{'.navbar-menu,.cortina{display:none}'}</style>
-        </noscript>
-        <a className="bt pular" href="#conteudo" data-atras-do-menu>
+        <a className="pula" href="#conteudo">
           Pular para o conteúdo
         </a>
         {children}
+        <Movimento />
       </body>
     </html>
   );

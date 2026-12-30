@@ -21,7 +21,7 @@ export default function PaginaDePlanos() {
   return (
     <>
       <Navbar atual="planos" />
-      <main id="conteudo" className="secoes" data-atras-do-menu>
+      <main id="conteudo" className="secoes">
         <Escolha />
         <Planos titulo={['Escolha pelo tamanho', 'da carteira.']} />
         <section className="sec" id="fora" data-tema="preto">

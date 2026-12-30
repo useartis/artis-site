@@ -161,7 +161,6 @@ export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boole
   const { p, meio } = palavras(quadro);
   const IW = largo ? 1440 : 390;
   const IH = largo ? 900 : 960;
-  const raiz = document.documentElement;
 
   const objetos = [...palco.querySelectorAll<HTMLElement>('[data-o]')].map((el) => ({ el, nome: el.dataset.o as Objeto }));
   const textos = [...palco.querySelectorAll<HTMLElement>('[data-palavra]')].map((el) => {
@@ -263,10 +262,8 @@ export function prepararHome(palco: HTMLElement, quadro: Quadro, concordo: boole
 
     for (const o of objetos) objeto(o, s, a, b, u);
 
-    // a marca da navbar aparece quando a palavra gigante chega nela
+    // a palavra gigante escurece até pousar
     const pousou = a === 1 ? lim((curva(u) - 0.86) / 0.14) : 1;
-    raiz.style.setProperty('--marca', `${pousou}`);
-    raiz.style.setProperty('--nav', `${a === 7 ? (u > 0.94 ? lim((u - 0.94) * 17) : 1 - lim((u - 0.04) * 8)) : 1}`);
     const cinza = Math.round(10 + 245 * pousou);
 
     const d = a === 4 ? lim((u - 0.25) * 4) : a > 4 ? 1 : 0;

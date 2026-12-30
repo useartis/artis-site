@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { contato } from '../../config/links.ts';
 import { planoPara, precos, semValor } from '../../config/planos.ts';
@@ -103,9 +102,9 @@ export function Escolha() {
             </>
           )}
         </p>
-        <Link href={contato.href} className="bt">
+        <a href={contato.href} className="bt">
           {contato.rotulo}
-        </Link>
+        </a>
       </div>
     </section>
   );

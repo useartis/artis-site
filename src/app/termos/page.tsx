@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PaginaDeTexto } from '../../components/PaginaDeTexto.tsx';
 import { site } from '../../config/site.ts';
 import { texto } from '../../lib/pendencias.ts';
@@ -57,7 +56,7 @@ export default function Termos() {
 
       <h2>Privacidade</h2>
       <p>
-        O que acontece com os seus dados está em <Link href="/privacidade">Privacidade</Link>.
+        O que acontece com os seus dados está em <a href="/privacidade">Privacidade</a>.
       </p>
 
       <h2>Mudanças, lei e foro</h2>
