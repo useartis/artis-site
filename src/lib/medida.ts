@@ -17,7 +17,7 @@ export function tinta(texto: string) {
   const nativo = 'letterSpacing' in c;
   if (nativo) c.letterSpacing = `${ESPACO * 100}px`;
   const m = c.measureText(texto);
-  const desconto = nativo ? 0 : ESPACO * 100 * texto.length;
+  const desconto = nativo ? 0 : ESPACO * 100 * Math.max(texto.length - 1, 0);
   return {
     l: -m.actualBoundingBoxLeft,
     r: m.actualBoundingBoxRight + desconto,

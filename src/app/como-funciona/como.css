@@ -78,7 +78,8 @@
 @media (scripting: none) {
   .etapas-lista, .cartao, .cartao > div, .toque-fone, .falta-lista, .registro-folha, .registro-topo, .registro-pessoa, .registro-folha ul { position: static; width: auto; height: auto; max-width: 100%; }
   .toque-fone .camada { position: static; }
-  .toque-fone .fone, .toque-fone .fone-liso, .cartao-fone .fone, .cartao-fone .fone-liso { height: auto; }
+  .toque-fone .fone, .toque-fone .fone-liso, .cartao-fone .fone, .cartao-fone .fone-liso { height: auto; max-width: 100%; }
+  .falta-conversa { max-height: none; }
   .passos .g { font-size: 56px; white-space: normal; }
   .passos button { display: none; }
 }

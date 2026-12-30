@@ -49,6 +49,7 @@ const { atual } = Astro.props as { atual: Pagina };
 
   // a navbar fica branca quando o que está atrás dela é preto
   const olhar = () => {
+    if (aberta()) return;
     const atras = document.elementsFromPoint(window.innerWidth / 2, 44).find((el) => !barra.contains(el));
     barra.classList.toggle('escura', atras?.closest('[data-tema]')?.getAttribute('data-tema') === 'preto');
   };

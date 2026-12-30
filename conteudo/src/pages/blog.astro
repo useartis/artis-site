@@ -47,13 +47,29 @@ const textos = await Promise.all(
   // Sem este script os três textos aparecem um embaixo do outro. Com ele, a rolagem escolhe um por tela.
   const secao = document.querySelector<HTMLElement>('.leitura')!;
   const textos = [...secao.querySelectorAll('article')];
-  secao.classList.add('presa');
+  const presa = secao.querySelector<HTMLElement>('.leitura-presa')!;
   const rolou = () => {
     const passo = Math.floor(-secao.getBoundingClientRect().top / (window.innerHeight * 0.8) + 0.5);
     const lendo = Math.max(0, Math.min(textos.length - 1, passo));
     textos.forEach((texto, i) => texto.toggleAttribute('data-ativo', i === lendo));
   };
-  rolou();
+  // em tela baixa o cartão cortaria o texto: aí a página segue corrida
+  const cabe = () => {
+    const titulos = textos.map((texto) => texto.querySelector('h2')!);
+    const fim = Math.max(...titulos.map((h) => h.offsetTop + h.offsetHeight));
+    return fim <= presa.clientHeight && textos.every((texto) => {
+      const cartao = texto.querySelector<HTMLElement>('.leitura-cartao')!;
+      const aoLado = cartao.offsetLeft >= titulos[0]!.offsetLeft + titulos[0]!.offsetWidth;
+      return cartao.scrollHeight <= cartao.clientHeight && (aoLado || cartao.offsetTop >= fim);
+    });
+  };
+  const encaixar = () => {
+    secao.classList.add('presa');
+    secao.classList.toggle('presa', cabe());
+    rolou();
+  };
+  encaixar();
+  document.fonts.ready.then(encaixar);
   window.addEventListener('scroll', rolou, { passive: true });
-  window.addEventListener('resize', rolou);
+  window.addEventListener('resize', encaixar);
 </script>

@@ -26,9 +26,6 @@
 .mesa div:nth-child(2) { top: calc(76px * 1240 / 1440); height: calc(140px * 1240 / 1440); background-position: 0 calc(-76px * 1240 / 1440); }
 .mesa div:nth-child(3) { top: calc(76px * 1240 / 1440); height: 760px; background-color: var(--branco); background-position: 0 calc(-216px * 1240 / 1440); }
 
-.fone-liso { position: relative; width: 342px; height: 606px; border-radius: 24px; box-shadow: 0 0 0 1px var(--c2); }
-.camada { position: absolute; inset: 0; }
-.fone .camada { inset: 11px; }
 .monte { position: relative; width: 560px; height: 316px; }
 .monte .obj { position: absolute; inset: 0; border-radius: 14px; }
 .monte .obj:nth-child(1) { transform: translate(-22px, 14px) rotate(-8deg); }
@@ -102,7 +99,7 @@
   .o-video { max-width: 100%; }
   .o-video img, .o-video video { position: static; max-width: 100%; }
   .camada, .fone .camada { position: static; }
-  .fone, .fone-liso { height: auto; }
+  .fone, .fone-liso { height: auto; max-width: 100%; }
   .reg { width: auto; max-width: 100%; }
   .reg .reg-palavra { font-size: 56px; }
   .reg dl { display: block; }

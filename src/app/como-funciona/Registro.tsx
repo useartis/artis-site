@@ -54,7 +54,12 @@ export function Registro() {
           <button
             type="button"
             className="bt canto"
-            onClick={() => window.scrollBy({ top: (passo === destaques - 1 ? 1 - destaques : 1) * window.innerHeight, behavior: 'smooth' })}
+            onClick={(e) => {
+              const cena = e.currentTarget.closest<HTMLElement>('.palco-secao')!;
+              const tela = cena.querySelector<HTMLElement>('.palco-preso')!.clientHeight;
+              const topo = window.scrollY + cena.getBoundingClientRect().top;
+              window.scrollTo({ top: topo + ((passo + 1) % destaques) * tela, behavior: 'smooth' });
+            }}
           >
             Ver um registro
           </button>

@@ -32,6 +32,9 @@ b { font-weight: 600; }
 .bt { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border-radius: 99px; background: var(--preto); color: var(--branco); font: 600 16px/1 var(--sans); white-space: nowrap; }
 .bt.claro { background: var(--branco); color: var(--preto); box-shadow: inset 0 0 0 1px var(--preto); }
 .bt.invertido { background: var(--branco); color: var(--preto); }
+/* botão cheio: anel preto com halo branco, que aparece em fundo claro e em fundo preto */
+.bt:focus-visible, .rp.principal:focus-visible { outline-color: var(--preto); outline-offset: 2px; box-shadow: 0 0 0 7px var(--branco); }
+.bt.claro:focus-visible { box-shadow: 0 0 0 7px var(--branco), inset 0 0 0 1px var(--preto); }
 .nota { font-size: 15px; color: var(--c4); }
 .pular { position: fixed; left: 16px; top: -100px; z-index: 100; }
 .pular:focus { top: 16px; }
@@ -51,6 +54,11 @@ b { font-weight: 600; }
 .cortina .bt { flex: none; margin-top: auto; height: 56px; font-size: 18px; }
 .cortina-pe { display: flex; justify-content: space-between; margin-top: 8px; color: #b5b5b5; }
 .cortina-pe a { display: inline-flex; align-items: center; min-height: 44px; }
+/* no teclado, a navbar não some nas passagens da Home */
+.navbar:has(:focus-visible) { opacity: 1; }
+.navbar-marca:focus-visible { opacity: 1; }
+.navbar-marca:focus-visible, .navbar-menu:focus-visible { outline-color: var(--f); }
+.navbar-item:focus-visible, .navbar-contato:focus-visible { outline-offset: -4px; }
 @media (min-width: 1100px) {
   .navbar-marca { top: 16px; left: 32px; width: 105px; height: 52px; padding-left: 20px; border-radius: 26px; font-size: 27px; line-height: 52px; }
   .navbar-caixa { display: flex; align-items: center; top: 16px; height: 52px; padding: 4px; border-radius: 26px; }
@@ -102,6 +110,9 @@ b { font-weight: 600; }
 .fone::before, .fone::after { content: ''; position: absolute; width: 3px; border-radius: 2px; background: #2a2a2a; }
 .fone::before { left: -3px; top: 170px; height: 58px; box-shadow: 0 74px 0 #2a2a2a; }
 .fone::after { right: -3px; top: 200px; height: 92px; }
+.fone-liso { position: relative; width: 342px; height: 606px; border-radius: 24px; box-shadow: 0 0 0 1px var(--c2); }
+.camada { position: absolute; inset: 0; }
+.fone .camada { inset: 11px; }
 .tela { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 47px; background: var(--branco); color: var(--preto); text-align: left; }
 .tela.registrada { background: var(--preto); color: var(--branco); }
 .st { position: relative; display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 6px 26px 0 32px; font-weight: 600; font-size: 16px; }

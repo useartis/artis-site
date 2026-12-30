@@ -8,6 +8,7 @@ import { site } from '../config/site.ts';
 // A navbar fica branca quando o que está atrás dela é preto: marque esses blocos com data-tema="preto".
 export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
   const [aberto, setAberto] = useState(false);
+  const [escura, setEscura] = useState(false);
   const barra = useRef<HTMLElement>(null);
   const alternar = useRef<HTMLButtonElement>(null);
 
@@ -16,11 +17,12 @@ export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
     const olhar = () => {
       quadro = 0;
       const n = barra.current;
-      if (!n) return;
+      // com o menu aberto o que está atrás não é tocável: fica o tema de antes
+      if (!n || n.classList.contains('aberta')) return;
       const atras = document
         .elementsFromPoint(window.innerWidth / 2, 44)
         .find((el) => !n.contains(el) && !el.closest('.cortina'));
-      n.classList.toggle('escura', atras?.closest('[data-tema]')?.getAttribute('data-tema') === 'preto');
+      setEscura(atras?.closest('[data-tema]')?.getAttribute('data-tema') === 'preto');
     };
     const pedir = () => {
       quadro ||= requestAnimationFrame(olhar);
@@ -69,7 +71,7 @@ export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
   );
 
   return (
-    <header ref={barra} className={aberto ? 'navbar aberta' : 'navbar'}>
+    <header ref={barra} className={['navbar', aberto && 'aberta', escura && 'escura'].filter(Boolean).join(' ')}>
       <Link href="/" className="navbar-marca" aria-current={atual === 'home' ? 'page' : undefined}>
         {site.nome}
       </Link>
