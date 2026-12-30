@@ -1,0 +1,24 @@
+---
+// índice, texto e dados: artigos, documentação e páginas legais
+const { partes } = Astro.props as { partes: readonly { id: string; titulo: string }[] };
+const indice = partes.map((parte, i) => ({ ...parte, numero: String(i + 1).padStart(2, '0') }));
+---
+
+<div class="lei w">
+  <aside class="idx" aria-label="Nesta página">
+    {indice.map((p) => <a href={`#${p.id}`}><span class="mo">{p.numero}</span>{p.titulo}</a>)}
+  </aside>
+  <div class="tx">
+    <details class="nsp">
+      <summary>
+        Nesta página
+        <svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"></path></svg>
+      </summary>
+      <div class="idx">
+        {indice.map((p) => <a href={`#${p.id}`}><span class="mo">{p.numero}</span>{p.titulo}</a>)}
+      </div>
+    </details>
+    <slot />
+  </div>
+  <aside class="dad"><dl><slot name="dados" /></dl></aside>
+</div>

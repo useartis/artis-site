@@ -14,3 +14,15 @@ export const destaqueDoMenu = {
   titulo: 'Seu cliente não abriu o link. E agora?',
   capa: capas['link-nao-aberto'],
 };
+
+// Onde vai o vídeo do Arthur. Enquanto ele não chega, rodam estas fotos do painel de verdade, com clientes inventados.
+// A versão -c é a do celular (390x600): o celular não baixa a do computador.
+export const filme = {
+  rotulo: 'O painel da Artis: Mesa, Avisos, Tarefas, Carteira e Andamento',
+  capitulos: ['Mesa', 'Avisos', 'Tarefas', 'Carteira', 'Andamento'],
+  celularAte: 699,
+  quadro: (capitulo: string) => {
+    const base = `/telas/${capitulo.toLowerCase()}`;
+    return { computador: `${base}.webp`, celular: `${base}-c.webp` };
+  },
+} as const;

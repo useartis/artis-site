@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && npm run conteudo",
-    "build:local": "SITE_LOCAL=1 next build && npm run conteudo",
+    "build:local": "SITE_LOCAL=1 npm run build",
     "serve": "node scripts/servir.ts",
     "lint": "eslint .",
     "test": "node --test tests/*.test.ts",

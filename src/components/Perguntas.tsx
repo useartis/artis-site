@@ -1,4 +1,5 @@
 import { precos } from '../config/planos.ts';
+import { Seta } from './icones.tsx';
 
 const perguntas = [
   ['A Artis escolhe o regime?', 'Não. A recomendação é sua. A Artis leva essa recomendação ao cliente e guarda a resposta.'],
@@ -11,17 +12,25 @@ const perguntas = [
 
 export function Perguntas() {
   return (
-    <section className="sec" id="perguntas">
-      <h2>Perguntas.</h2>
+    <section className="sec w pgs clara" id="perguntas">
+      <h2 className="h2">Perguntas</h2>
       <div>
         {perguntas.map(([pergunta, resposta], i) => (
-          <details name="pergunta" key={pergunta} open={i === 0}>
-            <summary>
-              {pergunta}
-              <i aria-hidden="true" />
-            </summary>
-            <p>{resposta}</p>
-          </details>
+          <div className={i ? 'pg' : 'pg on'} key={pergunta}>
+            <h3>
+              <button type="button" aria-expanded={!i} aria-controls={`resposta-${i}`}>
+                <span>{pergunta}</span>
+                <span className="se">
+                  <Seta />
+                </span>
+              </button>
+            </h3>
+            <div className="co" id={`resposta-${i}`}>
+              <div>
+                <p>{resposta}</p>
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </section>
