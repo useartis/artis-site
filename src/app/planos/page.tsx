@@ -23,7 +23,10 @@ export default function PaginaDePlanos() {
       <Navbar atual="planos" />
       <main id="conteudo" className="secoes">
         <Escolha />
-        <Planos titulo={['Escolha pelo tamanho', 'da carteira.']} />
+        <section className="sec w clara">
+          <h2 className="h2">Escolha pelo tamanho da carteira.</h2>
+          <Planos />
+        </section>
         <section className="sec" id="fora" data-tema="preto">
           <h2>O que a Artis não faz.</h2>
           {fora.map(([nao, porque]) => (

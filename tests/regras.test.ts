@@ -6,19 +6,14 @@ import { exigirDados } from '../src/lib/pendencias.ts';
 import { curva, roteiro } from '../src/lib/rolagem.ts';
 import { avisosDeHoje, linkEmail, mensagem } from '../src/lib/contato.ts';
 
-test('cada opção gera o seu e-mail pronto', () => {
-  const textos = avisosDeHoje.map((aviso) => mensagem(aviso, 'Artis'));
-  assert.deepEqual(textos, [
-    'Oi, Arthur! No meu escritório a gente avisa os clientes pelo WhatsApp, um por um. Quero ver a Artis.',
-    'Oi, Arthur! No meu escritório a gente avisa os clientes por lista de transmissão. Quero ver a Artis.',
-    'Oi, Arthur! No meu escritório a gente avisa os clientes por e-mail. Quero ver a Artis.',
-    'Oi, Arthur! No meu escritório a gente avisa os clientes por telefone. Quero ver a Artis.',
-  ]);
-  for (const texto of textos) {
-    const link = new URL(linkEmail('contato@exemplo.com', 'Artis', texto));
+test('cada opção gera o seu e-mail pronto, só com o que a pessoa preencheu', () => {
+  for (const aviso of avisosDeHoje) {
+    const corpo = mensagem(aviso, [['Seu nome', 'Ana & Cia'], ['Escritório', ''], ['Quantas empresas', '120']]);
+    assert.equal(corpo, `Hoje avisamos os clientes por: ${aviso}.\nSeu nome: Ana & Cia\nQuantas empresas: 120`);
+    const link = new URL(linkEmail('contato@exemplo.com', corpo));
     assert.equal(link.protocol + link.pathname, 'mailto:contato@exemplo.com');
-    assert.equal(link.searchParams.get('subject'), 'Quero ver a Artis');
-    assert.equal(link.searchParams.get('body'), texto);
+    assert.equal(link.searchParams.get('subject'), 'Falar do meu escritório');
+    assert.equal(link.searchParams.get('body'), corpo);
   }
 });
 

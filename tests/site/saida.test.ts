@@ -4,16 +4,24 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { precos } from '../../src/config/planos.ts';
 import { site } from '../../src/config/site.ts';
-import { avisosDeHoje, linkEmail, mensagem } from '../../src/lib/contato.ts';
 import { texto } from '../../src/lib/pendencias.ts';
 
 const out = fileURLToPath(new URL('../../out/', import.meta.url));
 const arquivos = readdirSync(out, { recursive: true, encoding: 'utf8' });
 const ler = (arquivo: string) => readFileSync(out + arquivo, 'utf8');
 
-test('o contato traz o link da primeira mensagem, sem JavaScript', () => {
-  const link = linkEmail(texto(site.email), site.nome, mensagem(avisosDeHoje[0], site.nome));
-  assert.ok(ler('contato.html').includes(`href="${link.replaceAll('&', '&amp;')}"`));
+test('o contato abre o e-mail da pessoa, mesmo sem JavaScript, e não diz que enviou', () => {
+  const html = ler('contato.html');
+  assert.ok(html.includes(`href="mailto:${texto(site.email)}"`));
+  assert.doesNotMatch(html, /<form[^>]+(action|method)=|(aviso|mensagem) enviad/i);
+});
+
+test('a home prende no máximo quatro telas', () => {
+  const css = readFileSync(fileURLToPath(new URL('../../src/components/home/home.css', import.meta.url)), 'utf8');
+  // altura de cada cena menos a tela que já se vê
+  const telas = [...css.matchAll(/^#(?:abre|faltam|registro)\{height:(\d+)vh\}/gm)].map(([, vh]) => Number(vh) / 100 - 1);
+  assert.equal(telas.length, 3);
+  assert.ok(telas.reduce((a, b) => a + b) <= 4.0001, String(telas));
 });
 
 test('nenhum telefone nem link de conversa é publicado', () => {
@@ -23,7 +31,8 @@ test('nenhum telefone nem link de conversa é publicado', () => {
 });
 
 test('a home leva ao contato, à privacidade e aos termos', () => {
-  for (const href of ['/contato', '/privacidade', '/termos']) assert.ok(ler('index.html').includes(`href="${href}"`), href);
+  // na home o contato é o formulário do final, na própria página
+  for (const trecho of ['href="#falar"', 'id="falar"', 'href="/privacidade"', 'href="/termos"']) assert.ok(ler('index.html').includes(trecho), trecho);
 });
 
 test('todo link interno leva a uma página ou arquivo que existe', () => {

@@ -1,16 +1,19 @@
-export const avisosDeHoje = [
-  { id: 'um-por-um', rotulo: 'WhatsApp, um por um', como: 'pelo WhatsApp, um por um' },
-  { id: 'lista', rotulo: 'Lista de transmissão', como: 'por lista de transmissão' },
-  { id: 'email', rotulo: 'E-mail', como: 'por e-mail' },
-  { id: 'telefone', rotulo: 'Telefone', como: 'por telefone' },
-] as const;
+export const avisosDeHoje = ['WhatsApp, um por um', 'Lista de transmissão', 'E-mail', 'Telefone'] as const;
 
 export type Aviso = (typeof avisosDeHoje)[number];
 
-export function mensagem(aviso: Aviso, nome: string): string {
-  return `Oi, Arthur! No meu escritório a gente avisa os clientes ${aviso.como}. Quero ver a ${nome}.`;
+// os campos opcionais, na ordem em que entram no corpo do e-mail
+export const campos = [
+  { id: 'nome', rotulo: 'Seu nome', preenche: 'name', exemplo: 'Ana Ribeiro' },
+  { id: 'escritorio', rotulo: 'Escritório', preenche: 'organization', exemplo: 'Contabilidade Modelo' },
+  { id: 'empresas', rotulo: 'Quantas empresas', preenche: 'off', exemplo: '120' },
+] as const;
+
+export function mensagem(aviso: Aviso, preenchidos: readonly (readonly [rotulo: string, valor: string])[]): string {
+  const extras = preenchidos.filter(([, valor]) => valor).map(([rotulo, valor]) => `${rotulo}: ${valor}`);
+  return [`Hoje avisamos os clientes por: ${aviso}.`, ...extras].join('\n');
 }
 
-export function linkEmail(email: string, nome: string, textoDaMensagem: string): string {
-  return `mailto:${email}?subject=${encodeURIComponent(`Quero ver a ${nome}`)}&body=${encodeURIComponent(textoDaMensagem)}`;
+export function linkEmail(email: string, corpo: string): string {
+  return `mailto:${email}?subject=${encodeURIComponent('Falar do meu escritório')}&body=${encodeURIComponent(corpo)}`;
 }

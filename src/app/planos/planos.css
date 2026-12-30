@@ -19,3 +19,23 @@
   .conta p span { display: block; }
   .conta p span + br { display: none; }
 }
+
+/* o que ainda é do desenho antigo desta página (sai na PR das outras páginas) */
+.secoes { --m: 32px; --v: 140px; font-size: 17px; }
+.secoes .sec.escolha { padding-inline: var(--m); }
+.secoes #fora { padding: var(--v) var(--m); background: var(--preto); color: var(--branco); }
+#fora h2 { font: 600 64px/1 var(--serif); letter-spacing: -0.045em; }
+#fora .lh { display: grid; border-top: 1px solid #333; grid-template-columns: 7fr 5fr; gap: 32px; align-items: baseline; padding: 22px 0 26px; }
+#fora .lh:first-of-type { margin-top: 64px; }
+#fora h3 { font: 500 48px/1.05 var(--serif); letter-spacing: -0.04em; }
+#fora p { color: #a0a0a0; font-size: 18px; }
+@media (max-width: 1099px) {
+  .secoes { --v: 96px; }
+  #fora h3 { font-size: 38px; }
+  #fora .lh { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 699px) {
+  .secoes { --m: 24px; --v: 84px; }
+  #fora h2 { font-size: 37px; }
+  #fora h3 { font-size: 31px; }
+}

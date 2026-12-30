@@ -27,6 +27,7 @@ h1,h2,h3,h4{font-weight:640;letter-spacing:-.028em;line-height:1.08;text-wrap:ba
 .pula{position:fixed;left:12px;top:-60px;background:var(--k);color:#fff;padding:12px 18px;border-radius:var(--r);z-index:200}
 .pula:focus{top:12px}
 .so-c{display:none}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--r);border:1px solid var(--k);background:var(--k);color:#fff;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .bt:hover{background:#2b2b2b}
 .bt:active{transform:scale(.985)}
@@ -131,12 +132,14 @@ html.ab{overflow:hidden}
 }
 /* sem JavaScript o menu não abre: os links ficam à mostra, em linhas */
 html:not(.js) .nav{position:static;height:auto}
+html:not(.js) .nav:before{display:none}
 html:not(.js) .nav>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:14px}
 html:not(.js) .nav ul{display:flex;flex-wrap:wrap;order:3;width:100%}
 html:not(.js) .nav li{display:block}
 html:not(.js) .mb{display:none}
 html:not(.js) .so-g{display:inline-flex!important}
 html:not(.js) .so-c{display:none}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html:not(.js) .menu{display:none}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{transition:none!important;animation:none!important}
@@ -190,10 +193,10 @@ html:not(.js) .menu{display:none}
 .fone .camada { inset: 11px; }
 .tela { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 47px; background: var(--branco); color: var(--preto); text-align: left; }
 .tela.registrada { background: var(--preto); color: var(--branco); }
-.st { position: relative; display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 6px 26px 0 32px; font-weight: 600; font-size: 16px; }
-.st i { position: absolute; left: 50%; top: 11px; width: 104px; height: 30px; margin-left: -52px; border-radius: 99px; background: var(--preto); }
+.tela .st { position: relative; display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 6px 26px 0 32px; font-weight: 600; font-size: 16px; }
+.tela .st i { position: absolute; left: 50%; top: 11px; width: 104px; height: 30px; margin-left: -52px; border-radius: 99px; background: var(--preto); }
 .registrada .st i { background: #1c1c1c; }
-.st svg { height: 13px; }
+.tela .st svg { height: 13px; }
 .cab { display: flex; gap: 12px; align-items: center; padding: 12px 20px 0; font-size: 15px; line-height: 1.25; }
 .cab div > span { color: var(--c4); }
 .registrada .cab div > span { color: #b5b5b5; }
