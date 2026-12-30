@@ -16,6 +16,11 @@ test('cada opção gera o seu e-mail pronto, só com o que a pessoa preencheu', 
   }
 });
 
+test('sem escolher uma opção, o e-mail ainda leva o que a pessoa preencheu', () => {
+  assert.equal(mensagem(undefined, [['Seu nome', 'Ana'], ['Escritório', '']]), 'Seu nome: Ana');
+  assert.equal(mensagem(undefined, [['Seu nome', '']]), 'Quero falar do meu escritório.');
+});
+
 test('a produção falha enquanto faltar dado do responsável', () => {
   const pendente = (rotulo: string) => ({ estado: 'pendente', rotulo }) as const;
   const incompleto: Site = { ...site, responsavel: pendente('responsável'), email: pendente('e-mail') };

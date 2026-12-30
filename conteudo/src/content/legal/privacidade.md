@@ -21,11 +21,9 @@ A Cloudflare guarda esses registros pelos prazos dela.
 
 ## Quando você fala com a gente
 
-A página de contato pergunta como o seu escritório avisa os clientes hoje. Você também pode informar seu nome, o nome do escritório e quantas empresas ele atende. Esses três campos são opcionais.
+A página de contato pergunta como o seu escritório avisa os clientes hoje. Você também pode informar seu nome, o nome do escritório e quantas empresas ele atende. Todas as respostas são opcionais.
 
 O site não envia nem guarda o que você preenche. O botão abre o seu aplicativo de e-mail com essas informações na mensagem. Elas só chegam a nós se você enviar.
-
-Antes de você preencher, o formulário pode mostrar uma demonstração com dados inventados. Eles não são enviados.
 
 Se você enviar, recebemos o seu endereço de e-mail, o nome que aparece nele, a mensagem (com os campos que você preencheu) e o que mais você escrever ou anexar.
 
