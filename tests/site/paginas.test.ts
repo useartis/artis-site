@@ -21,3 +21,7 @@ test('assunto sem texto aparece como "Em breve", sem link', () => {
 test('o vídeo que ainda não existe só aparece na prévia local', () => {
   assert.equal(ler('como-funciona.html').includes('18 segundos.'), existsSync(out + 'blog.html'));
 });
+
+test('o menu só aponta para o Blog quando ele está no build', () => {
+  assert.equal(ler('como-funciona.html').includes('href="/blog"'), existsSync(out + 'blog.html'));
+});

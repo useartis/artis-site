@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PHASE_PRODUCTION_SERVER } from 'next/constants.js';
 import configurar from '../next.config.ts';
+import { paginas } from '../src/config/links.ts';
 import { filtrar, grupos } from '../src/lib/documentacao.ts';
 
 test('fora da prévia local, o Next não lê as páginas que ainda não foram liberadas', () => {
@@ -20,4 +21,8 @@ test('só um assunto da documentação tem página', () => {
 test('a busca ignora acento e maiúscula, e pode não achar nada', () => {
   assert.deepEqual(filtrar('  INTEGRACOES ').flatMap((g) => g.assuntos.map((a) => a.titulo)), ['Integrações']);
   assert.deepEqual(filtrar('boleto'), []);
+});
+
+test('sem a prévia local, o menu não aponta para o Blog, que fica fora do build', () => {
+  assert.ok(!paginas.some((p) => p.id === 'blog'));
 });
