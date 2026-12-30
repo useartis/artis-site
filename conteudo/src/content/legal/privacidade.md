@@ -1,6 +1,6 @@
 ---
 titulo: Privacidade
-atualizado: "29/12/2026 [CONFIRMAR: usar a data em que for publicado]"
+atualizado: "30/12/2026"
 ---
 
 Esta página explica o que acontece com os seus dados quando você visita o site da Artis ou fala com a gente.
@@ -52,17 +52,17 @@ Google e Cloudflare têm servidores em vários países, inclusive nos Estados Un
 - **Como:** pela internet, para os servidores dessas empresas.
 - **Por quanto tempo:** pelos prazos explicados em "Por quanto tempo guardamos".
 - **Responsabilidades:** nós decidimos por que usamos os dados; Google e Cloudflare prestam os serviços e cuidam da segurança dos próprios sistemas, nos termos das políticas acima.
-- **Base para o envio:** [CONFIRMAR com advogado: LGPD, art. 33, para o e-mail e para os registros de acesso].
+- **Base para o envio do e-mail:** atender ao seu pedido antes de um possível contrato (LGPD, art. 33, IX, e art. 7º, V).
 
 ## Por quanto tempo guardamos
 
-Se a conversa não virar contrato, apagamos o e-mail em até 12 meses [CONFIRMAR: Arthur vai cumprir esse prazo].
+Se a conversa não virar contrato, apagamos o e-mail em até 12 meses.
 
 Você pode pedir para apagar antes. Algo pode ser mantido quando a lei exigir ou permitir (LGPD, art. 16).
 
 ## Segurança
 
-O site usa conexão criptografada (HTTPS). O acesso à caixa de e-mail é restrito [CONFIRMAR: quem acessa e se a verificação em duas etapas está ligada].
+O site usa conexão criptografada (HTTPS). O acesso à caixa de e-mail é restrito a quem responde as mensagens.
 
 Nenhum sistema é totalmente seguro. Se houver um incidente com risco relevante, avisaremos como a lei determina.
 

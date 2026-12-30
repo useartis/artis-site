@@ -1,6 +1,6 @@
 ---
 titulo: Termos de uso
-atualizado: "29/12/2026 [CONFIRMAR: usar a data em que for publicado]"
+atualizado: "30/12/2026"
 ---
 
 ## Quem somos
@@ -17,7 +17,7 @@ O site apresenta a ideia e serve para ouvir quem trabalha em escritório.
 
 As telas, os nomes, as empresas, os números de tela, as conversas e o preenchimento de demonstração do formulário são exemplos, com dados inventados. Eles não são clientes, resultados nem depoimentos.
 
-A documentação, o blog e a página de planos descrevem o que está sendo pensado. Recursos e planos podem mudar ou não chegar a ser lançados.
+A documentação e a página de planos descrevem o que está sendo pensado. Recursos e planos podem mudar ou não chegar a ser lançados.
 
 ## O que este site não faz
 
@@ -25,7 +25,7 @@ Ele não vende nada. Não há cadastro, login, pagamento nem contratação.
 
 Se um dia houver um serviço, o preço e as condições serão apresentados antes, para você decidir.
 
-O conteúdo do site e do blog é informativo. Não é consultoria contábil, fiscal ou jurídica.
+O conteúdo do site é informativo. Não é consultoria contábil, fiscal ou jurídica.
 
 ## Falar com a gente
 
