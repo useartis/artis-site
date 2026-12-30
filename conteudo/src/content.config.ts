@@ -8,7 +8,7 @@ const blog = defineCollection({
   schema: z.object({
     titulo: z.string(),
     assunto: z.string(),
-    data: z.iso.date(),
+    data: z.iso.date().refine((d) => d <= new Date().toISOString().slice(0, 10), 'a data de um artigo não pode estar no futuro'),
     resumo: z.string(),
     capa: z.enum(Object.keys(capas) as [keyof typeof capas]),
     // na página do blog: 1 e 3 são os lados, 2 é a matéria grande do centro

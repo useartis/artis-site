@@ -5,6 +5,6 @@ export const previa = process.env.SITE_LOCAL === '1' || (ramo !== undefined && r
 
 // O que ainda não pode ir para a produção.
 export const liberado = {
-  // os artigos são textos de exemplo, para mostrar o desenho
+  // os artigos esperam o ok do Arthur
   blog: previa,
 };
