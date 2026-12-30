@@ -1,18 +1,16 @@
 import type { ReactNode } from 'react';
+import { Fecho } from './Fecho.tsx';
 import { Navbar } from './Navbar.tsx';
-import { Rodape } from './Rodape.tsx';
 
 export function PaginaDeTexto({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <>
-      <Navbar pagina="texto" />
+      <Navbar />
       <main id="conteudo" className="texto" data-atras-do-menu>
-        <h1 className="titulo">{titulo}</h1>
+        <h1 className="t">{titulo}</h1>
         {children}
       </main>
-      <div className="texto-rodape" data-atras-do-menu>
-        <Rodape />
-      </div>
+      <Fecho />
     </>
   );
 }

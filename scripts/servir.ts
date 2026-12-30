@@ -13,6 +13,7 @@ const tipos: Record<string, string> = {
   '.woff2': 'font/woff2',
   '.avif': 'image/avif',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
   '.jpg': 'image/jpeg',
   '.txt': 'text/plain; charset=utf-8',
 };

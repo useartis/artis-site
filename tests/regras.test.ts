@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { carteiraEstreita, carteiraLarga, cobranca } from '../src/config/fotos.ts';
+import { planoPara, precos } from '../src/config/planos.ts';
 import { site, type Site } from '../src/config/site.ts';
-import { gradeEstreita, gradeLarga, lugares } from '../src/lib/carteira.ts';
-import { faltam, totalDeClientes } from '../src/lib/cobranca.ts';
-import { arquivosDeFoto, fotoDaPadaria } from '../src/lib/fotos.ts';
 import { exigirDados } from '../src/lib/pendencias.ts';
-import { avisosDeHoje, linkWhatsApp, mensagem } from '../src/lib/whatsapp.ts';
+import { curva, roteiro } from '../src/lib/rolagem.ts';
+import { avisosDeHoje, linkEmail, mensagem } from '../src/lib/contato.ts';
 
-test('cada opção gera a sua mensagem de WhatsApp', () => {
+test('cada opção gera o seu e-mail pronto', () => {
   const textos = avisosDeHoje.map((aviso) => mensagem(aviso, 'Artis'));
   assert.deepEqual(textos, [
     'Oi, Arthur! No meu escritório a gente avisa os clientes pelo WhatsApp, um por um. Quero ver a Artis.',
@@ -18,9 +15,10 @@ test('cada opção gera a sua mensagem de WhatsApp', () => {
     'Oi, Arthur! No meu escritório a gente avisa os clientes por telefone. Quero ver a Artis.',
   ]);
   for (const texto of textos) {
-    const link = new URL(linkWhatsApp(site.telefone, texto));
-    assert.equal(link.origin + link.pathname, `https://wa.me/${site.telefone}`);
-    assert.equal(link.searchParams.get('text'), texto);
+    const link = new URL(linkEmail('contato@exemplo.com', 'Artis', texto));
+    assert.equal(link.protocol + link.pathname, 'mailto:contato@exemplo.com');
+    assert.equal(link.searchParams.get('subject'), 'Quero ver a Artis');
+    assert.equal(link.searchParams.get('body'), texto);
   }
 });
 
@@ -32,30 +30,30 @@ test('a produção falha enquanto faltar dado do responsável', () => {
   assert.doesNotThrow(() => exigirDados(site, false));
 });
 
-test('a carteira mostra 119 clientes, um por lugar', () => {
-  assert.equal(lugares(gradeLarga).length, carteiraLarga.length);
-  assert.equal(lugares(gradeEstreita).length, carteiraEstreita.length);
-  assert.equal(new Set(carteiraLarga).size, 119);
-  assert.deepEqual([...carteiraLarga].sort(), [...carteiraEstreita].sort());
+test('cada tamanho de carteira cai no plano certo', () => {
+  const [menor, maior] = precos.planos;
+  assert.equal(planoPara(menor.ate), menor);
+  assert.equal(planoPara(menor.ate + 1), maior);
+  assert.equal(planoPara(maior.ate + 1), undefined);
 });
 
-test('faltam 34 dos 120: 33 sorteados e a padaria', () => {
-  assert.equal(totalDeClientes, 120);
-  assert.equal(new Set(faltam).size + 1, 34);
-  assert.equal(cobranca.length, faltam.length);
-});
-
-test('cada versão de fotos usa só o que mostra, e tudo existe', () => {
-  const todas = arquivosDeFoto('todas');
-  const semPadeiro = arquivosDeFoto('sem-padeiro');
-  const nenhuma = arquivosDeFoto('nenhuma');
-  assert.ok(todas.includes('pessoas/marcos.webp'));
-  assert.ok(!semPadeiro.some((a) => a.includes('marcos') || a.startsWith('padeiro')));
-  assert.equal(semPadeiro.filter((a) => a.startsWith('pessoas/')).length, 120);
-  assert.ok(nenhuma.every((a) => a.startsWith('padaria-maos-')));
-  assert.equal(fotoDaPadaria('sem-padeiro'), '/fotos/pessoas/padaria.webp');
-  assert.equal(fotoDaPadaria('nenhuma'), null);
-  for (const arquivo of [...todas, ...semPadeiro, ...nenhuma]) {
-    assert.ok(existsSync(new URL(`../imagens/${arquivo}`, import.meta.url)), arquivo);
+test('a curva vai de 0 a 1, sem voltar', () => {
+  assert.equal(curva(-1), 0);
+  assert.equal(curva(2), 1);
+  let antes = 0;
+  for (let x = 0; x <= 1; x += 0.05) {
+    assert.ok(curva(x) >= antes);
+    antes = curva(x);
   }
+});
+
+test('o roteiro segura cada cena e depois passa para a próxima', () => {
+  const r = roteiro([0.2, 0.4, 0], [1, 2]);
+  assert.equal(r.total.toFixed(2), '3.60');
+  assert.equal(r.cena(0), 1);
+  assert.equal(r.cena(0.2), 1);
+  assert.equal(r.cena(0.7), 1.5);
+  assert.equal(r.cena(1.5), 2);
+  assert.equal(r.cena(2.6), 2.5);
+  assert.equal(r.cena(99), 3);
 });

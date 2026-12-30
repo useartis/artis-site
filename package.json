@@ -3,18 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
-    "dev": "node scripts/preparar.ts && next dev",
-    "build": "node scripts/preparar.ts && next build",
-    "build:local": "node scripts/preparar.ts && SITE_LOCAL=1 next build",
+    "dev": "next dev",
+    "build": "next build && npm run conteudo",
+    "build:local": "SITE_LOCAL=1 next build && npm run conteudo",
     "serve": "node scripts/servir.ts",
     "lint": "eslint .",
     "test": "node --test tests/*.test.ts",
-    "test:site": "node --test tests/site/*.test.ts"
+    "test:site": "node --test tests/site/*.test.ts",
+    "dev:conteudo": "astro dev --root conteudo",
+    "conteudo": "ASTRO_TELEMETRY_DISABLED=1 astro build --root conteudo && node scripts/juntar.ts"
   },
   "dependencies": {
-    "gsap": "3.15.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -23,6 +26,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "astro": "7.5.3",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "typescript": "6.0.3"

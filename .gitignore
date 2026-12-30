@@ -1,8 +1,9 @@
 node_modules/
 .next/
+conteudo/dist/
+conteudo/.astro/
 out/
 next-env.d.ts
-public/fotos/
 *.tsbuildinfo
 .env
 .env.*

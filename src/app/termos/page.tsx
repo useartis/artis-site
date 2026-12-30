@@ -28,12 +28,6 @@ export default function Termos() {
         As telas, os nomes, as empresas, os valores e as conversas que aparecem são <strong>exemplos</strong>. Eles não
         são clientes, resultados ou depoimentos.
       </p>
-      {site.fotos !== 'nenhuma' && (
-        <p>
-          As pessoas nas fotos são ilustração. Elas não são clientes da {site.nome}, não têm ligação com os nomes e
-          falas dos exemplos e não recomendam o projeto.
-        </p>
-      )}
 
       <h2>O que esta página não é</h2>
       <p>
@@ -41,24 +35,16 @@ export default function Termos() {
         a ser lançado. Se um dia houver um serviço, as condições e o preço serão apresentados antes, para você decidir.
       </p>
 
-      <h2>Botão do WhatsApp</h2>
+      <h2>Botão de e-mail</h2>
       <p>
-        O botão abre uma conversa no WhatsApp com uma mensagem pronta. Nada é enviado antes de você tocar em enviar.
-        Enviar a mensagem não cria contrato nem cobrança. O uso do WhatsApp segue as regras do próprio WhatsApp. Não
-        mande senhas, documentos nem dados dos seus clientes.
-      </p>
-
-      <h2>Números citados</h2>
-      <p>
-        Os números da página vêm de pesquisas de outras organizações. As fontes estão em{' '}
-        <Link href="/fontes">Dados e fontes</Link>. Eles descrevem o que essas pesquisas mediram e não são promessa de
-        resultado para o seu escritório.
+        O botão abre o seu aplicativo de e-mail com uma mensagem pronta. Nada é enviado antes de você tocar em enviar.
+        Enviar a mensagem não cria contrato nem cobrança. Não mande senhas, documentos nem dados dos seus clientes.
       </p>
 
       <h2>Marcas e conteúdo</h2>
       <p>
         O nome, o desenho, os textos e as telas desta página não podem ser copiados para uso comercial sem autorização,
-        salvo nos casos permitidos por lei. Fotos, ícones, fontes e marcas de terceiros continuam sendo de quem as criou
+        salvo nos casos permitidos por lei. Ícones, fontes e marcas de terceiros continuam sendo de quem as criou
         ou detém. WhatsApp é marca da Meta. A {site.nome} não tem vínculo com a Meta.
       </p>
 
