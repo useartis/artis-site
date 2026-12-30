@@ -68,6 +68,13 @@ b { font-weight: 600; }
   .navbar-contato { margin-left: 6px; padding: 0 20px; background: var(--l); color: var(--f); font-weight: 600; }
   .navbar-menu, .cortina { display: none; }
 }
+/* sem JavaScript o menu não abre: os links ficam à mostra, em linhas */
+@media (scripting: none) and (max-width: 1099px) {
+  .navbar { position: static; height: auto; display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
+  .navbar-marca { position: static; }
+  .navbar-caixa { position: static; display: flex; flex-wrap: wrap; width: 100%; height: auto; padding: 4px; }
+  .navbar-item, .navbar-contato { display: flex; align-items: center; min-height: 44px; padding: 0 14px; }
+}
 @media (hover: hover) {
   .navbar-item:hover { background: var(--p); }
 }

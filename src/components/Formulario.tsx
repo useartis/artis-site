@@ -34,6 +34,11 @@ export function Formulario({ nome, email }: { nome: string; email: string }) {
         Enviar por e-mail
       </a>
       <p className="endereco">Ou escreva para {email}</p>
+      <noscript>
+        <a className="endereco" href={`mailto:${email}`}>
+          Escreva para {email}
+        </a>
+      </noscript>
     </>
   );
 }
