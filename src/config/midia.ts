@@ -23,6 +23,6 @@ export const filme = {
   celularAte: 699,
   quadro: (capitulo: string) => {
     const base = `/telas/${capitulo.toLowerCase()}`;
-    return { computador: `${base}.webp`, celular: `${base}-c.webp` };
+    return { computador: base, celular: `${base}-c` };
   },
 } as const;

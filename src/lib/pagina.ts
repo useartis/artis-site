@@ -31,6 +31,8 @@ function barraEMenu(signal: AbortSignal) {
     const preto = !!atras && !atras.classList.contains('clara') && atras.dataset.esc !== '0';
     nav.classList.toggle('ne', aberto || preto);
     nav.classList.toggle('rol', scrollY > 8);
+    // a barra do navegador acompanha
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', aberto || preto ? '#0a0a0a' : '#ffffff');
   };
 
   const mudar = (abrir: boolean, devolverFoco = true) => {
@@ -43,6 +45,13 @@ function barraEMenu(signal: AbortSignal) {
     barra();
     if (!abrir && devolverFoco) botao.focus({ preventScroll: true });
   };
+
+  // as fotos do menu só baixam quando a pessoa vai abrir
+  const fotos = () => {
+    for (const f of todos('[data-srcset]', menu)) f.setAttribute('srcset', f.dataset.srcset ?? '');
+    for (const f of todos('[data-src]', menu)) f.setAttribute('src', f.dataset.src ?? '');
+  };
+  for (const e of ['pointerenter', 'pointerdown', 'focus', 'click']) botao.addEventListener(e, fotos, { once: true, signal });
 
   menu.inert = true;
   botao.addEventListener('click', () => mudar(!aberto), { signal });

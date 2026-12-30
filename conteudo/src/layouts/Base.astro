@@ -1,4 +1,5 @@
 ---
+import { fontesDoTopo } from '../../../src/config/fontes.ts';
 import { site } from '../../../src/config/site.ts';
 import type { Pagina } from '../../../src/config/links.ts';
 import { createElement } from 'react';
@@ -17,6 +18,8 @@ const { atual, titulo } = Astro.props as { atual?: Pagina; titulo: string };
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    {fontesDoTopo.map((f) => <link rel="preload" as="font" type="font/woff2" href={f} crossorigin="anonymous" />)}
     <title>{`${titulo} | ${site.nome}`}</title>
     <link rel="icon" href={site.iconeDaAba} />
     <script is:inline set:html={inicio}></script>

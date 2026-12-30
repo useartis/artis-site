@@ -1,7 +1,7 @@
-/* letras: recortadas para português (src/fonts), licença OFL ao lado */
-@font-face{font-family:Sans;src:url('../fonts/schibsted.woff2') format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:Serifa;src:url('../fonts/source-serif.woff2') format('woff2');font-weight:200 900;font-display:swap}
-@font-face{font-family:Mono;src:url('../fonts/geist-mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
+/* letras: recortadas para português (public/letras), licença OFL ao lado */
+@font-face{font-family:Sans;src:url('/letras/schibsted-1.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Serifa;src:url('/letras/source-serif-1.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Mono;src:url('/letras/geist-mono-1.woff2') format('woff2');font-weight:400 700;font-display:swap}
 :root{--k:#0a0a0a;--m:#636363;--l2:#c9c9c9;--l:#e2e2e2;--g2:#ebebeb;--g1:#f6f6f6;--b:#fff;--r:8px;--ra:12px;--pd:clamp(20px,2.4vw,48px);--gp:clamp(16px,1.7vw,28px);--nav:84px;--c:cubic-bezier(.65,0,.15,1);--e:cubic-bezier(.2,.7,.2,1);--sec:clamp(88px,11vw,176px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 24px)}
@@ -63,7 +63,8 @@ h1,h2,h3,h4{font-weight:640;letter-spacing:-.028em;line-height:1.08;text-wrap:ba
 .mb i:last-child{bottom:17px}
 .ab .mb i:first-child{transform:translateY(3.7px) rotate(45deg)}
 .ab .mb i:last-child{transform:translateY(-3.7px) rotate(-45deg)}
-.nav.ne{color:#fff}
+.nav.ne{color:#fff;background-color:var(--k)}
+html:has(.nav.ne){background:var(--k)}
 .nav.ne:before{background:var(--k);border-color:transparent}
 .nav.ne .p,.nav.ne .mb{border-color:#3a3a3a}
 .nav.ne .p:hover,.nav.ne .mb:hover{border-color:#777;background:#1c1c1c}
