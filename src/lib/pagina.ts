@@ -163,8 +163,10 @@ function falar(signal: AbortSignal, menu: { fechar: () => void }) {
   };
   const abrir = () => {
     if (fim.classList.contains('on')) return;
+    const doCelular = !calma() && matchMedia('(max-width:899px)').matches ? abrirNoCelular(fim, form) : undefined;
     fim.classList.add('on');
     form.inert = false;
+    doCelular?.();
     if (calma()) limpar();
     else void demonstrar();
   };
@@ -220,6 +222,44 @@ function falar(signal: AbortSignal, menu: { fechar: () => void }) {
     form.inert = true;
     if (location.hash === '#falar') ir();
   }
+}
+
+// No celular o "A." troca de tamanho e de lugar, e isso o CSS não anima: mede antes, mede depois e percorre o caminho.
+function abrirNoCelular(fim: HTMLElement, form: HTMLElement) {
+  const letra = um('.a>b', fim);
+  const botao = um('.a .bt', fim);
+  const antes = [letra, botao].map((e) => e.getBoundingClientRect());
+  return () => {
+    const de = [letra, botao].map((e, i) => {
+      const agora = e.getBoundingClientRect();
+      const era = antes[i] ?? agora;
+      const escala = agora.height ? era.height / agora.height : 1;
+      return `translate(${era.left - agora.left}px,${era.top - agora.top}px) scale(${escala})`;
+    });
+    letra.animate(
+      [
+        { transform: de[0], transformOrigin: '0 0' },
+        { transform: 'none', transformOrigin: '0 0' },
+      ],
+      { duration: 900, easing: 'cubic-bezier(.65,0,.15,1)' },
+    );
+    botao.animate(
+      [
+        { transform: de[1], opacity: 1, visibility: 'visible' },
+        { transform: de[1], opacity: 0, visibility: 'visible' },
+      ],
+      { duration: 260, easing: 'ease-out' },
+    );
+    Array.from(form.children).forEach((parte, i) =>
+      parte.animate(
+        [
+          { transform: 'translateY(36px)', opacity: 0 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 650, delay: 600 + i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
+      ),
+    );
+  };
 }
 
 // marca no índice a parte que está sendo lida
