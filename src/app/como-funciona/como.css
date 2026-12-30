@@ -73,7 +73,7 @@
 .estreito .registro-folha li { grid-template-columns: 1fr auto; padding: 14px 0; }
 .estreito .registro-folha li .t { font-size: 20px; }
 .estreito .registro-folha li span:last-child { display: none; }
-.estreito .registros .canto { bottom: 56px; }
+.registros .estreito .canto { bottom: 56px; }
 
 @media (scripting: none) {
   .etapas-lista, .cartao, .cartao > div, .toque-fone, .falta-lista, .registro-folha, .registro-topo, .registro-pessoa, .registro-folha ul { position: static; width: auto; height: auto; max-width: 100%; }
