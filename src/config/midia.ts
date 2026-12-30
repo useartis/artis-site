@@ -15,11 +15,11 @@ export const destaqueDoMenu = {
   capa: capas['link-nao-aberto'],
 };
 
-// Onde vai o vídeo do Arthur. Enquanto ele não chega, rodam estas telas do protótipo, uma por capítulo.
+// Onde vai o vídeo do Arthur. Enquanto ele não chega, rodam estas fotos do painel de verdade, com clientes inventados.
 // A versão -c é a do celular (390x600): o celular não baixa a do computador.
 export const filme = {
-  rotulo: 'O painel da Artis: Mesa, Avisos, Tarefas, Carteira e uma pergunta',
-  capitulos: ['Mesa', 'Avisos', 'Tarefas', 'Carteira', 'Pergunta'],
+  rotulo: 'O painel da Artis: Mesa, Avisos, Tarefas, Carteira e Andamento',
+  capitulos: ['Mesa', 'Avisos', 'Tarefas', 'Carteira', 'Andamento'],
   celularAte: 699,
   quadro: (capitulo: string) => {
     const base = `/telas/${capitulo.toLowerCase()}`;
