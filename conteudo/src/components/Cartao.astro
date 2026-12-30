@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { capas } from '../../../src/config/midia.ts';
+import { dia } from '../dia.ts';
+
+const { texto, grande = false } = Astro.props as { texto: CollectionEntry<'blog'>; grande?: boolean };
+---
+
+<a class:list={['po', { gr: grande }]} href={`/blog/${texto.id}`}>
+  <div class="mt"><b>{texto.data.assunto}</b><span class="tn">{dia(texto.data.data)}</span></div>
+  <figure><img src={capas[texto.data.capa]} alt="" /></figure>
+  <h2><span>{texto.data.titulo}</span></h2>
+  <p>{texto.data.resumo}</p>
+</a>

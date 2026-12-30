@@ -3,6 +3,7 @@ import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { precos } from '../src/config/planos.ts';
 import { liberado } from '../src/config/publicacao.ts';
+import { exigirSemPreco } from '../src/lib/pendencias.ts';
 
 // o Next gera out/ e o Astro gera conteudo/dist: publicados juntos, na mesma pasta
 const pasta = (caminho: string) => fileURLToPath(new URL(caminho, import.meta.url));
@@ -19,11 +20,6 @@ for (const pagina of ['privacidade.html', 'termos.html']) {
   writeFileSync(out + pagina, html.replace(/\[CONFIRMAR[^\]<]*\]/g, '<mark>$&</mark>'));
 }
 
-// preço sem confirmação não sai, esteja onde estiver
-if (!precos.confirmados) {
-  for (const arquivo of readdirSync(out, { recursive: true, encoding: 'utf8' })) {
-    if (/\.(html|js|txt)$/.test(arquivo) && /R\$(\s|&nbsp;)*\d/.test(readFileSync(out + arquivo, 'utf8'))) {
-      throw new Error(`${arquivo} tem preço em reais, mas precos.confirmados é false (src/config/planos.ts).`);
-    }
-  }
+for (const arquivo of readdirSync(out, { recursive: true, encoding: 'utf8' })) {
+  if (/\.(html|js|txt)$/.test(arquivo)) exigirSemPreco(arquivo, readFileSync(out + arquivo, 'utf8'), precos.confirmados);
 }

@@ -5,7 +5,7 @@ data: "2027-02-19"
 resumo: "Alguns dias de folga mudam a última semana."
 capa: prazo-do-escritorio
 coluna: 3
-ordem: 5
+ordem: 4
 ---
 
 ## A última semana chega cheia

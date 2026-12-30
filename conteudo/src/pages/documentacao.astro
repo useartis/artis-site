@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { contato } from '../../../src/config/links.ts';
+import Leitura from '../components/Leitura.astro';
 import Base from '../layouts/Base.astro';
 
 const secoes = await Promise.all(
@@ -10,18 +12,17 @@ const secoes = await Promise.all(
 ---
 
 <Base atual="docs" titulo="Documentação">
-  <div class="docs">
-    <h1 class="g">Documentação.</h1>
-    <nav class="docs-indice" aria-label="Nesta página">
-      {secoes.map((s) => <a href={`#${s.id}`}>{s.titulo}</a>)}
-    </nav>
-    <div>
-      {secoes.map((s) => (
-        <section id={s.id}>
-          <h2>{s.titulo}</h2>
-          <s.Corpo />
-        </section>
-      ))}
-    </div>
-  </div>
+  <section class="topo centro w"><h1 class="h1">Documentação</h1></section>
+  <Leitura partes={secoes}>
+    {secoes.map((s) => (
+      <>
+        <h2 id={s.id}>{s.titulo}</h2>
+        <s.Corpo />
+      </>
+    ))}
+    <Fragment slot="dados">
+      <div><dt>Situação</dt><dd>Em validação</dd></div>
+      <div><dt>Dúvidas</dt><dd><a class="lk" href={contato.href}>{contato.rotulo}</a></dd></div>
+    </Fragment>
+  </Leitura>
 </Base>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fim } from '../../components/Fim.tsx';
 import { NaoAbriu } from '../../components/icones.tsx';
+import { NaoFaz } from '../../components/NaoFaz.tsx';
 import { Navbar } from '../../components/Navbar.tsx';
 import { Rodape } from '../../components/Rodape.tsx';
 import { site } from '../../config/site.ts';
@@ -108,6 +109,7 @@ export default function ComoFunciona() {
             ))}
           </div>
         </section>
+        <NaoFaz />
         <Fim />
       </main>
       <Rodape />

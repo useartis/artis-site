@@ -1,8 +1,7 @@
 ---
 titulo: Privacidade
+atualizado: "29/12/2026 [CONFIRMAR: usar a data em que for publicado]"
 ---
-
-Última atualização: 29/12/2026 [CONFIRMAR: usar a data em que for publicado].
 
 Esta página explica o que acontece com os seus dados quando você visita o site da Artis ou fala com a gente.
 

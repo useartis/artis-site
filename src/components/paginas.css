@@ -36,26 +36,6 @@ details.nsp{display:none}
 .tx ol li>*{grid-column:2}
 .tx ol h3{font:640 24px/1.2 Sans;letter-spacing:-.025em;margin-bottom:8px}
 .tx ol p{margin:0}
-.tx blockquote{font:400 20px/1.62 Serifa,serif;text-wrap:pretty}
-.tx p{margin-bottom:18px}
-.tx ul{margin:0 0 18px}
-.tx ul li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid var(--l)}
-.tx ul li:before{content:"";position:absolute;left:2px;top:1.35em;width:10px;height:1.5px;background:var(--k)}
-.tx a{border-bottom:1px solid var(--l2);overflow-wrap:anywhere}
-.tx a:hover{border-color:var(--k)}
-.tx strong{font-weight:640}
-.tx mark{background:var(--g2);color:var(--k);font:500 15px/1.4 Sans;padding:3px 8px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.tx .res{display:grid;gap:8px;margin:6px 0 22px}
-.res span{border:1px solid var(--l2);border-radius:var(--r);min-height:52px;display:flex;align-items:center;gap:12px;padding:0 18px;font-weight:600}
-.res span:first-child{background:var(--k);color:#fff;border-color:var(--k)}
-details.nsp{display:none}
-/* passos numerados do artigo */
-.pss{list-style:none;margin:10px 0 28px!important}
-.pss li{border:0!important;border-top:1px solid var(--k)!important;padding:20px 0 24px!important;display:grid;grid-template-columns:64px 1fr}
-.pss li:before{display:none}
-.pss .mo{padding-top:7px;color:var(--k)}
-.pss h3{font:640 24px/1.2 Sans;letter-spacing:-.025em;margin-bottom:8px}
-.pss p{margin:0}
 .tx blockquote p{font-size:inherit;line-height:inherit;margin:0}
 .tx blockquote{font-size:clamp(25px,2.1vw,34px);line-height:1.32;letter-spacing:-.01em;padding:26px 0;border-block:1px solid var(--l2);margin:30px 0}
 /* blog */
@@ -193,3 +173,6 @@ html:not(.js) .reg{display:none}
 .cx .rot{display:block;color:var(--m);font-size:15px;margin:14px 0 6px}
 .cx .rot~.bt{margin-top:18px}
 .cx h3.grande{font-size:46px;margin-bottom:0}
+.dad>dl{display:contents}
+.dad mark{display:inline-block;margin-top:6px;font:500 15px/1.4 Sans;background:var(--g2);color:var(--k);padding:3px 8px;border-radius:5px}
+.atl .h1{font-size:clamp(38px,5.4vw,96px)}

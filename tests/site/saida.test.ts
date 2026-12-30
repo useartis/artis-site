@@ -44,10 +44,10 @@ test('todo link interno leva a uma página ou arquivo que existe', () => {
   }
 });
 
-test('o blog e a documentação saem do Astro com o menu e o rodapé', () => {
-  for (const [arquivo, titulo] of [['blog.html', 'Blog.'], ['documentacao.html', 'Documentação.']] as const) {
+test('blog, documentação, privacidade e termos saem do Astro com o menu e o rodapé', () => {
+  for (const [arquivo, titulo] of [['blog.html', 'Blog'], ['documentacao.html', 'Documentação'], ['privacidade.html', 'Privacidade'], ['termos.html', 'Termos de uso']] as const) {
     const html = ler(arquivo);
-    for (const trecho of [titulo, 'class="nav"', 'class="menu"', 'class="rod esc"']) assert.ok(html.includes(trecho), `${arquivo}: ${trecho}`);
+    for (const trecho of [`>${titulo}</h1>`, 'class="nav"', 'class="menu"', 'class="rod esc"']) assert.ok(html.includes(trecho), `${arquivo}: ${trecho}`);
   }
 });
 

@@ -39,7 +39,7 @@ function barraEMenu(signal: AbortSignal) {
     botao.setAttribute('aria-expanded', String(abrir));
     botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
     menu.inert = !abrir;
-    for (const el of document.querySelectorAll('.pula, main, .rod, .fecho')) el.toggleAttribute('inert', abrir);
+    for (const el of document.querySelectorAll('.pula, main, .rod')) el.toggleAttribute('inert', abrir);
     barra();
     if (!abrir && devolverFoco) botao.focus({ preventScroll: true });
   };

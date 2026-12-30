@@ -1,8 +1,7 @@
 ---
 titulo: Termos de uso
+atualizado: "29/12/2026 [CONFIRMAR: usar a data em que for publicado]"
 ---
-
-Última atualização: 29/12/2026 [CONFIRMAR: usar a data em que for publicado].
 
 ## Quem somos
 

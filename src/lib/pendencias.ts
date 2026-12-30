@@ -20,6 +20,12 @@ export function exigirTextos(textos: Readonly<Record<string, string>>, previa: b
   );
 }
 
+// Preço sem confirmação não sai, nem na prévia, esteja onde estiver.
+export function exigirSemPreco(arquivo: string, conteudo: string, confirmados: boolean): void {
+  if (confirmados || !/R\$(\s|&nbsp;)*\d/.test(conteudo)) return;
+  throw new Error(`${arquivo} tem preço em reais, mas precos.confirmados é false (src/config/planos.ts).`);
+}
+
 export function exigirDados(site: Site, versaoLocal: boolean): void {
   const faltam = pendencias(site);
   if (versaoLocal || faltam.length === 0) return;

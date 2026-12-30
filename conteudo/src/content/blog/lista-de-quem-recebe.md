@@ -5,7 +5,7 @@ data: "2027-02-26"
 resumo: "Comece pela carteira, não pela agenda do celular."
 capa: lista-de-quem-recebe
 coluna: 3
-ordem: 4
+ordem: 3
 ---
 
 ## Comece pela carteira

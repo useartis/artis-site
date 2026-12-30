@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Leitura from '../components/Leitura.astro';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('legal');
+  return paginas.map((pagina) => ({
+    params: { legal: pagina.id },
+    props: { pagina, outra: paginas.find((p) => p.id !== pagina.id)! },
+  }));
+}
+
+const { pagina, outra } = Astro.props;
+const { Content, headings } = await render(pagina);
+const partes = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, titulo: h.text }));
+---
+
+<Base titulo={pagina.data.titulo}>
+  <section class="topo centro w"><h1 class="h1">{pagina.data.titulo}</h1></section>
+  <Leitura partes={partes}>
+    <Content />
+    <Fragment slot="dados">
+      <div><dt>Última atualização</dt><dd>{pagina.data.atualizado}</dd></div>
+      <div><dt>Leia também</dt><dd><a class="lk" href={`/${outra.id}`}>{outra.data.titulo}</a></dd></div>
+    </Fragment>
+  </Leitura>
+</Base>

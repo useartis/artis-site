@@ -3,13 +3,13 @@ import { site } from '../../../src/config/site.ts';
 import type { Pagina } from '../../../src/config/links.ts';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Fecho } from '../../../src/components/Fecho.tsx';
 import { Navbar } from '../../../src/components/Navbar.tsx';
+import { Rodape } from '../../../src/components/Rodape.tsx';
 import { inicio } from '../../../src/lib/inicio.ts';
 import '../../../src/app/globals.css';
-import '../styles/conteudo.css';
+import '../../../src/components/paginas.css';
 
-const { atual, titulo } = Astro.props as { atual: Pagina; titulo: string };
+const { atual, titulo } = Astro.props as { atual?: Pagina; titulo: string };
 ---
 
 <!doctype html>
@@ -25,7 +25,7 @@ const { atual, titulo } = Astro.props as { atual: Pagina; titulo: string };
     <a class="pula" href="#conteudo">Pular para o conteúdo</a>
     <Fragment set:html={renderToStaticMarkup(createElement(Navbar, { atual }))} />
     <main id="conteudo"><slot /></main>
-    <Fragment set:html={renderToStaticMarkup(createElement(Fecho))} />
+    <Fragment set:html={renderToStaticMarkup(createElement(Rodape))} />
     <script>
       import { iniciarPagina } from '../../../src/lib/pagina.ts';
       iniciarPagina();

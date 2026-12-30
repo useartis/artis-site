@@ -5,7 +5,7 @@ data: "2027-03-10"
 resumo: "Três perguntas que o cliente faz e um jeito curto de responder."
 capa: explicar-em-marco
 coluna: 2
-ordem: 3
+ordem: 5
 ---
 
 ## As três perguntas
