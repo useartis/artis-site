@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import { planoPara, precos } from '../src/config/planos.ts';
 import { site, type Site } from '../src/config/site.ts';
 import { exigirDados } from '../src/lib/pendencias.ts';
-import { curva, roteiro } from '../src/lib/rolagem.ts';
 import { avisosDeHoje, linkEmail, mensagem } from '../src/lib/contato.ts';
 
 test('cada opção gera o seu e-mail pronto, só com o que a pessoa preencheu', () => {

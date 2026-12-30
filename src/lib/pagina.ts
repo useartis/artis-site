@@ -9,6 +9,9 @@ export function iniciarPagina(): () => void {
   perguntas(signal);
   revelar(signal);
   falar(signal, menu);
+  indice(signal);
+  passos(signal);
+  empresas(signal);
   return () => fim.abort();
 }
 
@@ -220,4 +223,61 @@ function falar(signal: AbortSignal, menu: { fechar: () => void }) {
     form.inert = true;
     if (location.hash === '#falar') ir();
   }
+}
+
+// marca no índice a parte que está sendo lida
+function indice(signal: AbortSignal) {
+  const links = todos<HTMLAnchorElement>('.idx a');
+  if (!links.length) return;
+  const alvos = [...new Set(links.map((a) => a.hash.slice(1)))].map((id) => document.getElementById(id));
+  const olhar = () => {
+    let atual = 0;
+    alvos.forEach((h, i) => {
+      if (h && h.getBoundingClientRect().top < innerHeight * 0.35) atual = i;
+    });
+    if (scrollY + innerHeight > document.documentElement.scrollHeight - 40) atual = alvos.length - 1;
+    // o índice aparece duas vezes: ao lado e, no celular, dentro do menu "Nesta página"
+    links.forEach((a, i) => a.toggleAttribute('aria-current', i % alvos.length === atual));
+  };
+  addEventListener('scroll', olhar, { passive: true, signal });
+  for (const a of todos('.nsp a')) {
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open'), { signal });
+  }
+  olhar();
+}
+
+function passos(signal: AbortSignal) {
+  const links = todos('.pas>ol a');
+  const pecas = todos('.pcs article');
+  if (!links.length) return;
+  const olhar = () => {
+    let atual = 0;
+    pecas.forEach((p, i) => {
+      if (p.getBoundingClientRect().top < innerHeight * 0.5) atual = i;
+    });
+    links.forEach((a, i) => a.classList.toggle('on', i === atual));
+  };
+  addEventListener('scroll', olhar, { passive: true, signal });
+  olhar();
+}
+
+// o número de empresas escolhe o plano: o primeiro que comporta a carteira
+function empresas(signal: AbortSignal) {
+  const controle = document.querySelector<HTMLInputElement>('#emp');
+  if (!controle) return;
+  const planos = todos('.pl');
+  const saida = um('#empn');
+  const escolher = () => {
+    const n = Number(controle.value);
+    const certo = planos.findIndex((p) => n <= Number(p.dataset.ate));
+    saida.textContent = controle.value;
+    controle.style.setProperty('--p', `${((n - 1) / (Number(controle.max) - 1)) * 100}%`);
+    planos.forEach((plano, i) => {
+      plano.classList.toggle('d', i === certo);
+      plano.classList.toggle('ap', i !== certo);
+      um('.cabe', plano).textContent = i === certo ? `Para as suas ${n} empresa${n > 1 ? 's' : ''}` : '';
+    });
+  };
+  controle.addEventListener('input', escolher, { signal });
+  escolher();
 }

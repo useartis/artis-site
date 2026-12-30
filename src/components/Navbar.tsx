@@ -1,6 +1,7 @@
 import { destaqueDoMenu } from '../config/midia.ts';
 import { precos } from '../config/planos.ts';
 import { contato, instagram, paginas, type Pagina } from '../config/links.ts';
+import { liberado } from '../config/publicacao.ts';
 import { site } from '../config/site.ts';
 
 // Barra e menu de tela cheia. Sem hooks: o Astro usa o mesmo componente; o movimento está em lib/pagina.ts.
@@ -36,7 +37,7 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
       </header>
       <div className="menu" id="menu" inert>
         <div>
-          <div className="mca">
+          <div className={liberado.blog ? 'mca' : 'mca sem-blog'}>
             <a href="/como-funciona">
               <span className="cel-m">
                 <img src="/telas/nina.webp" alt="" loading="lazy" />
@@ -44,13 +45,15 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
               <span className="mo">Como funciona</span>
               <b>O cliente responde no celular</b>
             </a>
-            <a className="blg" href={destaqueDoMenu.href}>
-              <span className="cap">
-                <img src={destaqueDoMenu.capa} alt="" loading="lazy" />
-              </span>
-              <span className="mo">Blog</span>
-              <b>{destaqueDoMenu.titulo}</b>
-            </a>
+            {liberado.blog && (
+              <a className="blg" href={destaqueDoMenu.href}>
+                <span className="cap">
+                  <img src={destaqueDoMenu.capa} alt="" loading="lazy" />
+                </span>
+                <span className="mo">Blog</span>
+                <b>{destaqueDoMenu.titulo}</b>
+              </a>
+            )}
             <a className="cla" href="/planos">
               <span className="nb">
                 {precos.planos.map((plano) => (
