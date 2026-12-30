@@ -76,7 +76,7 @@ html.ab{overflow:hidden}
 .menu>div{min-height:100%;display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,96px)}
 .mca{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:520px}
 .mca a{position:relative;border-radius:var(--ra);overflow:hidden;background:#1b1b1b;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.mca a:first-child{grid-row:1/3}
+.mca.sem-blog a:first-child{grid-row:1/3}
 .mca .cap{position:absolute;inset:0;transition:transform .9s var(--e)}
 .mca a:hover .cap{transform:scale(1.03)}
 .mca .cap img{width:100%;height:100%;object-fit:cover}
@@ -84,22 +84,17 @@ html.ab{overflow:hidden}
 .mca .mo{position:relative;color:inherit;opacity:.72;margin-bottom:4px}
 .mca .cel-m{position:absolute;left:50%;top:9%;width:min(62%,300px);transform:translateX(-50%);border-radius:26px;overflow:hidden;height:100%;background:#fff}
 .mca .cel-m img{width:100%}
-.mca .blg{background:var(--g2);color:var(--k)}
-.mca .blg .cap{bottom:92px}
-.mca a:first-child:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#1b1b1b 72%)}
+.mca :is(.blg,.doc){background:var(--g2);color:var(--k)}
+.mca :is(.blg,.doc) .cap{bottom:92px}
+.mca .doc .cap{left:22px;top:22px;border-radius:12px 0 0 0;overflow:hidden}
+.mca .doc .cap img{object-position:0 0}
+.mca a:first-child:after{content:"";position:absolute;inset:auto 0 0;height:min(60%,220px);background:linear-gradient(transparent,#1b1b1b 55%)}
 .mca a:first-child b,.mca a:first-child .mo{z-index:1}
 .mca .cla{background:var(--b);color:var(--k)}
 .mca .cla .nb{position:absolute;left:20px;right:20px;top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:calc(100% - 96px)}
 .nb>span{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;border:1px solid var(--l2);border-radius:var(--r);padding:12px 14px;font-weight:640;font-size:clamp(24px,2.7vw,44px);letter-spacing:-.04em;line-height:1}
 .nb>span+span{background:var(--k);color:#fff;border-color:var(--k)}
 .nb small{display:block;font:400 15px/1.3 Sans;letter-spacing:0;opacity:.75}
-/* só dois cartões: deitados, um sobre o outro, com o texto à esquerda e a figura à direita */
-.mca.sem-blog{grid-template-columns:1fr;grid-template-rows:3fr 2fr}
-.mca.sem-blog a:first-child{grid-row:auto}
-.mca.sem-blog a:first-child:after{display:none}
-.mca.sem-blog .cel-m{left:auto;right:9%;top:36px;width:min(42%,300px);transform:none}
-.mca.sem-blog b{max-width:9em;font-size:26px}
-.mca.sem-blog .cla .nb{left:auto;right:22px;top:22px;bottom:22px;width:min(52%,400px);height:auto}
 .mli{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .mli ul.gr a{display:block;font-weight:600;font-size:clamp(34px,min(4vw,7.4vh),72px);letter-spacing:-.04em;line-height:1.18;transition:color .25s}
 .mli .gr a[aria-current]{display:flex;align-items:center;gap:20px}
@@ -129,20 +124,22 @@ html.ab{overflow:hidden}
   .nav>div{grid-template-columns:1fr auto}
   .nav ul{display:none}
   .nav .mc{justify-self:start;margin-left:-6px}
-  /* no celular o menu é só a lista, com o botão e os links pequenos no pé da tela */
-  .menu{padding-bottom:max(12px,env(safe-area-inset-bottom))}
-  .menu>div{grid-template-columns:1fr;gap:0}
-  .mca{display:none}
-  .mli{gap:10px}
-  .mli ul.gr{flex:1;display:flex;flex-direction:column}
-  .mli .gr li{border-bottom:1px solid #2a2a2a}
-  .mli ul.gr a{display:flex;align-items:center;min-height:68px;font-size:clamp(28px,8vw,36px);letter-spacing:-.035em;line-height:1.1}
-  .mli .gr a[aria-current]{justify-content:space-between}
+  /* no celular: a lista, os cartões passando de lado e os links pequenos, tudo em uma tela */
+  .menu{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .menu>div{display:flex;flex-direction:column;gap:18px}
+  .mli{display:contents}
+  .mli ul.gr a{font-size:clamp(28px,7.9vw,44px);line-height:1.3}
   .mli .gr a:active{color:#a6a6a6}
-  .mli .gr li:nth-last-child(2){margin-bottom:28px}
-  .mli .gr li:last-child{margin-top:auto;border:0}
-  .mli ul.gr li:last-child a{justify-content:center;min-height:56px;border-radius:var(--r);background:#fff;color:var(--k);font-size:18px;letter-spacing:-.01em}
-  .mli .pq{justify-content:space-between}
+  .mca,.mca.sem-blog{order:1;flex:1 0 236px;max-height:420px;margin-top:auto;min-height:0;display:flex;gap:10px;margin-inline:calc(var(--pd)*-1);padding-inline:var(--pd);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pd);scrollbar-width:none}
+  .mca::-webkit-scrollbar{display:none}
+  .mca a{flex:none;width:min(64vw,280px);padding:16px;scroll-snap-align:start}
+  .mca b{font-size:18px}
+  .mca .cel-m{top:18px;width:62%;border-radius:18px}
+  .mca :is(.blg,.doc) .cap{bottom:84px}
+  .mca .doc .cap{left:16px;top:16px}
+  .mca .cla .nb{left:14px;right:14px;top:14px;gap:8px;height:calc(100% - 88px)}
+  .nb>span{padding:12px;font-size:30px}
+  .mli .pq{order:2;justify-content:space-between}
 }
 /* sem JavaScript o menu não abre: os links ficam à mostra, em linhas */
 html:not(.js) .nav{position:static;height:auto}

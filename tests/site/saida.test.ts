@@ -76,8 +76,8 @@ test('sem preço confirmado, nenhum valor em reais vai para a tela', { skip: pre
   for (const pagina of ['index.html', 'planos.html']) assert.ok(ler(pagina).includes('Valores em estudo'), pagina);
 });
 
-test('no toque, o item do menu não apaga os outros, e no celular o menu é só a lista', () => {
+test('no toque, o item do menu não apaga os outros, e no celular os cartões passam de lado', () => {
   const css = readFileSync(fileURLToPath(new URL('../../src/app/globals.css', import.meta.url)), 'utf8');
   assert.doesNotMatch(css.replace(/@media\(hover:hover\)\{.*\}\}/g, ''), /\.gr:hover/);
-  assert.match(css, /@media\(max-width:899px\)\{[\s\S]*?\.mca\{display:none\}/);
+  assert.match(css, /@media\(max-width:899px\)\{[\s\S]*?\.mca[^{]*\{[^}]*overflow-x:auto/);
 });

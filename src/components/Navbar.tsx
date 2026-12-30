@@ -60,6 +60,13 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
                 <b>{destaqueDoMenu.titulo}</b>
               </a>
             )}
+            <a className="doc" href="/documentacao">
+              <span className="cap">
+                <img src="/telas/mesa.webp" alt="" loading="lazy" />
+              </span>
+              <span className="mo">Documentação</span>
+              <b>Do primeiro aviso ao registro</b>
+            </a>
             <a className="cla" href="/planos">
               <span className="nb">
                 {precos.planos.map((plano) => (
