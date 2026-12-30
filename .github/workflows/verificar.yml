@@ -42,8 +42,11 @@ jobs:
       - run: npm test
       # Depois do build: os testes de site leem a saída gerada.
       - run: npm run test:site
-      - name: Falha conhecida em dependência
-        run: npm audit --audit-level=moderate
+      - name: Falha conhecida no que vai para o visitante
+        run: npm audit --omit=dev --audit-level=moderate
+      # Ferramenta de montar o site não é publicada: avisa, mas não barra.
+      - name: Falha conhecida em ferramenta (só aviso)
+        run: npm audit --audit-level=moderate || echo "::warning::Há falha conhecida em ferramenta de desenvolvimento. Veja este passo."
       # Roda sem rede: o código não sai daqui.
       - name: Segredo no código ou no histórico
         if: ${{ !cancelled() }}
