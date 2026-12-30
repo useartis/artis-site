@@ -98,12 +98,12 @@
   .pl .vl{order:-1}
   .fim{align-content:center}
   .fim .a>b{font-size:min(74vw,56vh)}
-  .fim .fo{width:auto;margin-inline:var(--pd);justify-self:stretch}
+  .fim .fo{width:auto;margin-inline:var(--pd);justify-self:stretch;transform:none}
   .fim.on{align-items:start;align-content:start;padding-top:calc(var(--nav) + 8px)}
-  .fim.on .a{transform:none;grid-area:1/1;justify-self:start;margin-left:var(--pd);position:static}
+  .fim.on .a{transform:none;grid-area:1/1;justify-self:start;margin-left:var(--pd);position:relative}
   .fim.on .a>b{font-size:120px;transform:none}
-  .fim.on .a .bt{display:none}
-  .fim.on .fo{grid-area:2/1;margin-top:26px}
+  .fim.on .a .bt{position:absolute;top:0;left:0;transform:none;visibility:hidden}
+  .fim.on .fo{grid-area:2/1;margin-top:26px;transition:none}
   .fim:not(.on) .fo{position:absolute}
 }
 @media(max-width:640px){
