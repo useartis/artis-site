@@ -41,7 +41,7 @@
 .lista { width: 1376px; }
 .lista li, .lista .li { display: grid; grid-template-columns: 3fr 2fr 2fr 2.6fr 2.4fr 180px; align-items: center; height: 62px; border-top: 1px solid var(--c2); }
 .lista .li { background: var(--branco); }
-.lista .t { font-size: 30px; white-space: nowrap; }
+.lista .t { margin-top: 0; font-size: 30px; white-space: nowrap; }
 .lista .etiqueta { justify-self: start; }
 .lista-quando { color: var(--c4); }
 
