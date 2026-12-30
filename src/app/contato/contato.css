@@ -8,4 +8,8 @@
 .opcao:has(input:focus-visible) { outline: 3px solid var(--preto); outline-offset: 3px; }
 .mensagem-pronta { margin: 32px 0 24px; padding: 22px 24px; border-radius: 26px 26px 26px 6px; background: var(--c1); font-size: 17px; }
 .contato .bt { width: 100%; height: 56px; font-size: 17px; }
-.contato .endereco { margin-top: 14px; text-align: center; font-size: 15px; color: var(--c4); overflow-wrap: anywhere; }
+.contato .endereco { display: block; margin-top: 14px; text-align: center; font-size: 15px; color: var(--c4); overflow-wrap: anywhere; }
+/* sem JavaScript a escolha não muda a mensagem: fica só o endereço */
+@media (scripting: none) {
+  .contato .opcao, .contato .mensagem-pronta, .contato .bt, .contato p.endereco { display: none; }
+}
