@@ -47,11 +47,8 @@ function barraEMenu(signal: AbortSignal) {
   menu.inert = true;
   botao.addEventListener('click', () => mudar(!aberto), { signal });
   addEventListener('keydown', (e) => e.key === 'Escape' && aberto && mudar(false), { signal });
-  menu.addEventListener(
-    'click',
-    (e) => e.target instanceof Element && e.target.closest('a') && mudar(false, false),
-    { signal },
-  );
+  // O menu cobre a página até a outra chegar; fecha na saída para não estar aberto quando a pessoa volta.
+  addEventListener('pagehide', () => aberto && mudar(false, false), { signal });
   signal.addEventListener('abort', () => aberto && mudar(false, false));
   addEventListener('scroll', barra, { passive: true, signal });
   addEventListener('resize', barra, { signal });

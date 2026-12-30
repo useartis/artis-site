@@ -77,7 +77,6 @@ html.ab{overflow:hidden}
 .mca{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:520px}
 .mca a{position:relative;border-radius:var(--ra);overflow:hidden;background:#1b1b1b;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
 .mca a:first-child{grid-row:1/3}
-.mca.sem-blog .cla{grid-row:1/3}
 .mca .cap{position:absolute;inset:0;transition:transform .9s var(--e)}
 .mca a:hover .cap{transform:scale(1.03)}
 .mca .cap img{width:100%;height:100%;object-fit:cover}
@@ -94,9 +93,19 @@ html.ab{overflow:hidden}
 .nb>span{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;border:1px solid var(--l2);border-radius:var(--r);padding:12px 14px;font-weight:640;font-size:clamp(24px,2.7vw,44px);letter-spacing:-.04em;line-height:1}
 .nb>span+span{background:var(--k);color:#fff;border-color:var(--k)}
 .nb small{display:block;font:400 15px/1.3 Sans;letter-spacing:0;opacity:.75}
+/* só dois cartões: deitados, um sobre o outro, com o texto à esquerda e a figura à direita */
+.mca.sem-blog{grid-template-columns:1fr;grid-template-rows:3fr 2fr}
+.mca.sem-blog a:first-child{grid-row:auto}
+.mca.sem-blog a:first-child:after{display:none}
+.mca.sem-blog .cel-m{left:auto;right:9%;top:36px;width:min(42%,300px);transform:none}
+.mca.sem-blog b{max-width:9em;font-size:26px}
+.mca.sem-blog .cla .nb{left:auto;right:22px;top:22px;bottom:22px;width:min(52%,400px);height:auto}
 .mli{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .mli ul.gr a{display:block;font-weight:600;font-size:clamp(34px,min(4vw,7.4vh),72px);letter-spacing:-.04em;line-height:1.18;transition:color .25s}
-.mli ul.gr:hover a:not(:hover){color:#7d7d7d}
+.mli .gr a[aria-current]{display:flex;align-items:center;gap:20px}
+.mli .gr a[aria-current]:after{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:currentColor}
+/* no toque, o hover fica preso no item tocado */
+@media(hover:hover){.mli ul.gr:hover a:not(:hover){color:#7d7d7d}}
 .mli .gr li{overflow:hidden}
 .mli .gr a{transform:translateY(60%);opacity:0;transition:transform .7s var(--e),opacity .4s,color .25s}
 .ab .mli .gr a{transform:none;opacity:1;transition-delay:calc(.18s + var(--i)*.04s),calc(.18s + var(--i)*.04s),0s}
@@ -120,20 +129,20 @@ html.ab{overflow:hidden}
   .nav>div{grid-template-columns:1fr auto}
   .nav ul{display:none}
   .nav .mc{justify-self:start;margin-left:-6px}
-  .menu>div{grid-template-columns:1fr;gap:28px;align-content:start}
-  .mli{order:-1}
-  .mca{grid-template-rows:none;min-height:0;grid-auto-rows:190px}
-  .mca a{padding:16px}
-  .mca a:first-child{grid-row:auto;grid-column:1/3;order:3}
-  .mca b{font-size:18px}
-  .mca a:first-child .cel-m{left:auto;right:24px;transform:none;width:150px;top:20px;border-radius:16px}
-  .mca .cla .nb{left:14px;right:14px;top:14px;gap:6px}
-  .nb>span{padding:10px;font-size:28px}
-  .nb small{display:none!important}
-  .mca .blg .cap{bottom:96px}
-  .mca .blg .cap img{object-fit:contain;transform:scale(1.4)}
-  .mli ul.gr a{font-size:clamp(34px,10vw,56px)}
-  .mli{gap:14px}
+  /* no celular o menu é só a lista, com o botão e os links pequenos no pé da tela */
+  .menu{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .menu>div{grid-template-columns:1fr;gap:0}
+  .mca{display:none}
+  .mli{gap:10px}
+  .mli ul.gr{flex:1;display:flex;flex-direction:column}
+  .mli .gr li{border-bottom:1px solid #2a2a2a}
+  .mli ul.gr a{display:flex;align-items:center;min-height:68px;font-size:clamp(28px,8vw,36px);letter-spacing:-.035em;line-height:1.1}
+  .mli .gr a[aria-current]{justify-content:space-between}
+  .mli .gr a:active{color:#a6a6a6}
+  .mli .gr li:nth-last-child(2){margin-bottom:28px}
+  .mli .gr li:last-child{margin-top:auto;border:0}
+  .mli ul.gr li:last-child a{justify-content:center;min-height:56px;border-radius:var(--r);background:#fff;color:var(--k);font-size:18px;letter-spacing:-.01em}
+  .mli .pq{justify-content:space-between}
 }
 /* sem JavaScript o menu não abre: os links ficam à mostra, em linhas */
 html:not(.js) .nav{position:static;height:auto}
