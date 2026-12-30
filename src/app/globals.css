@@ -141,6 +141,14 @@ html.ab{overflow:hidden}
   .nb>span{padding:12px;font-size:30px}
   .mli .pq{order:2;justify-content:space-between}
 }
+/* tablet em pé: há altura para o mosaico inteiro */
+@media(min-width:600px) and (max-width:899px) and (min-height:800px){
+  .menu>div{gap:28px}
+  .mca,.mca.sem-blog{display:grid;flex:1;max-height:none;gap:12px;margin-inline:0;padding-inline:0;overflow:visible}
+  .mca a{width:auto;padding:20px}
+  .mca b{font-size:21px}
+  .mca .cel-m{width:min(56%,240px)}
+}
 /* sem JavaScript o menu não abre: os links ficam à mostra, em linhas */
 html:not(.js) .nav{position:static;height:auto}
 html:not(.js) .nav:before{display:none}
