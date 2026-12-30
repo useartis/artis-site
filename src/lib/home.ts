@@ -32,7 +32,7 @@ function rolagem(signal: AbortSignal) {
   let quadro = 0;
   const alvo = (i: number) => {
     const s = secoes[i];
-    return s ? lim((scrollY - s.offsetTop) / (s.offsetHeight - alturaDaTela())) : 0;
+    return s ? lim((scrollY - s.offsetTop) / (s.offsetHeight - um('.palco', s).offsetHeight)) : 0;
   };
   const passo = () => {
     quadro = 0;
@@ -207,15 +207,18 @@ function filme(signal: AbortSignal) {
   signal.addEventListener('abort', () => clearInterval(relogio));
 }
 
-// B. "Faltam 34": o celular sobe, o dedo toca, o preto abre e o número cai
+// Medidas da foto /telas/nina.webp, em px de uma tela de 390: trocou a foto, mede de novo.
+const ALTURA_DA_PAGINA = 1360;
+const BOTAO_CONCORDO = 1050.1;
+
+// B. "Faltam 34": o celular sobe com a rolagem. O toque é um momento só: dali o preto abre, o recibo entra e o
+// número cai no tempo da animação (home.css), para a cena nunca ficar parada no meio se a rolagem parar.
 function faltam(signal: AbortSignal): Cena {
   const secao = um('#faltam');
   const palco = um('.palco', secao);
   const cel = um('.cel');
   const tela = um('.cel .tl');
   const antes = um('.i1');
-  const depois = um('.i2');
-  const caixaDoDepois = um('.i2w');
   const hora = um('.cel .hr');
   const bateria = um('i', hora);
   const dedo = um('.dedo');
@@ -223,14 +226,17 @@ function faltam(signal: AbortSignal): Cena {
   const preto = um('.brk');
   const palavra = um('.pF');
   const numero = um('.pN');
-  const digito = um('.pN .dg i');
-  let m = { W: 0, H: 0, k: 1, bd: 0, hh: 0, vis: 0, rol: 0, top: 0, s0: 1, f: 0, fx0: 0, fx1: 0, nx0: 0, nx1: 0, y0: 0, y1: 0 };
+  // a barra do topo espera o preto chegar perto dela na ida, e sair na volta
+  let respondeu = false;
+  let cobriu: ReturnType<typeof setTimeout> | undefined;
+  signal.addEventListener('abort', () => clearTimeout(cobriu));
+  let m = { W: 0, H: 0, k: 1, bd: 0, hh: 0, rol: 0, top: 0, s0: 1, f: 0, fx0: 0, fx1: 0, nx0: 0, nx1: 0, y0: 0, y1: 0 };
 
   // parado, o celular é só imagem; o toque só existe com a cena presa
   (cel as HTMLButtonElement).disabled = false;
   cel.addEventListener(
     'click',
-    () => scrollTo({ top: secao.offsetTop + (secao.offsetHeight - alturaDaTela()) * 0.86, behavior: calma() ? 'auto' : 'smooth' }),
+    () => scrollTo({ top: secao.offsetTop + (secao.offsetHeight - palco.offsetHeight) * 0.86, behavior: calma() ? 'auto' : 'smooth' }),
     { signal },
   );
 
@@ -254,6 +260,7 @@ function faltam(signal: AbortSignal): Cena {
       const hh = 44 * k;
       Object.assign(hora.style, { height: `${hh}px`, padding: `0 ${26 * k}px`, fontSize: `${15 * k}px` });
       Object.assign(bateria.style, { width: `${24 * k}px`, height: `${12 * k}px` });
+      tela.style.setProperty('--hora', `${hh}px`);
       const vis = ch - 2 * bd - hh;
       dedo.style.width = dedo.style.height = `${46 * k}px`;
       Object.assign(aperto.style, { left: `${16 * k}px`, width: `${358 * k}px`, height: `${52 * k}px`, borderRadius: `${8 * k}px` });
@@ -278,8 +285,7 @@ function faltam(signal: AbortSignal): Cena {
         k,
         bd,
         hh,
-        vis,
-        rol: Math.max(0, 1411 * k - vis),
+        rol: Math.max(0, ALTURA_DA_PAGINA * k - vis),
         top,
         s0,
         f,
@@ -304,24 +310,24 @@ function faltam(signal: AbortSignal): Cena {
       cel.style.visibility = s1 > 0 ? 'visible' : 'hidden';
       const rola = su(tr(p, 0.34, 0.5));
       antes.style.transform = `translate3d(0,${m.hh - m.rol * rola}px,0)`;
-      const by = m.hh - m.rol + 1087.3 * m.k;
+      const by = m.hh - m.rol + BOTAO_CONCORDO * m.k;
       aperto.style.top = `${by}px`;
       aperto.style.opacity = `${0.28 * aperta}`;
       const chega = sai(tr(p, 0.42, 0.52));
       const d = 46 * m.k;
-      dedo.style.opacity = `${tr(p, 0.42, 0.5) * (1 - tr(p, 0.57, 0.61))}`;
+      dedo.style.opacity = `${p < 0.56 ? tr(p, 0.42, 0.5) : 0}`;
       dedo.style.transform = `translate3d(${195 * m.k + m.bd - d / 2 + mix(90 * m.k, 0, chega)}px,${by + m.bd + 26 * m.k - d / 2 + mix(110 * m.k, 0, chega)}px,0) scale(${1 - 0.22 * aperta})`;
-      const tx = m.W / 2;
       const ty = m.top + m.bd + by + 26 * m.k;
-      const q = su(tr(p, 0.54, 0.8));
-      const raio = Math.hypot(Math.max(tx, m.W - tx), Math.max(ty, m.H - ty)) * 1.03;
-      preto.style.transform = `translate3d(${tx - 5}px,${ty - 5}px,0) scale(${(q * raio) / 5})`;
-      digito.style.marginTop = `${-su(tr(p, 0.6, 0.74))}em`;
-      const u = su(tr(p, 0.58, 0.72));
-      depois.style.transform = `translate3d(0,${m.hh + mix(m.vis, 0, u)}px,0)`;
-      caixaDoDepois.style.visibility = u ? 'visible' : 'hidden';
-      antes.style.opacity = `${1 - 0.6 * u}`;
-      secao.dataset.esc = palco.dataset.esc = ty - q * raio < alturaNav() / 2 ? '1' : '0';
+      preto.style.setProperty('--y', `${ty}px`);
+      preto.style.setProperty('--raio', `${Math.hypot(m.W / 2, Math.max(ty, palco.offsetHeight - ty)) + 2}px`);
+      if (respondeu === p >= 0.56) return;
+      respondeu = !respondeu;
+      palco.classList.toggle('resp', respondeu);
+      clearTimeout(cobriu);
+      cobriu = setTimeout(() => {
+        secao.dataset.esc = palco.dataset.esc = respondeu ? '1' : '0';
+        dispatchEvent(new Event('navbar:olhar'));
+      }, respondeu ? 480 : 240);
     },
   };
 }
