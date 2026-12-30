@@ -49,7 +49,11 @@ h1,h2,h3,h4{font-weight:640;letter-spacing:-.028em;line-height:1.08;text-wrap:ba
 .nav .p{display:flex;align-items:center;padding:0 15px;border:1px solid var(--l);border-radius:var(--r);transition:border-color .2s,background .2s}
 .nav .p:hover{border-color:var(--l2);background:var(--g1)}
 .nav .p[aria-current]{background:var(--g2);border-color:var(--g2)}
-.nav .mc{font-weight:700;font-size:30px;letter-spacing:-.05em;line-height:44px;padding:0 6px}
+.nav .mc{font-weight:700;font-size:30px;letter-spacing:-.05em;line-height:44px;padding:0 6px;display:flex}
+.mcr,.mcp{display:grid;grid-template-columns:1fr;transition:grid-template-columns .45s var(--c),opacity .3s}
+.mcr>span,.mcp>span{min-width:0;overflow:hidden;padding-right:.06em;margin-right:-.06em}
+.mcp,.nav.rol .mcr{grid-template-columns:0fr;opacity:0}
+.nav.rol .mcp{grid-template-columns:1fr;opacity:1}
 .nav .di{justify-self:end;display:flex;gap:6px}
 .nav .bt{padding:0 17px;font-weight:600}
 .nav .mb{width:44px;border:1px solid var(--l);border-radius:var(--r);position:relative;transition:border-color .2s,background .2s}
