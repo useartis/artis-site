@@ -92,106 +92,43 @@ function revelar(signal: AbortSignal) {
   signal.addEventListener('abort', () => ver.disconnect());
 }
 
-// o "A." vai para o lado e o formulário se preenche como demonstração, limpa e fica com a pessoa
+// Quem chega ao final vê o "A."; depois de um instante ele vai para o lado e o formulário abre sozinho.
 function falar(signal: AbortSignal, menu: { fechar: () => void }) {
   const fim = document.querySelector<HTMLElement>('.fim');
   if (!fim) return;
   const form = um<HTMLFormElement>('.fo', fim);
   const campos = todos<HTMLInputElement>('.cpo input', form);
-  const opcoes = todos<HTMLInputElement>('.ops input', form);
-  const estado = um('.de span', form);
-  const exemplo = um<HTMLButtonElement>('.de button', form);
   const enviar = um<HTMLAnchorElement>('.env .bt', form);
-  let vez = 0;
-  const demonstrando = () => fim.classList.contains('demo');
+  let relogio = 0;
 
-  const pronto = () => {
-    const marcada = opcoes.find((o) => o.checked);
-    if (!marcada || demonstrando()) {
-      enviar.removeAttribute('href');
-      enviar.setAttribute('aria-disabled', 'true');
-      return;
-    }
+  const montar = () => {
+    const marcada = form.querySelector<HTMLInputElement>('.ops input:checked');
     enviar.href = linkEmail(
       fim.dataset.email ?? '',
-      mensagem(marcada.value as Aviso, campos.map((c) => [c.dataset.r ?? '', c.value.trim()])),
+      mensagem(marcada?.value as Aviso | undefined, campos.map((c) => [c.dataset.r ?? '', c.value.trim()])),
     );
-    enviar.removeAttribute('aria-disabled');
   };
-  const esvaziar = () => {
-    for (const c of campos) c.value = '';
-    for (const o of opcoes) o.checked = false;
-    for (const v of todos('.vez', form)) v.classList.remove('vez');
-  };
-  const limpar = () => {
-    fim.classList.remove('demo');
-    esvaziar();
-    estado.textContent = 'Agora é com você. Preencha o que quiser.';
-    exemplo.textContent = 'Ver exemplo';
-    pronto();
-  };
-  const demonstrar = async () => {
-    const minha = ++vez;
-    const espera = (ms: number) =>
-      new Promise<boolean>((r) => setTimeout(() => r(minha === vez && !signal.aborted), ms));
-    fim.classList.add('demo');
-    estado.textContent = 'Demonstração, com dados de exemplo';
-    exemplo.textContent = 'Preencher agora';
-    esvaziar();
-    pronto();
-    if (!(await espera(1100))) return;
-    for (const campo of campos) {
-      const linha = campo.closest('.cpo');
-      linha?.classList.add('vez');
-      for (const letra of campo.dataset.exemplo ?? '') {
-        campo.value += letra;
-        if (!(await espera(48))) return;
-      }
-      if (!(await espera(260))) return;
-      linha?.classList.remove('vez');
-    }
-    if (opcoes[0]) opcoes[0].checked = true;
-    if (!(await espera(1700))) return;
-    vez++;
-    limpar();
-  };
-  // qualquer toque no formulário interrompe a demonstração
-  const interromper = () => {
-    if (!demonstrando()) return;
-    vez++;
-    limpar();
-  };
+  form.addEventListener('input', montar, { signal });
+  form.addEventListener('submit', (e) => e.preventDefault(), { signal });
+  montar();
+
   const abrir = () => {
     if (fim.classList.contains('on')) return;
     const doCelular = !calma() && matchMedia('(max-width:899px)').matches ? abrirNoCelular(fim, form) : undefined;
     fim.classList.add('on');
     form.inert = false;
     doCelular?.();
-    if (calma()) limpar();
-    else void demonstrar();
   };
-
-  exemplo.addEventListener(
-    'click',
-    () => {
-      if (!demonstrando()) return void demonstrar();
-      interromper();
-      campos[0]?.focus();
-    },
-    { signal },
-  );
-  const tocou = (e: Event) => e.target instanceof Element && !e.target.closest('.de') && interromper();
-  form.addEventListener('pointerdown', tocou, { capture: true, signal });
-  form.addEventListener('keydown', (e) => e.key !== 'Tab' && tocou(e), { capture: true, signal });
-  form.addEventListener('input', pronto, { signal });
-  form.addEventListener('submit', (e) => e.preventDefault(), { signal });
+  const abrirEm = (ms: number) => {
+    clearTimeout(relogio);
+    relogio = window.setTimeout(abrir, calma() ? 0 : ms);
+  };
 
   const ir = () => {
     menu.fechar();
     const y = fim.getBoundingClientRect().top;
     const perto = Math.abs(y) < 160;
     scrollTo({ top: scrollY + y, behavior: perto && !calma() ? 'smooth' : 'instant' });
-    abrir();
     history.replaceState(null, '', '#falar');
   };
   for (const botao of todos('[data-fala]')) {
@@ -205,50 +142,37 @@ function falar(signal: AbortSignal, menu: { fechar: () => void }) {
     );
   }
 
-  if (fim.classList.contains('on')) {
-    // a página de contato já chega aberta: a demonstração começa quando o final aparece
-    fim.classList.remove('on');
-    fim.classList.add('ja', 'on');
-    requestAnimationFrame(() => requestAnimationFrame(() => fim.classList.remove('ja')));
-    const ver = new IntersectionObserver((l) => {
-      if (!l[0]?.isIntersecting) return;
-      ver.disconnect();
-      if (calma()) limpar();
-      else void demonstrar();
-    });
-    ver.observe(fim);
-    signal.addEventListener('abort', () => ver.disconnect());
-  } else {
-    form.inert = true;
-    if (location.hash === '#falar') ir();
-  }
+  // a página de contato já chega aberta
+  if (fim.classList.contains('on')) return;
+  form.inert = true;
+  const ver = new IntersectionObserver(
+    (l) => {
+      if (l.at(-1)?.isIntersecting) abrirEm(900);
+      else clearTimeout(relogio);
+    },
+    { threshold: 0.45 },
+  );
+  ver.observe(fim);
+  signal.addEventListener('abort', () => {
+    ver.disconnect();
+    clearTimeout(relogio);
+  });
+  if (location.hash === '#falar') ir();
 }
 
 // No celular o "A." troca de tamanho e de lugar, e isso o CSS não anima: mede antes, mede depois e percorre o caminho.
 function abrirNoCelular(fim: HTMLElement, form: HTMLElement) {
   const letra = um('.a>b', fim);
-  const botao = um('.a .bt', fim);
-  const antes = [letra, botao].map((e) => e.getBoundingClientRect());
+  const antes = letra.getBoundingClientRect();
   return () => {
-    const de = [letra, botao].map((e, i) => {
-      const agora = e.getBoundingClientRect();
-      const era = antes[i] ?? agora;
-      const escala = agora.height ? era.height / agora.height : 1;
-      return `translate(${era.left - agora.left}px,${era.top - agora.top}px) scale(${escala})`;
-    });
+    const depois = letra.getBoundingClientRect();
+    const caminho = `translate(${antes.left - depois.left}px,${antes.top - depois.top}px) scale(${antes.height / depois.height})`;
     letra.animate(
       [
-        { transform: de[0], transformOrigin: '0 0' },
+        { transform: caminho, transformOrigin: '0 0' },
         { transform: 'none', transformOrigin: '0 0' },
       ],
       { duration: 900, easing: 'cubic-bezier(.65,0,.15,1)' },
-    );
-    botao.animate(
-      [
-        { transform: de[1], opacity: 1, visibility: 'visible' },
-        { transform: de[1], opacity: 0, visibility: 'visible' },
-      ],
-      { duration: 260, easing: 'ease-out' },
     );
     Array.from(form.children).forEach((parte, i) =>
       parte.animate(

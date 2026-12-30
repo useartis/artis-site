@@ -15,7 +15,7 @@ O site apresenta a ideia e serve para ouvir quem trabalha em escritório.
 
 ## Exemplos e planos
 
-As telas, os nomes, as empresas, os números de tela, as conversas e o preenchimento de demonstração do formulário são exemplos, com dados inventados. Eles não são clientes, resultados nem depoimentos.
+As telas, os nomes, as empresas, os números de tela e as conversas são exemplos, com dados inventados. Eles não são clientes, resultados nem depoimentos.
 
 A documentação e a página de planos descrevem o que está sendo pensado. Recursos e planos podem mudar ou não chegar a ser lançados.
 

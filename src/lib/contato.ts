@@ -1,17 +1,22 @@
-export const avisosDeHoje = ['WhatsApp, um por um', 'Lista de transmissão', 'E-mail', 'Telefone'] as const;
+export const avisosDeHoje = ['WhatsApp, um por um', 'Telefone', 'Lista de transmissão', 'E-mail'] as const;
 
 export type Aviso = (typeof avisosDeHoje)[number];
 
 // os campos opcionais, na ordem em que entram no corpo do e-mail
 export const campos = [
-  { id: 'nome', rotulo: 'Seu nome', preenche: 'name', exemplo: 'Ana Ribeiro' },
-  { id: 'escritorio', rotulo: 'Escritório', preenche: 'organization', exemplo: 'Contabilidade Modelo' },
-  { id: 'empresas', rotulo: 'Quantas empresas', preenche: 'off', exemplo: '120' },
+  { id: 'nome', rotulo: 'Seu nome', preenche: 'name' },
+  { id: 'escritorio', rotulo: 'Escritório', preenche: 'organization' },
+  { id: 'empresas', rotulo: 'Quantas empresas', preenche: 'off' },
 ] as const;
 
-export function mensagem(aviso: Aviso, preenchidos: readonly (readonly [rotulo: string, valor: string])[]): string {
+// Tudo é opcional: sem nada preenchido, a mensagem ainda faz sentido.
+export function mensagem(
+  aviso: Aviso | undefined,
+  preenchidos: readonly (readonly [rotulo: string, valor: string])[],
+): string {
   const extras = preenchidos.filter(([, valor]) => valor).map(([rotulo, valor]) => `${rotulo}: ${valor}`);
-  return [`Hoje avisamos os clientes por: ${aviso}.`, ...extras].join('\n');
+  const linhas = aviso ? [`Hoje avisamos os clientes por: ${aviso}.`, ...extras] : extras;
+  return linhas.join('\n') || 'Quero falar do meu escritório.';
 }
 
 export function linkEmail(email: string, corpo: string): string {
