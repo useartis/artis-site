@@ -15,17 +15,13 @@ export function Abertura() {
           <small>Clínica Sorriso</small>
         </div>
         <div className="vid" role="img" aria-label={filme.rotulo}>
-          {filme.capitulos.map((capitulo, i) => {
-            const { computador, celular } = filme.quadro(capitulo);
-            return (
-              <picture className={i ? 'q' : 'q on'} key={capitulo}>
-                <source type="image/avif" media={`(max-width:${filme.celularAte}px)`} srcSet={`${celular}.avif`} />
-                <source type="image/avif" srcSet={`${computador}.avif`} />
-                <source media={`(max-width:${filme.celularAte}px)`} srcSet={`${celular}.webp`} />
-                <img src={`${computador}.webp`} alt="" fetchPriority={i ? 'low' : 'high'} loading={i ? 'lazy' : undefined} />
-              </picture>
-            );
-          })}
+          <picture>
+            <source type="image/avif" media={`(max-width:${filme.celularAte}px)`} srcSet={`${filme.celular}.avif`} />
+            <source type="image/avif" srcSet={`${filme.computador}.avif`} />
+            <source media={`(max-width:${filme.celularAte}px)`} srcSet={`${filme.celular}.webp`} />
+            <img src={`${filme.computador}.webp`} alt="" fetchPriority="high" />
+          </picture>
+          <video muted loop playsInline preload="none" />
         </div>
         <div className="car c">
           <span className="st">
@@ -45,9 +41,9 @@ export function Abertura() {
             </svg>
           </button>
           <div className="cap-v">
-            {filme.capitulos.map((capitulo) => (
-              <button type="button" key={capitulo}>
-                {capitulo}
+            {filme.capitulos.map(({ nome }) => (
+              <button type="button" key={nome}>
+                {nome}
                 <i />
               </button>
             ))}
