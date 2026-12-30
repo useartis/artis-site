@@ -21,7 +21,13 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
             ))}
           </ul>
           <a className="mc" href="/" aria-label={`${site.nome}, início`}>
-            {site.nome}
+            {site.nome.slice(0, 1)}
+            <span className="mcr">
+              <span>{site.nome.slice(1)}</span>
+            </span>
+            <span className="mcp">
+              <span>.</span>
+            </span>
           </a>
           <div className="di">
             <a className="bt so-g" href={fala} data-fala>
