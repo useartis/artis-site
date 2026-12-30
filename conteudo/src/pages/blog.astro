@@ -1,75 +1,20 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Cartao from '../components/Cartao.astro';
 import Base from '../layouts/Base.astro';
 
-const textos = await Promise.all(
-  (await getCollection('blog'))
-    .sort((a, b) => a.data.ordem - b.data.ordem)
-    .map(async (texto) => ({ ...texto.data, Corpo: (await render(texto)).Content })),
-);
+const textos = (await getCollection('blog')).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
 <Base atual="blog" titulo="Blog">
-  <header class="blog-abertura">
-    <h1 class="g blog-titulo">Blog.</h1>
-    <p class="t blog-chamada">Textos curtos para<br />o seu escritório.</p>
-  </header>
-  <section class="leitura" style={`--telas: ${textos.length}`}>
-    <div class="leitura-presa">
-      {textos.map((texto) => (
-        <article>
-          <h2 class="g">{texto.titulo}</h2>
-          <div class="leitura-cartao">
-            <b>{texto.assunto}</b>
-            <p class="t leitura-destaque">{texto.destaque}</p>
-            <texto.Corpo />
-          </div>
-        </article>
+  <section class="topo w">
+    <div class="blh"><h1 class="h1">Blog</h1></div>
+    <div class="bl">
+      {[1, 2, 3].map((coluna) => (
+        <div>
+          {textos.filter((t) => t.data.coluna === coluna).map((texto) => <Cartao texto={texto} grande={coluna === 2} />)}
+        </div>
       ))}
-      <p class="nota leitura-nota">Textos de exemplo</p>
     </div>
   </section>
 </Base>
-
-<script>
-  // o título ocupa a largura da tela, com a fonte já carregada
-  const titulo = document.querySelector<HTMLElement>('.blog-titulo')!;
-  const medir = () => {
-    const sobra = 2 * parseFloat(getComputedStyle(titulo.parentElement!).paddingLeft);
-    const corpo = parseFloat(getComputedStyle(titulo).fontSize);
-    titulo.style.fontSize = `${(corpo * (titulo.parentElement!.clientWidth - sobra)) / titulo.getBoundingClientRect().width}px`;
-  };
-  document.fonts.ready.then(() => {
-    medir();
-    window.addEventListener('resize', medir);
-  });
-
-  // Sem este script os três textos aparecem um embaixo do outro. Com ele, a rolagem escolhe um por tela.
-  const secao = document.querySelector<HTMLElement>('.leitura')!;
-  const textos = [...secao.querySelectorAll('article')];
-  const presa = secao.querySelector<HTMLElement>('.leitura-presa')!;
-  const rolou = () => {
-    const passo = Math.floor(-secao.getBoundingClientRect().top / (window.innerHeight * 0.8) + 0.5);
-    const lendo = Math.max(0, Math.min(textos.length - 1, passo));
-    textos.forEach((texto, i) => texto.toggleAttribute('data-ativo', i === lendo));
-  };
-  // em tela baixa o cartão cortaria o texto: aí a página segue corrida
-  const cabe = () => {
-    const titulos = textos.map((texto) => texto.querySelector('h2')!);
-    const fim = Math.max(...titulos.map((h) => h.offsetTop + h.offsetHeight));
-    return fim <= presa.clientHeight && textos.every((texto) => {
-      const cartao = texto.querySelector<HTMLElement>('.leitura-cartao')!;
-      const aoLado = cartao.offsetLeft >= titulos[0]!.offsetLeft + titulos[0]!.offsetWidth;
-      return cartao.scrollHeight <= cartao.clientHeight && (aoLado || cartao.offsetTop >= fim);
-    });
-  };
-  const encaixar = () => {
-    secao.classList.add('presa');
-    secao.classList.toggle('presa', cabe());
-    rolou();
-  };
-  encaixar();
-  document.fonts.ready.then(encaixar);
-  window.addEventListener('scroll', rolou, { passive: true });
-  window.addEventListener('resize', encaixar);
-</script>

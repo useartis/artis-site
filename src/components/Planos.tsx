@@ -1,9 +1,8 @@
-import Link from 'next/link';
 import { contato } from '../config/links.ts';
 import { precos, semValor } from '../config/planos.ts';
+import { Certo } from './icones.tsx';
 
-const inclui = [
-  ['Carteira de clientes', 'Os dados de cada empresa em um lugar.'],
+const comum = [
   ['Aviso com a sua recomendação', 'Você escreve, a Artis monta a página.'],
   ['Página do cliente', 'Abre no celular, sem senha e sem aplicativo.'],
   ['Mesa', 'Mostra só quem ainda precisa de você.'],
@@ -11,59 +10,40 @@ const inclui = [
   ['Equipe inteira', precos.equipe],
 ] as const;
 
-export function Planos({ titulo }: { titulo: [string, string] }) {
+export function Planos({ fala = contato.href }: { fala?: string }) {
   return (
-    <section className="sec" id="planos">
-      <h2>
-        {titulo[0]}
-        <br />
-        {titulo[1]}
-      </h2>
-      <div className="pl">
-        {precos.planos.map((p, i) => (
-          <div key={p.nome}>
-            <h3 className="pl-nome">
-              {p.nome}
-              <span>por mês, por escritório</span>
-            </h3>
-            {precos.confirmados ? (
-              <p className="pl-valor">
-                <small>R$</small>
-                {p.valor}
-              </p>
-            ) : (
-              <p className="pl-estudo">{semValor}</p>
-            )}
-            <div className="pl-pe">
-              <p>
-                <b>Até {p.ate} empresas</b>
-                <span>{p.para}</span>
-              </p>
-              <Link href={contato.href} className={i ? 'bt' : 'bt claro'}>
-                Quero o {p.nome}
-              </Link>
-            </div>
+    <div className="pls">
+      {precos.planos.map((plano, i) => (
+        <article className={i ? 'pl d' : 'pl'} key={plano.nome} data-ate={plano.ate}>
+          <div className="c1">
+            <h3>{plano.nome}</h3>
+            <span className="cabe">{plano.para}</span>
           </div>
-        ))}
-      </div>
-      <div className="inc">
-        <h3>Nos dois planos</h3>
-        <ul>
-          {inclui.map(([nome, o]) => (
-            <li key={nome}>
-              <b>{nome}</b>
-              <span>{o}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="sem">
-        <p>
-          {precos.semTaxa}
-          <br />
-          {precos.semFidelidade}
-        </p>
-      </div>
-    </section>
+          <div className="ate">
+            <b>{plano.ate}</b>
+            <span>
+              empresas
+              <br />
+              na carteira
+            </span>
+          </div>
+          <div className="ac">
+            <span className="vl">{precos.confirmados ? `R$ ${plano.valor} por mês` : semValor}</span>
+            <a className="bt" href={fala} data-fala>
+              Quero o {plano.nome}
+            </a>
+          </div>
+          <ul>
+            {[[`Até ${plano.ate} empresas`, 'Os dados de cada uma em um lugar.'] as const, ...comum].map(([nome, o]) => (
+              <li key={nome}>
+                <Certo />
+                <b>{nome}</b>
+                <span>{o}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
   );
 }

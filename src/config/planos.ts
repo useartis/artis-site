@@ -6,8 +6,6 @@ export const precos = {
     { nome: 'Essencial', valor: 97, ate: 100, para: 'Para o escritório menor.' },
     { nome: 'Escritório', valor: 197, ate: 300, para: 'Para o escritório maior.' },
   ],
-  semTaxa: 'Sem taxa de entrada.',
-  semFidelidade: 'Sem fidelidade.',
   equipe: 'De 2 a 15 pessoas, sem cobrar por pessoa.',
   porPessoa: 'Não. O preço é por escritório e muda com o tamanho da carteira.',
 } as const;

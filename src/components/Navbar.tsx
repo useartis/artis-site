@@ -1,130 +1,103 @@
-'use client';
-
-import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { destaqueDoMenu } from '../config/midia.ts';
+import { precos } from '../config/planos.ts';
 import { contato, instagram, paginas, type Pagina } from '../config/links.ts';
+import { liberado } from '../config/publicacao.ts';
 import { site } from '../config/site.ts';
 
-// A navbar fica branca quando o que está atrás dela é preto: marque esses blocos com data-tema="preto".
-export function Navbar({ atual }: { atual?: Pagina | 'home' }) {
-  const [aberto, setAberto] = useState(false);
-  const [escura, setEscura] = useState(false);
-  const barra = useRef<HTMLElement>(null);
-  const alternar = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    let quadro = 0;
-    const olhar = () => {
-      quadro = 0;
-      const n = barra.current;
-      // com o menu aberto o que está atrás não é tocável: fica o tema de antes
-      if (!n || n.classList.contains('aberta')) return;
-      const atras = document
-        .elementsFromPoint(window.innerWidth / 2, 44)
-        .find((el) => !n.contains(el) && !el.closest('.cortina'));
-      setEscura(atras?.closest('[data-tema]')?.getAttribute('data-tema') === 'preto');
-    };
-    const pedir = () => {
-      quadro ||= requestAnimationFrame(olhar);
-    };
-    pedir();
-    window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir);
-    // um palco avisa quando muda de cor sem a página rolar
-    window.addEventListener('navbar:olhar', pedir);
-    return () => {
-      cancelAnimationFrame(quadro);
-      window.removeEventListener('scroll', pedir);
-      window.removeEventListener('resize', pedir);
-      window.removeEventListener('navbar:olhar', pedir);
-    };
-  }, []);
-
-  function mudar(abrir: boolean) {
-    setAberto(abrir);
-    document.documentElement.classList.toggle('menu-aberto', abrir);
-    document.querySelectorAll('[data-atras-do-menu]').forEach((el) => el.toggleAttribute('inert', abrir));
-    if (!abrir) alternar.current?.focus({ preventScroll: true });
-  }
-
-  useEffect(() => {
-    if (!aberto) return;
-    const tecla = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') mudar(false);
-    };
-    const largura = window.matchMedia('(min-width: 1100px)');
-    const alargou = () => largura.matches && mudar(false);
-    window.addEventListener('keydown', tecla);
-    largura.addEventListener('change', alargou);
-    return () => {
-      window.removeEventListener('keydown', tecla);
-      largura.removeEventListener('change', alargou);
-    };
-  }, [aberto]);
-
-  useEffect(
-    () => () => {
-      document.documentElement.classList.remove('menu-aberto');
-      document.querySelectorAll('[data-atras-do-menu]').forEach((el) => el.removeAttribute('inert'));
-    },
-    [],
-  );
+// Barra e menu de tela cheia. Sem hooks: o Astro usa o mesmo componente; o movimento está em lib/pagina.ts.
+export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'; fala?: string }) {
+  const corrente = (id: Pagina | 'home') => (atual === id ? 'page' : undefined);
 
   return (
-    <header ref={barra} className={['navbar', aberto && 'aberta', escura && 'escura'].filter(Boolean).join(' ')}>
-      <Link href="/" className="navbar-marca" aria-current={atual === 'home' ? 'page' : undefined}>
-        {site.nome}
-      </Link>
-      <nav className="navbar-caixa" aria-label="Principal">
-        {paginas.map((p) => {
-          const Ir = 'astro' in p ? 'a' : Link;
-          return (
-            <Ir key={p.id} href={p.href} className="navbar-item" aria-current={atual === p.id ? 'page' : undefined}>
-              {p.rotulo}
-            </Ir>
-          );
-        })}
-        <Link href={contato.href} className="navbar-contato">
-          {contato.rotulo}
-        </Link>
-      </nav>
-      <button
-        type="button"
-        ref={alternar}
-        className="navbar-menu"
-        aria-expanded={aberto}
-        aria-controls="cortina"
-        onClick={() => mudar(!aberto)}
-      >
-        {aberto ? 'Fechar' : 'Menu'}
-      </button>
-      <nav className="cortina" id="cortina" aria-label="Menu" inert={!aberto}>
-        {paginas.map((p) => {
-          const Ir = 'astro' in p ? 'a' : Link;
-          return (
-            <Ir
-              key={p.id}
-              href={p.href}
-              className="cortina-item"
-              aria-current={atual === p.id ? 'page' : undefined}
-              onClick={() => mudar(false)}
-            >
-              {p.rotulo}
-            </Ir>
-          );
-        })}
-        <Link href={contato.href} className="bt invertido" onClick={() => mudar(false)}>
-          {contato.rotulo}
-        </Link>
-        <div className="cortina-pe">
-          <a href={instagram} rel="noopener">
-            Instagram
+    <>
+      <header className="nav">
+        <div>
+          <ul>
+            {paginas.map((p) => (
+              <li key={p.id}>
+                <a className="p" href={p.href} aria-current={corrente(p.id)}>
+                  {p.rotulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className="mc" href="/" aria-label={`${site.nome}, início`}>
+            {site.nome.slice(0, 1)}
+            <span className="mcr">
+              <span>{site.nome.slice(1)}</span>
+            </span>
+            <span className="mcp">
+              <span>.</span>
+            </span>
           </a>
-          <Link href="/privacidade" onClick={() => mudar(false)}>
-            Privacidade
-          </Link>
+          <div className="di">
+            <a className="bt so-g" href={fala} data-fala>
+              {contato.rotulo}
+            </a>
+            <button type="button" className="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+              <i />
+              <i />
+            </button>
+          </div>
         </div>
-      </nav>
-    </header>
+      </header>
+      <div className="menu" id="menu" inert>
+        <div>
+          <div className={liberado.blog ? 'mca' : 'mca sem-blog'}>
+            <a href="/como-funciona">
+              <span className="cel-m">
+                <img src="/telas/nina.webp" alt="" loading="lazy" />
+              </span>
+              <span className="mo">Como funciona</span>
+              <b>O cliente responde no celular</b>
+            </a>
+            {liberado.blog && (
+              <a className="blg" href={destaqueDoMenu.href}>
+                <span className="cap">
+                  <img src={destaqueDoMenu.capa} alt="" loading="lazy" />
+                </span>
+                <span className="mo">Blog</span>
+                <b>{destaqueDoMenu.titulo}</b>
+              </a>
+            )}
+            <a className="cla" href="/planos">
+              <span className="nb">
+                {precos.planos.map((plano) => (
+                  <span key={plano.nome}>
+                    {plano.ate}
+                    <small>empresas</small>
+                  </span>
+                ))}
+              </span>
+              <span className="mo">Planos</span>
+              <b>Dois tamanhos</b>
+            </a>
+          </div>
+          <nav className="mli" aria-label="Menu">
+            <ul className="gr">
+              {[{ id: 'home', rotulo: 'Início', href: '/' } as const, ...paginas].map((p, i) => (
+                <li key={p.id} style={{ ['--i' as string]: i }}>
+                  <a href={p.href} aria-current={corrente(p.id)}>
+                    {p.rotulo}
+                  </a>
+                </li>
+              ))}
+              <li style={{ ['--i' as string]: paginas.length + 1 }}>
+                <a href={fala} data-fala>
+                  {contato.rotulo}
+                </a>
+              </li>
+            </ul>
+            <div className="pq">
+              <a href="/privacidade">Privacidade</a>
+              <a href="/termos">Termos</a>
+              <a href={instagram} rel="noopener">
+                Instagram
+              </a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </>
   );
 }

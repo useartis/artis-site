@@ -5,4 +5,6 @@ export default defineConfig({
   outDir: './dist',
   build: { format: 'file' },
   devToolbar: { enabled: false },
+  // os componentes de src/components são os mesmos do Next
+  vite: { oxc: { jsx: { runtime: 'automatic' } } },
 });
