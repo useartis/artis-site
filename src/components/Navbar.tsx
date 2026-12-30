@@ -4,6 +4,29 @@ import { contato, instagram, paginas, type Pagina } from '../config/links.ts';
 import { liberado } from '../config/publicacao.ts';
 import { site } from '../config/site.ts';
 
+function Legenda({ secao, titulo }: { secao: string; titulo: string }) {
+  return (
+    <span className="lg">
+      <span className="mo">{secao}</span>
+      <b>{titulo}</b>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4 12 12 4M5.5 4H12v6.5" />
+      </svg>
+    </span>
+  );
+}
+
+// Um risco por empresa, 25 por linha: o tamanho do plano aparece no desenho.
+function Riscos({ quantos }: { quantos: number }) {
+  const linhas = Math.ceil(quantos / 25);
+  const d = Array.from({ length: quantos }, (_, i) => `M${(i % 25) * 4 + 1} ${Math.floor(i / 25) * 10}v7`).join('');
+  return (
+    <svg className="ri" viewBox={`0 0 98 ${linhas * 10 - 3}`} aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
 // Barra e menu de tela cheia. Sem hooks: o Astro usa o mesmo componente; o movimento está em lib/pagina.ts.
 export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'; fala?: string }) {
   const corrente = (id: Pagina | 'home') => (atual === id ? 'page' : undefined);
@@ -44,33 +67,37 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
       <div className="menu" id="menu" inert>
         <div>
           <div className={liberado.blog ? 'mca' : 'mca sem-blog'}>
-            <a href="/como-funciona">
-              <span className="cel-m">
+            <a className="com" href="/como-funciona" style={{ ['--i' as string]: 0 }}>
+              <Legenda secao="Como funciona" titulo="O cliente responde no celular" />
+              <span className="im">
                 <img src="/telas/nina.webp" alt="" loading="lazy" />
               </span>
-              <span className="mo">Como funciona</span>
-              <b>O cliente responde no celular</b>
             </a>
             {liberado.blog && (
-              <a className="blg" href={destaqueDoMenu.href}>
-                <span className="cap">
+              <a className="blg" href={destaqueDoMenu.href} style={{ ['--i' as string]: 1 }}>
+                <Legenda secao="Blog" titulo={destaqueDoMenu.titulo} />
+                <span className="im">
                   <img src={destaqueDoMenu.capa} alt="" loading="lazy" />
                 </span>
-                <span className="mo">Blog</span>
-                <b>{destaqueDoMenu.titulo}</b>
               </a>
             )}
-            <a className="cla" href="/planos">
+            <a className="doc" href="/documentacao" style={{ ['--i' as string]: 2 }}>
+              <Legenda secao="Documentação" titulo="Do primeiro aviso ao registro" />
+              <span className="im">
+                <img src="/telas/mesa.webp" alt="" loading="lazy" />
+              </span>
+            </a>
+            <a className="cla" href="/planos" style={{ ['--i' as string]: 3 }}>
+              <Legenda secao="Planos" titulo="Dois tamanhos" />
               <span className="nb">
                 {precos.planos.map((plano) => (
                   <span key={plano.nome}>
                     {plano.ate}
                     <small>empresas</small>
+                    <Riscos quantos={plano.ate} />
                   </span>
                 ))}
               </span>
-              <span className="mo">Planos</span>
-              <b>Dois tamanhos</b>
             </a>
           </div>
           <nav className="mli" aria-label="Menu">
@@ -82,7 +109,7 @@ export function Navbar({ atual, fala = contato.href }: { atual?: Pagina | 'home'
                   </a>
                 </li>
               ))}
-              <li style={{ ['--i' as string]: paginas.length + 1 }}>
+              <li className="fal" style={{ ['--i' as string]: paginas.length + 1 }}>
                 <a href={fala} data-fala>
                   {contato.rotulo}
                 </a>
