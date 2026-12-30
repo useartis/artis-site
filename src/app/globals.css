@@ -85,7 +85,8 @@ html.ab{overflow:hidden}
 .mca .cel-m{position:absolute;left:50%;top:9%;width:min(62%,300px);transform:translateX(-50%);border-radius:26px;overflow:hidden;height:100%;background:#fff}
 .mca .cel-m img{width:100%}
 .mca :is(.blg,.doc){background:var(--g2);color:var(--k)}
-.mca :is(.blg,.doc) .cap{bottom:92px}
+.mca .blg .cap{bottom:92px}
+.mca .doc .cap{bottom:112px}
 .mca .doc .cap{left:22px;top:22px;border-radius:12px 0 0 0;overflow:hidden}
 .mca .doc .cap img{object-position:0 0}
 .mca a:first-child:after{content:"";position:absolute;inset:auto 0 0;height:min(60%,220px);background:linear-gradient(transparent,#1b1b1b 55%)}
@@ -135,7 +136,8 @@ html.ab{overflow:hidden}
   .mca a{flex:none;width:min(64vw,280px);padding:16px;scroll-snap-align:start}
   .mca b{font-size:18px}
   .mca .cel-m{top:18px;width:62%;border-radius:18px}
-  .mca :is(.blg,.doc) .cap{bottom:84px}
+  .mca .blg .cap{bottom:84px}
+  .mca .doc .cap{bottom:98px}
   .mca .doc .cap{left:16px;top:16px}
   .mca .cla .nb{left:14px;right:14px;top:14px;gap:8px;height:calc(100% - 88px)}
   .nb>span{padding:12px;font-size:30px}
