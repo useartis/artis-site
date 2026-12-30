@@ -15,14 +15,19 @@ export const destaqueDoMenu = {
   capa: capas['link-nao-aberto'],
 };
 
-// Onde vai o vídeo do Arthur. Enquanto ele não chega, rodam estas fotos do painel de verdade, com clientes inventados.
-// A versão -c é a do celular (390x600): o celular não baixa a do computador.
+// Vídeo do painel na abertura, com clientes inventados. Trocou o vídeo: refaça os tempos dos capítulos e as duas
+// capas, que são o primeiro quadro de cada arquivo. A versão -c é a do celular (390x600), com os mesmos tempos.
 export const filme = {
   rotulo: 'O painel da Artis: Mesa, Avisos, Tarefas, Carteira e Andamento',
-  capitulos: ['Mesa', 'Avisos', 'Tarefas', 'Carteira', 'Andamento'],
+  // começo de cada capítulo, em segundos
+  capitulos: [
+    { nome: 'Mesa', em: 0 },
+    { nome: 'Avisos', em: 9.62 },
+    { nome: 'Tarefas', em: 16.02 },
+    { nome: 'Carteira', em: 17.63 },
+    { nome: 'Andamento', em: 20.42 },
+  ],
   celularAte: 699,
-  quadro: (capitulo: string) => {
-    const base = `/telas/${capitulo.toLowerCase()}`;
-    return { computador: base, celular: `${base}-c` };
-  },
+  computador: '/telas/filme',
+  celular: '/telas/filme-c',
 } as const;

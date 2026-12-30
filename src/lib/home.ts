@@ -1,3 +1,4 @@
+import { filme as midia } from '../config/midia.ts';
 import { calma, todos, um } from './dom.ts';
 
 // Rolagem da home. Quatro telas presas no total: abertura 1,2, celular 1,5 e registro 1,3 (home.css).
@@ -161,50 +162,104 @@ function abertura(signal: AbortSignal): Cena {
   };
 }
 
-// enquanto o vídeo não chega, telas do painel fazem o lugar dele, com capítulos e pausa
+// O Safari só toca e o Chrome só pula de capítulo se o servidor responder pedaços do arquivo (Range), e hospedagem
+// estática nem sempre responde. Por isso o arquivo vem inteiro para a memória; até lá, a capa ocupa o lugar.
 function filme(signal: AbortSignal) {
-  const quadros = todos('.vid .q');
+  const video = um<HTMLVideoElement>('.vid video');
   const botoes = todos('.cap-v button');
   const controles = um('.ctl');
   const pausa = um('.pz');
-  const DURA = 4200;
-  let atual = 0;
-  let passou = 0;
+  const estreito = matchMedia(`(max-width:${midia.celularAte}px)`);
   let toca = !calma();
-  let antes = performance.now();
+  let naTela = false;
+  let baixando: AbortController | undefined;
 
-  const mostrar = (i: number) => {
-    quadros.forEach((q, j) => {
-      q.classList.toggle('on', j === i);
-      q.classList.toggle('foi', j === (i + quadros.length - 1) % quadros.length);
-    });
-    botoes.forEach((b, j) => {
-      b.classList.toggle('on', j === i);
-      b.style.setProperty('--t', j < i ? '1' : '0');
-    });
-    atual = i;
-    passou = 0;
-  };
   const por = (v: boolean) => {
     toca = v;
     controles.classList.toggle('parado', !v);
     pausa.setAttribute('aria-label', v ? 'Pausar vídeo' : 'Tocar vídeo');
+    andar();
+  };
+  const andar = () => {
+    if (!toca || !naTela) return video.pause();
+    if (!video.src) return void baixar();
+    // o iPhone em pouca energia não deixa tocar sozinho: o botão volta a oferecer o play
+    video.play().catch((e: unknown) => {
+      if (e instanceof DOMException && e.name === 'NotAllowedError') por(false);
+    });
+  };
+  const soltar = () => {
+    baixando?.abort();
+    baixando = undefined;
+    if (video.src) URL.revokeObjectURL(video.src);
+  };
+  const baixar = async () => {
+    if (baixando) return;
+    const esta = (baixando = new AbortController());
+    try {
+      const r = await fetch(`${estreito.matches ? midia.celular : midia.computador}.mp4`, { signal: esta.signal });
+      if (!r.ok) throw new Error(`Vídeo da home: ${r.status}`);
+      const arquivo = await r.blob();
+      const em = video.currentTime;
+      video.src = URL.createObjectURL(arquivo);
+      video.currentTime = em;
+      baixando = undefined;
+      andar();
+    } catch (e) {
+      if (esta.signal.aborted) return;
+      baixando = undefined;
+      console.error(e);
+      por(false);
+    }
+  };
+  const marcar = () => {
+    const t = video.currentTime;
+    const atual = midia.capitulos.findLastIndex(({ em }) => t >= em);
+    midia.capitulos.forEach(({ em }, i) => {
+      const fim = midia.capitulos[i + 1]?.em ?? (video.duration || Infinity);
+      botoes[i]?.classList.toggle('on', i === atual);
+      botoes[i]?.style.setProperty('--t', `${lim((t - em) / (fim - em))}`);
+    });
   };
 
+  // o React não escreve muted no HTML, e sem ele o navegador não deixa tocar sozinho
+  video.muted = true;
   pausa.addEventListener('click', () => por(!toca), { signal });
-  botoes.forEach((b, i) => b.addEventListener('click', () => mostrar(i), { signal }));
-  mostrar(0);
+  botoes.forEach((b, i) =>
+    b.addEventListener(
+      'click',
+      () => {
+        video.currentTime = midia.capitulos[i]?.em ?? 0;
+        marcar();
+        if (!video.src) void baixar();
+      },
+      { signal },
+    ),
+  );
+  estreito.addEventListener(
+    'change',
+    () => {
+      if (!video.src && !baixando) return;
+      soltar();
+      void baixar();
+    },
+    { signal },
+  );
+  const ver = new IntersectionObserver((l) => {
+    naTela = l.at(-1)?.isIntersecting ?? false;
+    andar();
+  });
+  ver.observe(video);
+  marcar();
   por(toca);
-  const relogio = setInterval(() => {
-    const agora = performance.now();
-    const d = agora - antes;
-    antes = agora;
-    if (!toca || document.hidden) return;
-    passou += d;
-    if (passou >= DURA) mostrar((atual + 1) % quadros.length);
-    botoes[atual]?.style.setProperty('--t', `${lim(passou / DURA)}`);
-  }, 50);
-  signal.addEventListener('abort', () => clearInterval(relogio));
+  const relogio = setInterval(marcar, 50);
+  signal.addEventListener('abort', () => {
+    clearInterval(relogio);
+    ver.disconnect();
+    video.pause();
+    soltar();
+    video.removeAttribute('src');
+  });
 }
 
 // Medidas da foto /telas/nina.webp, em px de uma tela de 390: trocou a foto, mede de novo.

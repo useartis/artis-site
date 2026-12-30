@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { filme } from '../../src/config/midia.ts';
 import { precos } from '../../src/config/planos.ts';
 import { site } from '../../src/config/site.ts';
 import { texto } from '../../src/lib/pendencias.ts';
@@ -51,6 +52,24 @@ test('toda foto e toda letra que a página pede existe, e a letra do topo é a m
     const html = ler(arquivo);
     for (const [, foto] of html.matchAll(/\s(?:data-)?src(?:set)?="(\/(?:telas|capas)\/[^" ]+)/gi)) assert.ok(arquivos.includes((foto ?? '').slice(1)), `${arquivo}: ${foto}`);
     for (const [link] of html.matchAll(/<link[^>]+as="font"[^>]*>/g)) assert.ok(css.includes(/href="([^"]+)"/.exec(link)?.[1] ?? '?'), `${arquivo}: ${link}`);
+  }
+});
+
+test('o vídeo da abertura e a capa existem nos dois tamanhos, sem som e leves, e os capítulos cabem nele', () => {
+  const html = ler('index.html');
+  for (const base of [filme.computador, filme.celular]) {
+    for (const tipo of ['avif', 'webp']) {
+      assert.ok(arquivos.includes(`${base.slice(1)}.${tipo}`), `${base}.${tipo}`);
+      assert.ok(html.includes(`${base}.avif`), base);
+    }
+    const mp4 = readFileSync(`${out}${base.slice(1)}.mp4`);
+    assert.ok(mp4.length < 6_000_000, `${base}.mp4 tem ${mp4.length} bytes; comprima para menos de 6 MB`);
+    assert.equal(mp4.indexOf('soun'), -1, `${base}.mp4 tem faixa de som`);
+    const mvhd = mp4.indexOf('mvhd');
+    const segundos = mp4.readUInt32BE(mvhd + 20) / mp4.readUInt32BE(mvhd + 16);
+    const tempos = filme.capitulos.map(({ em }) => em);
+    assert.deepEqual(tempos, tempos.toSorted((a, b) => a - b));
+    assert.ok((tempos.at(-1) ?? 0) < segundos, `${base}.mp4 dura ${segundos} s`);
   }
 });
 
